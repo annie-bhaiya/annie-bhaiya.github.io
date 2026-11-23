@@ -1,0 +1,215 @@
+---
+// src/pages/now.astro
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Icon from "../components/icons/Icon.astro";
+---
+
+<BaseLayout
+  title="Now · Divyansh Jain"
+  description="What Divyansh Jain is spending time on right now: building DocYard, studying at IIT Mandi, and systems engineering."
+  isHome={false}
+>
+  <div class="container now-page">
+    <div class="now-header">
+      <h1 class="now-title">Now</h1>
+      <p class="now-subtitle">A dated record of current priorities, engineering builds, and active studies.</p>
+      <div class="now-date mono">Last updated: 23 November 2026 · Mandi, Himachal Pradesh</div>
+    </div>
+
+    <section class="now-section">
+      <h2 class="section-heading">1. Building DocYard</h2>
+      <p class="section-desc">
+        Serving as CEO, driving daily product engineering, on-device algorithms, and testing runs:
+      </p>
+      <ul class="detail-list">
+        <li>
+          <strong>On-Device OCR &amp; Document Intelligence:</strong> Refining multi-pass local document extraction, contrast enhancement, and noise filtering for degraded physical scans.
+        </li>
+        <li>
+          <strong>Exam Presets Engine:</strong> Validating file preparation constraints against published NTA bulletins for JEE Main and NEET UG entrance cycles.
+        </li>
+        <li>
+          <strong>Local Security Boundaries:</strong> Hardening AES-256 local storage encryption and testing device PIN lock screens across diverse viewports.
+        </li>
+      </ul>
+      <div class="route-link-wrap">
+        <a href="/work/docyard" class="internal-link">
+          <span>Read the DocYard Technical Case Study</span>
+          <Icon name="arrow-right" size={13} />
+        </a>
+      </div>
+    </section>
+
+    <section class="now-section">
+      <h2 class="section-heading">2. Undergraduate Studies at IIT Mandi</h2>
+      <p class="section-desc">
+        First-year B.Tech in General Engineering at the Indian Institute of Technology Mandi (graduating class of 2030):
+      </p>
+      <ul class="detail-list">
+        <li>
+          <strong>Core Mathematics:</strong> Multivariable calculus, linear algebra, vector spaces, and differential equations shaping first-principles algorithmic problem solving.
+        </li>
+        <li>
+          <strong>Systems &amp; Engineering:</strong> Computing fundamentals, technical communications, engineering drawing, and data structures.
+        </li>
+        <li>
+          <strong>Campus Involvements:</strong> Active in technical communities, peer study groups, and hackathons in the Kamand valley.
+        </li>
+      </ul>
+    </section>
+
+    <section class="now-section">
+      <h2 class="section-heading">3. Software &amp; Systems Research</h2>
+      <p class="section-desc">
+        Exploring where practical machine learning, privacy boundaries, and distributed systems intersect:
+      </p>
+      <ul class="detail-list">
+        <li>
+          <strong>On-Chain Agent Policy Verification:</strong> Extending the <a href="/work/agentkey">AgentKey</a> prototype to evaluate calldata decoders for ERC-20 spending allowances under session keys.
+        </li>
+        <li>
+          <strong>Deterministic Financial Reconciliation:</strong> Refining subledger mathematical invariants and state machines explored in <a href="/work/resolvepay">ResolvePay Rescue</a>.
+        </li>
+        <li>
+          <strong>Causal Discovery in Telemetry:</strong> Investigating graph-reduction algorithms for high-throughput microservice logs based on <a href="/work/aegis-9">Aegis-9</a>.
+        </li>
+      </ul>
+    </section>
+
+    <section class="now-section">
+      <h2 class="section-heading">4. Away From Code</h2>
+      <ul class="detail-list">
+        <li>
+          <strong>Classical Music &amp; Harmonium:</strong> Practicing Hindustani classical ragas and acoustic harmonium progressions in the quiet of Mandi.
+        </li>
+        <li>
+          <strong>Hindi-Urdu Poetry:</strong> Writing original couplets and nazms exploring human memory, persistence, and transition.
+        </li>
+      </ul>
+    </section>
+
+    <div class="now-footer">
+      <a href="/#work" class="back-link">
+        <Icon name="arrow-left" size={14} />
+        <span>Back to selected work</span>
+      </a>
+      <a href="/colophon" class="colophon-link">
+        <span>View Site Colophon &amp; Specs</span>
+        <Icon name="arrow-right" size={14} />
+      </a>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .now-page {
+    padding-top: var(--space-8);
+    padding-bottom: var(--space-16);
+  }
+
+  .now-header {
+    margin-bottom: var(--space-12);
+    border-bottom: 1px solid var(--divider);
+    padding-bottom: var(--space-6);
+  }
+
+  .now-title {
+    margin-bottom: var(--space-2);
+  }
+
+  .now-subtitle {
+    font-size: 1.125rem;
+    color: var(--secondary);
+    margin-bottom: var(--space-3);
+  }
+
+  .now-date {
+    font-size: 0.8125rem;
+    color: var(--muted);
+  }
+
+  .now-section {
+    margin-bottom: var(--space-12);
+  }
+
+  .section-heading {
+    font-size: 1.375rem;
+    color: var(--text);
+    margin-bottom: var(--space-3);
+    border-bottom: 1px solid var(--divider);
+    padding-bottom: var(--space-2);
+  }
+
+  .section-desc {
+    font-size: 1rem;
+    color: var(--secondary);
+    margin-bottom: var(--space-4);
+    line-height: 1.6;
+  }
+
+  .detail-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    margin-bottom: var(--space-4);
+  }
+
+  .detail-list li {
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: var(--secondary);
+    position: relative;
+    padding-left: var(--space-4);
+  }
+
+  .detail-list li::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+  }
+
+  .detail-list strong {
+    color: var(--text);
+  }
+
+  .route-link-wrap {
+    margin-top: var(--space-3);
+  }
+
+  .internal-link {
+    font-size: 0.875rem;
+    color: var(--accent);
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    min-height: 44px;
+  }
+
+  .now-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    padding-top: var(--space-8);
+    border-top: 1px solid var(--divider);
+    margin-top: var(--space-12);
+  }
+
+  .back-link, .colophon-link {
+    font-size: 0.9375rem;
+    color: var(--secondary);
+    text-decoration: none;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .back-link:hover, .colophon-link:hover {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+</style>

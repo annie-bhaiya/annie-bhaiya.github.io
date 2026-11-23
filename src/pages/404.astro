@@ -1,0 +1,59 @@
+---
+// src/pages/404.astro
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="404 — Page Not Found"
+  description="The requested page could not be found."
+  isHome={false}
+>
+  <div class="container error-page">
+    <span class="error-code mono">404</span>
+    <h1 class="error-title">Page not found</h1>
+    <p class="error-desc">
+      The link you followed doesn't point to an active route on this site.
+    </p>
+    <div class="error-action">
+      <a href="/" class="home-btn">&larr; Return to homepage</a>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .error-page {
+    padding-top: var(--space-16);
+    padding-bottom: var(--space-16);
+  }
+
+  .error-code {
+    font-size: 1rem;
+    color: var(--muted);
+    display: block;
+    margin-bottom: var(--space-2);
+  }
+
+  .error-title {
+    margin-bottom: var(--space-4);
+  }
+
+  .error-desc {
+    font-size: 1.125rem;
+    color: var(--secondary);
+    margin-bottom: var(--space-8);
+  }
+
+  .error-action {
+    padding-top: var(--space-4);
+  }
+
+  .home-btn {
+    font-size: 0.9375rem;
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .home-btn:hover {
+    text-decoration: underline;
+  }
+</style>

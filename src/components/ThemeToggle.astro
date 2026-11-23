@@ -1,0 +1,96 @@
+---
+// src/components/ThemeToggle.astro
+import Icon from "./icons/Icon.astro";
+---
+
+<button
+  type="button"
+  id="theme-toggle"
+  class="theme-toggle"
+  aria-label="Switch between light and dark theme"
+  title="Switch theme"
+>
+  <span class="theme-icon light-icon" aria-hidden="true">
+    <Icon name="moon" size={16} />
+  </span>
+  <span class="theme-icon dark-icon" aria-hidden="true">
+    <Icon name="sun" size={16} />
+  </span>
+  <span class="sr-only">Toggle theme</span>
+</button>
+
+<style>
+  .theme-toggle {
+    font-size: 0.875rem;
+    color: var(--secondary);
+    min-height: 44px;
+    min-width: 44px;
+    padding: var(--space-2) var(--space-3);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--control-border);
+    border-radius: var(--radius-action);
+    transition: color 150ms ease, border-color 150ms ease, background-color 150ms ease;
+  }
+
+  .theme-toggle:hover {
+    color: var(--text);
+    border-color: var(--text);
+    background-color: var(--surface);
+  }
+
+  .theme-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Show appropriate icon based on data-theme */
+  :global([data-theme="dark"]) .dark-icon {
+    display: inline-flex;
+  }
+  :global([data-theme="dark"]) .light-icon {
+    display: none;
+  }
+
+  :global(:not([data-theme="dark"])) .dark-icon {
+    display: none;
+  }
+  :global(:not([data-theme="dark"])) .light-icon {
+    display: inline-flex;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+</style>
+
+<script>
+  function setupThemeToggle() {
+    const toggle = document.getElementById("theme-toggle");
+    if (!toggle) return;
+
+    toggle.addEventListener("click", () => {
+      const current = document.documentElement.getAttribute("data-theme");
+      const next = current === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      try {
+        localStorage.setItem("theme-preference", next);
+      } catch (e) {
+        // localStorage not available
+      }
+    });
+  }
+
+  setupThemeToggle();
+  document.addEventListener("astro:after-swap", setupThemeToggle);
+</script>

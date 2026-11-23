@@ -1,0 +1,193 @@
+---
+// src/components/Footer.astro
+import CopyEmail from "./CopyEmail.astro";
+import Icon from "./icons/Icon.astro";
+import { profile } from "../data/profile";
+
+const iconMap: Record<string, "github" | "linkedin" | "x" | "instagram" | "youtube" | "telegram"> = {
+  GitHub: "github",
+  LinkedIn: "linkedin",
+  X: "x",
+  Instagram: "instagram",
+  YouTube: "youtube",
+  Telegram: "telegram",
+};
+---
+
+<footer class="footer" id="contact">
+  <div class="container">
+    <div class="footer-top">
+      <h2 class="contact-heading">Let's build something useful.</h2>
+      <p class="contact-copy">
+        Open to collaborations, hackathons, and interesting AI or Web3 builds. If you're working on a concrete problem, send me a little context.
+      </p>
+
+      <div class="contact-actions">
+        <span class="visible-email mono">{profile.email}</span>
+        <div class="action-buttons">
+          <CopyEmail email={profile.email} />
+          <a
+            href={`mailto:${profile.email}?subject=Hello%20from%20divyansh.live`}
+            class="send-email-btn"
+          >
+            <span>Send email</span>
+            <Icon name="arrow-up-right" size={14} />
+          </a>
+        </div>
+      </div>
+
+      <p class="walkthrough-note">
+        For a DocYard walkthrough, email me with what you'd like to explore.
+      </p>
+    </div>
+
+    <div class="footer-bottom">
+      <nav class="social-nav" aria-label="Social profiles">
+        <ul class="social-list">
+          {profile.socials.map(social => (
+            <li>
+              <a
+                href={social.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-link"
+              >
+                {iconMap[social.label] && <Icon name={iconMap[social.label]} size={16} />}
+                <span>{social.label}</span>
+              </a>
+            </li>
+          ))}
+          <li>
+            <a href="/colophon" class="social-link colophon-link">
+              <span>Colophon</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="copyright mono">
+        &copy; {new Date().getFullYear()} {profile.name} · Mandi, India
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    margin-top: auto;
+    padding-top: var(--space-16);
+    padding-bottom: var(--space-12);
+    border-top: 1px solid var(--divider);
+  }
+
+  .contact-heading {
+    margin-bottom: var(--space-3);
+  }
+
+  .contact-copy {
+    font-size: 1.0625rem;
+    color: var(--secondary);
+    margin-bottom: var(--space-6);
+  }
+
+  .contact-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4);
+    margin-bottom: var(--space-4);
+  }
+
+  .visible-email {
+    font-size: 1rem;
+    color: var(--text);
+  }
+
+  .action-buttons {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    flex-wrap: wrap;
+  }
+
+  .send-email-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-height: 44px;
+    padding: var(--space-2) var(--space-4);
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--secondary);
+    border: 1px solid var(--control-border);
+    border-radius: var(--radius-action);
+    text-decoration: none;
+    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+  }
+
+  .send-email-btn:hover {
+    background-color: var(--surface-hover);
+    color: var(--text);
+    border-color: var(--text);
+  }
+
+  .walkthrough-note {
+    font-size: 0.875rem;
+    color: var(--muted);
+    margin-bottom: var(--space-12);
+  }
+
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--divider);
+  }
+
+  .social-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+  }
+
+  .social-link {
+    font-size: 0.875rem;
+    color: var(--secondary);
+    text-decoration: none;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    transition: color 150ms ease;
+  }
+
+  .social-link:hover {
+    color: var(--text);
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+  }
+
+  .copyright {
+    font-size: 0.8125rem;
+    color: var(--muted);
+  }
+
+  @media (max-width: 639px) {
+    .footer-bottom {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-4);
+    }
+    
+    .social-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-2);
+      width: 100%;
+    }
+  }
+</style>

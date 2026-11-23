@@ -1,0 +1,269 @@
+---
+// src/pages/index.astro
+import BaseLayout from "../layouts/BaseLayout.astro";
+import DocYardCard from "../components/DocYardCard.astro";
+import VentureRow from "../components/VentureRow.astro";
+import WorkCard from "../components/WorkCard.astro";
+import CopyEmail from "../components/CopyEmail.astro";
+import { profile } from "../data/profile";
+
+const heroSocials = profile.socials.filter(s => s.hero);
+const isDev = import.meta.env.DEV;
+---
+
+<BaseLayout isHome={true}>
+  <div class="container">
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <p class="hero-context mono">{profile.name} · {profile.context}</p>
+      <h1 class="hero-heading">{profile.heroHeading}</h1>
+      <p class="hero-bio">{profile.heroBio}</p>
+
+      <div class="hero-actions">
+        <a
+          href={profile.docyardUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="primary-btn"
+        >
+          Explore DocYard &rarr;
+        </a>
+        <CopyEmail email={profile.email} />
+      </div>
+
+      <div class="hero-meta">
+        <nav class="hero-socials" aria-label="Quick links">
+          {heroSocials.map(social => (
+            <a
+              href={social.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hero-social-link"
+            >
+              {social.label}
+            </a>
+          ))}
+        </nav>
+        <span class="location-tag mono">Based in {profile.location}</span>
+      </div>
+    </section>
+
+    <!-- DocYard Spotlight -->
+    <section id="work" class="section-block">
+      <div class="section-header">
+        <h2 class="section-title">Current work</h2>
+      </div>
+      <DocYardCard />
+    </section>
+
+    <!-- Venture Log -->
+    <section id="logs" class="section-block">
+      <div class="section-header">
+        <div class="section-header-row">
+          <h2 class="section-title">Previous ventures</h2>
+          <a href="/ventures" class="view-all-link">All venture logs &rarr;</a>
+        </div>
+        <p class="section-sub">
+          Before DocYard, I worked on a web development agency, an AI startup, and an apparel brand. Those ventures are closed.
+        </p>
+      </div>
+      <div class="ventures-list">
+        {profile.ventures.map(venture => (
+          <VentureRow venture={venture} />
+        ))}
+      </div>
+    </section>
+
+    <!-- Selected Engineering Work -->
+    <section id="lab" class="section-block">
+      <div class="section-header">
+        <div class="section-header-row">
+          <h2 class="section-title">Selected engineering work</h2>
+          <a href="/work" class="view-all-link">All case studies &rarr;</a>
+        </div>
+        <p class="section-sub">
+          A selection of systems I've worked on, from dispute subledgers to autonomous agent spending policies and root-cause triage.
+        </p>
+      </div>
+      <div class="projects-list">
+        {profile.projects.map(project => (
+          <WorkCard project={project} />
+        ))}
+      </div>
+    </section>
+
+    <!-- A Little Beyond The Work -->
+    <section id="about" class="section-block">
+      <div class="section-header">
+        <h2 class="section-title">A little beyond the work</h2>
+      </div>
+      <div class="beyond-content">
+        <p class="beyond-text">{profile.personalNote}</p>
+        {isDev && (
+          <aside class="dev-portrait-note mono">
+            [Dev mode: Personal portrait configured behind feature flag; omitted in production]
+          </aside>
+        )}
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  /* Hero */
+  .hero-section {
+    padding-top: var(--space-8);
+    margin-bottom: var(--section-gap);
+  }
+
+  .hero-context {
+    color: var(--muted);
+    font-size: 0.9375rem;
+    margin-bottom: var(--space-4);
+  }
+
+  .hero-heading {
+    margin-bottom: var(--space-6);
+    color: var(--text);
+  }
+
+  .hero-bio {
+    font-size: 1.125rem;
+    line-height: 1.6;
+    color: var(--secondary);
+    margin-bottom: var(--space-8);
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4);
+    margin-bottom: var(--space-8);
+  }
+
+  .primary-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: var(--space-2) var(--space-6);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--on-accent);
+    background-color: var(--accent);
+    border-radius: var(--radius-action);
+    text-decoration: none;
+    transition: opacity 150ms ease;
+  }
+
+  .primary-btn:hover {
+    opacity: 0.9;
+    color: var(--on-accent);
+  }
+
+  .hero-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--divider);
+  }
+
+  .hero-socials {
+    display: flex;
+    gap: var(--space-4);
+  }
+
+  .hero-social-link {
+    font-size: 0.875rem;
+    color: var(--secondary);
+    text-decoration: none;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .hero-social-link:hover {
+    color: var(--text);
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+  }
+
+  .location-tag {
+    font-size: 0.8125rem;
+    color: var(--muted);
+  }
+
+  /* Section Common */
+  .section-block {
+    margin-bottom: var(--section-gap);
+  }
+
+  .section-header {
+    margin-bottom: var(--space-6);
+  }
+
+  .section-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-bottom: var(--space-2);
+  }
+
+  .section-title {
+    margin-bottom: 0;
+  }
+
+  .view-all-link {
+    font-size: 0.875rem;
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 500;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .view-all-link:hover {
+    text-decoration: underline;
+  }
+
+  .section-sub {
+    font-size: 1rem;
+    color: var(--secondary);
+    line-height: 1.5;
+  }
+
+  /* Beyond */
+  .beyond-content {
+    background-color: var(--surface);
+    border: 1px solid var(--divider);
+    border-radius: var(--radius-surface);
+    padding: var(--space-6);
+  }
+
+  @media (min-width: 640px) {
+    .beyond-content {
+      padding: var(--space-8);
+    }
+  }
+
+  .beyond-text {
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    color: var(--text);
+  }
+
+  .dev-portrait-note {
+    margin-top: var(--space-4);
+    font-size: 0.75rem;
+    color: var(--muted);
+    border-top: 1px dashed var(--divider);
+    padding-top: var(--space-2);
+  }
+</style>

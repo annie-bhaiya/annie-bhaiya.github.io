@@ -1,0 +1,97 @@
+---
+// src/pages/work/agentkey.astro
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+---
+
+<ArticleLayout
+  title="AgentKey: Non-Custodial Session-Key Policy Vault"
+  description="Enforcing deterministic on-chain spending limits and target whitelisting for autonomous AI agents using ERC-4337 and session keys."
+  category="Case Study"
+  date="November 2026 · Devcon 8 Prototype"
+  readingTime="7 min read"
+  backHref="/work"
+  backText="Back to Selected Work"
+  repoUrl="https://github.com/annie-bhaiya/agentkey-policy-proxy"
+>
+  <h2>1. Context & Executive Summary</h2>
+  <p>
+    <strong>AgentKey</strong> is a smart-contract security prototype and live Next.js management console designed to solve the principal security barrier of autonomous AI agents: <em>unconstrained wallet access</em>.
+  </p>
+  <p>
+    When an AI agent is given a raw private key to purchase API credits, pay for compute, or interact with smart contracts, a single prompt-injection attack or hallucinated loop can completely drain the owner's funds. AgentKey implements an ERC-4337 session-key proxy where the owner delegates strictly scoped, non-custodial spending allowances that Solidity contracts enforce on-chain.
+  </p>
+
+  <h2>2. Threat Model: Why LLM Guardrails Are Insufficient</h2>
+  <p>
+    Off-chain guardrails (such as system prompt instructions telling an agent <em>"never spend more than $5"</em>) fail under adversarial conditions:
+  </p>
+  <ul>
+    <li><strong>Indirect Prompt Injection:</strong> An agent parsing untrusted web pages or email invoices can be hijacked to execute <code>transfer(attacker_address, balance)</code>.</li>
+    <li><strong>Tool Use Hallucination:</strong> An agent caught in a recursive retry loop can exhaust hundreds of dollars in transaction fees within minutes.</li>
+    <li><strong>Server Compromise:</strong> Storing long-lived private keys on cloud agent servers creates high-value honeypots.</li>
+  </ul>
+
+  <h2>3. The AgentKey Architecture</h2>
+  <pre><code>[ Agent Intent ]
+       │ (Signs intent with ephemeral session key)
+       ▼
+[ Gas Relayer ]
+       │ (Submits transaction & pays gas fees)
+       ▼
+┌───────────────────────────────────────────────────────────────────────┐
+│                    AgentKey Policy Vault (Solidity)                   │
+│                                                                       │
+│   1. Verify Session Key signature against registered session hash     │
+│   2. Check Target Contract against Allowed Whitelist                  │
+│   3. Check Function Selector against Allowed Interface                │
+│   4. Enforce Call Value <= MAX_PER_TRANSACTION                        │
+│   5. Enforce Cumulative Window Value <= ROLLING_24H_CAP               │
+└───────────────────────────────────────────────────────────────────────┘
+       │                                       │
+  [ ALLOWED ]                             [ BLOCKED ]
+       │                                       │
+       ▼                                       ▼
+[ Target Protocol ]                 Revert: TARGET_NOT_ALLOWED
+(e.g., Compute Provider)            or EXCEEDS_LIMIT (Zero Loss)</code></pre>
+
+  <h2>4. Core Security Capabilities</h2>
+
+  <h3>A. Ephemeral Session Keys</h3>
+  <p>
+    The wallet owner authenticates with their primary wallet and issues an ephemeral, short-lived session key to the agent runtime. The agent never possesses custody of the primary vault assets.
+  </p>
+
+  <h3>B. Rolling 24-Hour Spending Caps</h3>
+  <p>
+    The contract maintains cumulative window accounting. If the daily cap is 0.02 ETH and a single call limit is 0.005 ETH, any transaction attempting to exceed either threshold reverts immediately on-chain with <code>EXCEEDS_LIMIT</code>.
+  </p>
+
+  <h3>C. Target & Selector Whitelisting</h3>
+  <p>
+    The agent can only invoke explicitly permitted contract addresses and 4-byte function selectors (e.g., <code>purchaseCompute(uint256)</code>). If a prompt-injection payload directs the agent to transfer ETH to an external hacker wallet, the vault contract rejects the execution with <code>TARGET_NOT_ALLOWED</code>.
+  </p>
+
+  <h3>D. Emergency Kill-Switch & Revocation</h3>
+  <p>
+    The owner retains absolute master control. With one transaction, the owner can trigger an instant pause, invalidate active session keys, or withdraw all vault funds to cold storage.
+  </p>
+
+  <h2>5. Test Suite & Verification</h2>
+  <p>
+    The repository includes a comprehensive Hardhat testing suite exercising rigorous edge cases:
+  </p>
+  <ul>
+    <li><strong>Cross-Vault & Cross-Chain Replay:</strong> Proves that session signatures cannot be replayed across different chains or vault instances.</li>
+    <li><strong>Rolling Window Rollover:</strong> Verifies that spending caps reset cleanly after the 24-hour timestamp boundary.</li>
+    <li><strong>Mined Revert Receipts:</strong> Confirms that blocked malicious calls generate explicit failure receipts without broadcasting unauthorized balance transfers.</li>
+    <li><strong>Reentrancy Defense:</strong> State updates precede external calls, preventing reentrancy drains.</li>
+  </ul>
+
+  <h2>6. Production Boundaries</h2>
+  <blockquote>
+    "This is a verified testnet prototype (Sepolia), not an audited mainnet production vault. Spending limits currently govern native ETH call values."
+  </blockquote>
+  <p>
+    Future iterations will expand the policy verifier to decode ERC-20 <code>transfer</code> and <code>approve</code> parameters directly inside calldata.
+  </p>
+</ArticleLayout>

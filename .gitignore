@@ -1,0 +1,88 @@
+# ==============================================================================
+# .gitignore — divyansh.live
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# 1. Proprietary DocYard Repositories, Research & Internal Assets
+# ------------------------------------------------------------------------------
+# docyard/ holds proprietary on-device OCR algorithms, heuristic models,
+# internal audits, store listing drafts, and local binaries.
+docyard/
+**/docyard-internal/
+**/*docyard*secret*
+*.apk
+*.aab
+*.exe
+*.dll
+*.so
+
+# ------------------------------------------------------------------------------
+# 2. Personal Notes & Excluded Sensitive Documents
+# ------------------------------------------------------------------------------
+# divyansh.md contains unredacted personal drafts and must never be committed.
+divyansh.md
+*.local.md
+scratch/
+notes/
+
+# ------------------------------------------------------------------------------
+# 3. Astro & Web Build Outputs
+# ------------------------------------------------------------------------------
+dist/
+.astro/
+node_modules/
+.cache/
+
+# ------------------------------------------------------------------------------
+# 4. Environment Variables & Secret Credentials
+# ------------------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.cert
+*.pfx
+*.p12
+credentials.json
+service-account*.json
+
+# ------------------------------------------------------------------------------
+# 5. Logs & Diagnostic Traces
+# ------------------------------------------------------------------------------
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+
+# ------------------------------------------------------------------------------
+# 6. Local Tooling & Audit Caches
+# ------------------------------------------------------------------------------
+.impeccable/
+coverage/
+.nyc_output/
+*.tmp
+*.temp
+
+# ------------------------------------------------------------------------------
+# 7. Operating System & Editor Artifacts
+# ------------------------------------------------------------------------------
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+ehthumbs.db
+desktop.ini
+$RECYCLE.BIN/
+
+# Editors
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

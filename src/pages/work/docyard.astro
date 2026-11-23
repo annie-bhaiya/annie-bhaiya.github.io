@@ -1,0 +1,164 @@
+---
+// src/pages/work/docyard.astro
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+---
+
+<ArticleLayout
+  title="DocYard: Privacy-First Document Intelligence & Civic Vault"
+  description="Architecture and product design of an offline-first civic vault, on-device discrepancy detection, and automated Indian examination preparation."
+  category="Case Study"
+  date="2026 – Present · Active Development"
+  readingTime="6 min read"
+  backHref="/work"
+  backText="Back to Selected Work"
+  repoUrl="https://github.com/annie-bhaiya/docyard-website"
+>
+  <h2>1. Context & Executive Summary</h2>
+  <p>
+    <strong>DocYard</strong> is an offline-first civic document vault and on-device formatting utility built specifically for the complexities of identity and academic records in India. As CEO, Divyansh architected the platform to operate entirely locally on client hardware, eliminating the widespread habit of uploading sensitive Aadhaar cards, Class 10/12 marksheets, and signatures to unverified third-party cloud tools.
+  </p>
+  <p>
+    The platform solves two major pain points for Indian applicants:
+  </p>
+  <ul>
+    <li><strong>Cross-Document Inconsistency:</strong> Spotting demographic mismatches (such as name permutations, initial expansions, or date-of-birth conflicts across Aadhaar and school certificates) before submitting high-stakes applications.</li>
+    <li><strong>Strict Entrance Examination Constraints:</strong> Automating the precise resolution, byte limits, and formatting rules mandated by national examination authorities (including NTA for JEE Main, NEET UG, and CUET UG) with zero external network transmission.</li>
+  </ul>
+
+  <h2>2. System Architecture & Privacy Boundaries</h2>
+  <p>
+    The system maintains an absolute boundary: sensitive files and extraction algorithms never leave the host device.
+  </p>
+
+  <pre><code>┌───────────────────────────────────────────────────────────────────────┐
+│                         DocYard Client Application                    │
+│                        (Cross-Platform Desktop & Mobile)              │
+└───────────────────────────────────────────────────────────────────────┘
+        │                                       │
+        ▼                                       ▼
+┌───────────────────────┐              ┌────────────────────────────────┐
+│  Local Vault Engine   │              │   On-Device Intelligence       │
+│  • AES-256 Encryption │              │   • Multi-Pass Local OCR       │
+│  • Local Credential DB│              │   • Document Health Check      │
+│  • Device PIN Shield  │              │   • Adaptive Contrast Repair   │
+└───────────────────────┘              └────────────────────────────────┘
+        │                                       │
+        └───────────────────┬───────────────────┘
+                            │
+                            ▼
+┌───────────────────────────────────────────────────────────────────────┐
+│                     Application Preparation Engine                    │
+│   • JEE Main Cycle: Standardized Photograph, Signature, Certificates  │
+│   • NEET UG Cycle: Cycle-Specific Dimension & Format Compliance       │
+│   • CUET UG Cycle: Format Conversion, Password Protection, Watermark  │
+└───────────────────────────────────────────────────────────────────────┘</code></pre>
+
+  <h2>3. Core Capabilities</h2>
+
+  <h3>A. The Document Health Check</h3>
+  <p>
+    The Document Health Check extracts and cross-evaluates core demographic data points across imported documents:
+  </p>
+  <ul>
+    <li>Full legal name (detecting abbreviations, middle-name omissions, and token rearrangements)</li>
+    <li>Date of birth (normalizing across diverse formatting standards)</li>
+    <li>Father's and guardian's legal names</li>
+    <li>Gender and identity record update dates</li>
+  </ul>
+  <p>
+    Rather than presenting a vague percentage score, DocYard isolates exact discrepancy details and surfaces direct links to official update portals (such as UIDAI and examination boards) with actionable instructions on how to rectify records prior to registration deadlines.
+  </p>
+
+  <figure>
+    <img
+      src="/images/health-restored-1440.png"
+      alt="DocYard Document Health Check interface showing discrepancy detection between Aadhaar and secondary school marksheets"
+      width="1440"
+      height="900"
+      loading="lazy"
+      decoding="async"
+    />
+    <figcaption>Figure 1: Document Health Check interface isolating demographic discrepancies across records.</figcaption>
+  </figure>
+
+  <h3>B. Adaptive On-Device Document Processing</h3>
+  <p>
+    Indian identity documents frequently suffer from difficult real-world capture conditions: low-light phone cameras, holographic background interference, thermal paper fading, and low-contrast physical prints.
+  </p>
+  <p>
+    DocYard addresses these challenges locally using an intelligent multi-pass pipeline:
+  </p>
+  <ul>
+    <li><strong>Adaptive Binarization:</strong> Evaluates local image variance to recover faint text on uneven or darkened document backgrounds.</li>
+    <li><strong>Multi-Scale Segment Processing:</strong> Preserves fine textual details on tall or high-resolution scans without destructive downsampling.</li>
+    <li><strong>Deterministic Heuristic Scoring:</strong> Filters noise and verifies extraction completeness before saving records to the encrypted vault.</li>
+  </ul>
+
+  <h3>C. Examination Presets & Regulatory Compliance</h3>
+  <p>
+    Official entrance examination portals enforce rigid upload validation gates:
+  </p>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Exam Target</th>
+          <th>Photograph Constraint</th>
+          <th>Signature Constraint</th>
+          <th>Certificate Constraint</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>JEE Main Cycle</strong></td>
+          <td>JPEG 10–200 KB</td>
+          <td>JPEG 10–100 KB</td>
+          <td>PDF 50–300 KB</td>
+        </tr>
+        <tr>
+          <td><strong>NEET UG Cycle</strong></td>
+          <td>JPEG 10–200 KB</td>
+          <td>JPEG 10–100 KB</td>
+          <td>PDF 50–300 KB</td>
+        </tr>
+        <tr>
+          <td><strong>CUET UG Cycle</strong></td>
+          <td>JPEG 10–200 KB</td>
+          <td>JPEG 10–50 KB</td>
+          <td>PDF 50–300 KB</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    DocYard's preset engine handles proportional image resizing, format conversion (PNG, WebP, JPEG, PDF), compression, and local password protection. Original high-resolution files remain untouched in their secure folders while compliant copies are generated for submission.
+  </p>
+
+  <figure>
+    <img
+      src="/images/applications-1440.png"
+      alt="DocYard application presets and preparation checklist interface"
+      width="1440"
+      height="900"
+      loading="lazy"
+      decoding="async"
+    />
+    <figcaption>Figure 2: Application presets interface managing JEE Main, NEET UG, and CUET UG submission packages.</figcaption>
+  </figure>
+
+  <h2>4. Engineering & Reliability Standards</h2>
+  <p>
+    The product architecture follows strict production gates:
+  </p>
+  <ul>
+    <li><strong>Zero Cloud Dependency:</strong> Core file encryption, text parsing, and preparation engines operate completely offline without runtime network requirements.</li>
+    <li><strong>Multi-Viewport Accessibility:</strong> Desktop and mobile interfaces verified across small phone viewports through wide desktop screens, ensuring keyboard focus safety and strict contrast compliance.</li>
+    <li><strong>Data Isolation:</strong> Processed documents and original records are stored in isolated cryptographic containers.</li>
+  </ul>
+
+  <h2>5. Product Boundaries</h2>
+  <ul>
+    <li><strong>Informational Health Check:</strong> The Document Health Check highlights discrepancies between documents to assist the applicant; it does not issue sovereign government certifications or replace official verification authorities.</li>
+    <li><strong>Quality Thresholds:</strong> For severely damaged or unreadable physical scans, the application prompts the user to re-capture rather than relying on speculative cloud guesses.</li>
+  </ul>
+</ArticleLayout>

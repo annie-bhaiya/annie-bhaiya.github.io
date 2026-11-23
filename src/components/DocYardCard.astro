@@ -1,0 +1,256 @@
+---
+// src/components/DocYardCard.astro
+import Icon from "./icons/Icon.astro";
+import { profile } from "../data/profile";
+const docyard = profile.docyard;
+---
+
+<article class="docyard-surface">
+  <div class="docyard-header">
+    <div class="badge-group">
+      <span class="status-indicator" aria-hidden="true"></span>
+      <span class="status-text">{docyard.status}</span>
+    </div>
+    <span class="mono docyard-meta">{docyard.role}</span>
+  </div>
+
+  <h3 class="docyard-title">{docyard.heading}</h3>
+  
+  <p class="docyard-summary">{docyard.summary}</p>
+
+  <div class="user-focus-box">
+    <span class="user-focus-label">Primary focus:</span>
+    <span class="user-focus-text">{docyard.userFocus}</span>
+  </div>
+
+  <ul class="capabilities-list">
+    {docyard.capabilities.map(cap => (
+      <li>
+        <strong>{cap.title}:</strong> {cap.desc}
+      </li>
+    ))}
+  </ul>
+
+  <div class="screenshot-wrapper">
+    <img
+      src={docyard.screenshot}
+      alt="DocYard interface: local document vault with folder hierarchy, category tags, and encrypted document entries"
+      width="1440"
+      height="900"
+      loading="lazy"
+      decoding="async"
+      class="docyard-img"
+    />
+    <figcaption class="img-caption">
+      Authentic desktop preview of the local encrypted document vault and category organization.
+    </figcaption>
+  </div>
+
+  <div class="docyard-footer">
+    <div class="tech-stack mono">{docyard.tech}</div>
+    <div class="action-links">
+      <a href={docyard.detailRoute} class="case-study-link">
+        <span>Read Case Study</span>
+        <Icon name="arrow-right" size={14} />
+      </a>
+      <a
+        href={profile.docyardUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="docyard-btn"
+      >
+        <span>Visit Website</span>
+        <Icon name="arrow-up-right" size={14} />
+      </a>
+    </div>
+  </div>
+</article>
+
+<style>
+  .docyard-surface {
+    background-color: var(--surface);
+    border: 1px solid var(--divider);
+    border-radius: var(--radius-surface);
+    padding: var(--space-6);
+  }
+
+  @media (min-width: 640px) {
+    .docyard-surface {
+      padding: var(--space-8);
+    }
+  }
+
+  .docyard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--space-4);
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .badge-group {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .status-indicator {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--accent);
+  }
+
+  .status-text {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .docyard-meta {
+    color: var(--muted);
+  }
+
+  .docyard-title {
+    font-size: 1.5rem;
+    margin-bottom: var(--space-3);
+    color: var(--text);
+  }
+
+  .docyard-summary {
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    color: var(--text);
+    margin-bottom: var(--space-4);
+  }
+
+  .user-focus-box {
+    background-color: var(--canvas);
+    border: 1px solid var(--divider);
+    border-radius: var(--radius-surface);
+    padding: var(--space-4);
+    margin-bottom: var(--space-6);
+  }
+
+  .user-focus-label {
+    font-weight: 600;
+    font-size: 0.875rem;
+    color: var(--text);
+    display: block;
+    margin-bottom: var(--space-1);
+  }
+
+  .user-focus-text {
+    font-size: 0.9375rem;
+    color: var(--secondary);
+    line-height: 1.5;
+  }
+
+  .capabilities-list {
+    margin-bottom: var(--space-6);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .capabilities-list li {
+    font-size: 0.9375rem;
+    color: var(--secondary);
+    line-height: 1.5;
+    position: relative;
+    padding-left: var(--space-4);
+  }
+
+  .capabilities-list li::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+  }
+
+  .capabilities-list strong {
+    color: var(--text);
+  }
+
+  .screenshot-wrapper {
+    margin-bottom: var(--space-6);
+    background-color: var(--canvas);
+    border: 1px solid var(--divider);
+    border-radius: var(--radius-surface);
+    overflow: hidden;
+  }
+
+  .docyard-img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+  }
+
+  .img-caption {
+    font-size: 0.75rem;
+    color: var(--muted);
+    padding: var(--space-2) var(--space-3);
+    border-top: 1px solid var(--divider);
+  }
+
+  .docyard-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--divider);
+  }
+
+  .tech-stack {
+    color: var(--muted);
+    font-size: 0.8125rem;
+  }
+
+  .action-links {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    flex-wrap: wrap;
+  }
+
+  .case-study-link {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--accent);
+    text-decoration: none;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+  }
+
+  .case-study-link:hover {
+    text-decoration: underline;
+  }
+
+  .docyard-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-1);
+    min-height: 44px;
+    padding: var(--space-2) var(--space-4);
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--on-accent);
+    background-color: var(--accent);
+    border-radius: var(--radius-action);
+    text-decoration: none;
+    transition: opacity 150ms ease;
+  }
+
+  .docyard-btn:hover {
+    opacity: 0.9;
+    color: var(--on-accent);
+  }
+</style>

@@ -1,0 +1,105 @@
+---
+// src/components/Header.astro
+import ThemeToggle from "./ThemeToggle.astro";
+
+interface Props {
+  isHome?: boolean;
+}
+
+const { isHome = true } = Astro.props;
+const workHref = isHome ? "#work" : "/#work";
+const logsHref = isHome ? "#logs" : "/#logs";
+const nowHref = "/now";
+const contactHref = isHome ? "#contact" : "/#contact";
+---
+
+<header class="header">
+  <div class="container header-inner">
+    <a href="/" class="identity-link">Divyansh Jain</a>
+    
+    <div class="header-right">
+      <nav class="nav" aria-label="Main Navigation">
+        <ul class="nav-list">
+          <li><a href={workHref} class="nav-link">Work</a></li>
+          <li><a href={logsHref} class="nav-link">Logs</a></li>
+          <li><a href={nowHref} class="nav-link">Now</a></li>
+          <li><a href={contactHref} class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+      <ThemeToggle />
+    </div>
+  </div>
+</header>
+
+<style>
+  .header {
+    padding-top: var(--space-8);
+    padding-bottom: var(--space-8);
+  }
+
+  .header-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+  }
+
+  .identity-link {
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    color: var(--text);
+    text-decoration: none;
+    letter-spacing: -0.01em;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .identity-link:hover {
+    color: var(--accent);
+  }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+    flex-wrap: wrap;
+  }
+
+  .nav-list {
+    display: flex;
+    gap: var(--space-2);
+    align-items: center;
+  }
+
+  .nav-link {
+    font-size: 0.9375rem;
+    color: var(--secondary);
+    text-decoration: none;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    padding-inline: var(--space-2);
+  }
+
+  .nav-link:hover {
+    color: var(--text);
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+  }
+
+  @media (max-width: 639px) {
+    .header-inner {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-3);
+    }
+    
+    .header-right {
+      width: 100%;
+      justify-content: space-between;
+      align-items: center;
+    }
+  }
+</style>
