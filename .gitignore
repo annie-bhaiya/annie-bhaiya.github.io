@@ -60,6 +60,8 @@ pnpm-debug.log*
 # 6. Local Tooling & Audit Caches
 # ------------------------------------------------------------------------------
 .impeccable/
+.agent/
+.agents/
 coverage/
 .nyc_output/
 *.tmp
