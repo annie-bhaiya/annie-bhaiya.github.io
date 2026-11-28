@@ -18,7 +18,7 @@ Specific choices made for this build: Instrument Serif headings, Geist Sans body
 4. **Venture log:** three editorial rows with name, period, concise description, and lifecycle status ("Closed"); thin dividers. HighLift Pages (Jun 2026 – Aug 2026), chehra.ai (2024), rutwa.in.
 5. **Engineering work:** three compact entries with direct links to verified GitHub repositories (`annie-bhaiya/rp`, `annie-bhaiya/agentkey-policy-proxy`, `annie-bhaiya/midnight-ghost`).
 6. **Writing:** hairline-separated title/date rows, rendered only for completed entries (omitted initially).
-7. **Personal note:** one short paragraph; portrait image is restricted to development mode and omitted from production builds.
+7. **Personal note & imagery:** one short paragraph accompanied by authentic portrait and photography field notes (`/public/images/me/`), framed in Warm Paper / Carbon Ink surfaces with responsive captions.
 8. **Contact/footer:** invitation, single visible address (`divyansh@docyard.live`), copy/send actions, all six labelled social links.
 
 Homepage navigation targets must match `docs/CONTENT.md`. On child pages use `/#work`, `/#logs`, `/now`, and `/#contact`. Detail pages use the same shell, a back link, one H1, metadata, readable prose, evidence, and limitations.
@@ -97,9 +97,9 @@ Semantic list with heading, period, description, and status. Ordered chronologic
 
 Real screenshots sourced from `docyard/design-applied/` (`documents-1440.png`, `health-restored-1440.png`) showing the local document vault and health check in action, with intrinsic dimensions and responsive images. If media is unavailable, cleanly fall back to text.
 
-### Personal portrait handling
+### Personal photography and portrait handling
 
-The personal portrait is configured behind a development-mode flag (`import.meta.env.DEV`). In production builds, the layout renders as a pure text narrative without empty image boxes.
+Authentic portrait and field photography (`/images/me/main.png` and `/images/me/photography.jpg`) are embedded with intrinsic dimensions (1:1 and 16:9), semantic figure tags, responsive scaling, and lazy loading.
 
 ## Build architecture
 

@@ -1,6 +1,7 @@
 ---
 // src/pages/work/index.astro
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import BrandMark from "../../components/BrandMark.astro";
 import { profile } from "../../data/profile";
 ---
 
@@ -24,7 +25,14 @@ import { profile } from "../../data/profile";
           <span class="status-pill active mono">Flagship Product · In Development</span>
           <span class="period mono">2026 – Present</span>
         </div>
-        <h2 class="card-title">DocYard: Offline Civic Vault & Document Intelligence</h2>
+        <div class="card-title-row">
+          <BrandMark
+            src={profile.docyard.logo}
+            surface={profile.docyard.logoSurface}
+            size={36}
+          />
+          <h2 class="card-title">DocYard: Offline Civic Vault & Document Intelligence</h2>
+        </div>
         <p class="card-sub">Python · Flet · OpenCV 5 · Google ML Kit · Windows OCR · AES-256</p>
         <p class="card-summary">
           An offline encrypted document vault with on-device discrepancy detection (Document Health Check), official Indian exam application presets (JEE, NEET, CUET), and zero cloud upload requirements.
@@ -127,6 +135,13 @@ import { profile } from "../../data/profile";
     border: 1px solid var(--divider);
     border-radius: var(--radius-surface);
     padding: var(--space-6);
+    transition: border-color var(--duration-fast) var(--ease-out);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .work-entry-card:hover {
+      border-color: var(--control-border);
+    }
   }
 
   .work-entry-card.flagship {
@@ -166,6 +181,17 @@ import { profile } from "../../data/profile";
     color: var(--muted);
   }
 
+  .card-title-row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-bottom: var(--space-2);
+  }
+
+  .card-title-row .card-title {
+    margin-bottom: 0;
+  }
+
   .card-title {
     font-size: 1.5rem;
     color: var(--text);
@@ -197,6 +223,10 @@ import { profile } from "../../data/profile";
     font-weight: 500;
     color: var(--accent);
     text-decoration: none;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    transition: color var(--duration-fast) var(--ease-out);
   }
 
   .read-link:hover {
@@ -207,6 +237,10 @@ import { profile } from "../../data/profile";
     font-size: 0.9375rem;
     color: var(--secondary);
     text-decoration: none;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    transition: color var(--duration-fast) var(--ease-out);
   }
 
   .ext-link:hover {
@@ -223,6 +257,10 @@ import { profile } from "../../data/profile";
     font-size: 0.9375rem;
     color: var(--secondary);
     text-decoration: none;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    transition: color var(--duration-fast) var(--ease-out);
   }
 
   .back-link:hover {

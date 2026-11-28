@@ -34,7 +34,7 @@ A product-first founder and systems engineer notebook. It establishes DocYard—
 - **Contact Constraint:** Sole public contact email is **`divyansh@docyard.live`** (interactive copy button with accessible polite live region and mailto fallback).
 - **Evidence Format:** Concise executive summaries paired with high-level architecture diagrams, authentic interface captures, and direct links to public GitHub repositories.
 - **Privacy Boundary:** DocYard proprietary algorithms (such as internal math, sliding window hyperparameters, and raw heuristic constants) are protected and omitted; discussions focus on privacy guarantees, offline-first execution, and exam compliance.
-- **Personal Portrait:** Development mode only (`import.meta.env.DEV`), completely omitted from production builds.
+- **Personal Imagery:** Authentic portrait and field photography (`/public/images/me`) embedded with responsive aspect ratios, captions, and lazy loading.
 
 ## Brand Commitments
 

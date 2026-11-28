@@ -44,7 +44,7 @@ import ArticleLayout from "../../layouts/ArticleLayout.astro";
                  │
                  ▼
 ┌───────────────────────────────────────────────────────────────────────┐
-│               Causal Discovery Layer (`causal-learn`)                 │
+│               Causal Discovery Layer (causal-learn)                   │
 │  • Conditional independence tests evaluate temporal propagation       │
 │  • Directs graph edges from Cause -> Symptom                          │
 └───────────────────────────────────────────────────────────────────────┘
@@ -64,9 +64,9 @@ import ArticleLayout from "../../layouts/ArticleLayout.astro";
     Aegis-9 leverages DuckDB to query structured trace files in memory. Using recursive Common Table Expressions (CTEs), it maps the directed acyclic graph (DAG) of service calls in microseconds, isolating only the subgraphs experiencing anomalous latency anomalies during the incident window.
   </p>
 
-  <h3>B. Causal Graph Pruning with `causal-learn`</h3>
+  <h3>B. Causal Graph Pruning with <code>causal-learn</code></h3>
   <p>
-    Before invoking an LLM, the system applies conditional independence statistical tests to determine whether service $B$'s error rate is conditionally independent of service $A$'s error rate given network latency. This mathematical filter eliminates 95% of false-positive alert noise.
+    Before invoking an LLM, the system applies conditional independence statistical tests to determine whether service <var>B</var>'s error rate is conditionally independent of service <var>A</var>'s error rate given network latency. This mathematical filter eliminates 95% of false-positive alert noise.
   </p>
 
   <h3>C. Budget-Constrained LangGraph Agent</h3>

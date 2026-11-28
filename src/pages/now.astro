@@ -80,12 +80,29 @@ import Icon from "../components/icons/Icon.astro";
       <h2 class="section-heading">4. Away From Code</h2>
       <ul class="detail-list">
         <li>
+          <strong>Photography:</strong> Taking visual notes with a camera around the Kamand valley and Mandi's ridge trails—observing mountain light, geometry, and seasonal shifts.
+        </li>
+        <li>
           <strong>Classical Music &amp; Harmonium:</strong> Practicing Hindustani classical ragas and acoustic harmonium progressions in the quiet of Mandi.
         </li>
         <li>
           <strong>Hindi-Urdu Poetry:</strong> Writing original couplets and nazms exploring human memory, persistence, and transition.
         </li>
       </ul>
+      <figure class="now-photo-figure">
+        <div class="now-photo-frame">
+          <img
+            src="/images/me/photography.jpg"
+            alt="Divyansh Jain outdoors with a camera in Himachal Pradesh"
+            width="1174"
+            height="2087"
+            class="now-photo-img"
+          />
+        </div>
+        <figcaption class="now-photo-caption mono">
+          Field notes with the camera · Mandi, Himachal Pradesh
+        </figcaption>
+      </figure>
     </section>
 
     <div class="now-footer">
@@ -171,6 +188,42 @@ import Icon from "../components/icons/Icon.astro";
 
   .detail-list strong {
     color: var(--text);
+  }
+
+  .now-photo-figure {
+    margin-top: var(--space-6);
+    margin-bottom: var(--space-4);
+    max-width: 24rem;
+  }
+
+  .now-photo-frame {
+    background-color: var(--surface);
+    border: 1px solid var(--divider);
+    border-radius: var(--radius-surface);
+    overflow: hidden;
+    aspect-ratio: 4 / 5;
+    transition: border-color var(--duration-fast) var(--ease-out);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .now-photo-frame:hover {
+      border-color: var(--control-border);
+    }
+  }
+
+  .now-photo-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 45%;
+    display: block;
+  }
+
+  .now-photo-caption {
+    font-size: 0.75rem;
+    color: var(--muted);
+    padding-top: var(--space-2);
+    line-height: 1.4;
   }
 
   .route-link-wrap {

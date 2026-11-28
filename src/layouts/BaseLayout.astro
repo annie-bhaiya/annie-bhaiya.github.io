@@ -98,5 +98,18 @@ const personJsonLd = {
       <slot />
     </main>
     <Footer />
+
+    <!-- Scroll Storytelling & View Continuity (GSAP & ScrollTrigger) -->
+    <script>
+      import { initScrollStorytelling } from "../scripts/scroll-storytelling";
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initScrollStorytelling);
+      } else {
+        initScrollStorytelling();
+      }
+
+      document.addEventListener("astro:after-swap", initScrollStorytelling);
+    </script>
   </body>
 </html>

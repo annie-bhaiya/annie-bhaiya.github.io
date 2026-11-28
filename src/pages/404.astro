@@ -51,9 +51,20 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     font-size: 0.9375rem;
     color: var(--accent);
     text-decoration: none;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    transition: color var(--duration-fast) var(--ease-out),
+                transform var(--duration-fast) var(--ease-out);
   }
 
-  .home-btn:hover {
-    text-decoration: underline;
+  @media (hover: hover) and (pointer: fine) {
+    .home-btn:hover {
+      text-decoration: underline;
+    }
+
+    .home-btn:active {
+      transform: scale(0.97);
+    }
   }
 </style>

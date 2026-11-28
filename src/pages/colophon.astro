@@ -137,7 +137,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         <li><strong>Static Pre-rendering:</strong> Zero runtime server requests; 100% of HTML pre-compiled at build time via Astro.</li>
         <li><strong>Zero Third-Party Trackers:</strong> No analytics cookies, Google Tag Manager scripts, or marketing pixels.</li>
         <li><strong>Immediate Usability:</strong> Full readability, link navigation, and mailto actions remain completely functional with JavaScript disabled.</li>
-        <li><strong>Strict Layout Shift Target:</strong> Cumulative Layout Shift (CLS) $\le 0.1$ with explicit image dimensions on all screenshots.</li>
+        <li><strong>Strict Layout Shift Target:</strong> Cumulative Layout Shift (CLS) &le; 0.1 with explicit image dimensions on all screenshots.</li>
       </ul>
     </section>
 
@@ -185,6 +185,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     font-size: 1rem;
     color: var(--secondary);
     line-height: 1.6;
+    max-width: 54ch;
     margin-bottom: var(--space-4);
   }
 
@@ -232,6 +233,10 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     border-radius: 3px;
   }
 
+  td:first-child code {
+    white-space: nowrap;
+  }
+
   .colophon-footer {
     padding-top: var(--space-8);
     border-top: 1px solid var(--divider);
@@ -241,6 +246,10 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     font-size: 0.9375rem;
     color: var(--secondary);
     text-decoration: none;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    transition: color var(--duration-fast) var(--ease-out);
   }
 
   .back-link:hover {

@@ -7,7 +7,7 @@
 # ------------------------------------------------------------------------------
 # docyard/ holds proprietary on-device OCR algorithms, heuristic models,
 # internal audits, store listing drafts, and local binaries.
-docyard/
+/docyard/
 **/docyard-internal/
 **/*docyard*secret*
 *.apk

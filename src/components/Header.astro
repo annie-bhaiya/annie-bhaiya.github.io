@@ -1,5 +1,4 @@
 ---
-// src/components/Header.astro
 import ThemeToggle from "./ThemeToggle.astro";
 
 interface Props {
@@ -7,24 +6,35 @@ interface Props {
 }
 
 const { isHome = true } = Astro.props;
-const workHref = isHome ? "#work" : "/#work";
-const logsHref = isHome ? "#logs" : "/#logs";
-const nowHref = "/now";
-const contactHref = isHome ? "#contact" : "/#contact";
+const currentPath = Astro.url.pathname.replace(/\.html$/, "") || "/";
+const links = [
+  { label: "Work", href: isHome ? "#work" : "/work" },
+  { label: "Ventures", href: isHome ? "#logs" : "/ventures" },
+  { label: "Now", href: "/now" },
+  { label: "Contact", href: "#contact" },
+];
+
+const isCurrent = (href: string) =>
+  href.startsWith("/") &&
+  (currentPath === href || (href !== "/" && currentPath.startsWith(`${href}/`)));
 ---
 
-<header class="header">
-  <div class="container header-inner">
-    <a href="/" class="identity-link">Divyansh Jain</a>
-    
+<header class="site-header">
+  <div class="container container-wide header-inner">
+    <a href="/" class="identity-link" aria-label="Divyansh Jain, home">
+      <span class="identity-mark" aria-hidden="true">dj.</span>
+      <span>Divyansh Jain</span>
+    </a>
     <div class="header-right">
-      <nav class="nav" aria-label="Main Navigation">
-        <ul class="nav-list">
-          <li><a href={workHref} class="nav-link">Work</a></li>
-          <li><a href={logsHref} class="nav-link">Logs</a></li>
-          <li><a href={nowHref} class="nav-link">Now</a></li>
-          <li><a href={contactHref} class="nav-link">Contact</a></li>
-        </ul>
+      <nav aria-label="Primary">
+        {links.map((link) => (
+          <a
+            href={link.href}
+            aria-current={isCurrent(link.href) ? "page" : undefined}
+          >
+            {link.label}
+          </a>
+        ))}
       </nav>
       <ThemeToggle />
     </div>
@@ -32,9 +42,9 @@ const contactHref = isHome ? "#contact" : "/#contact";
 </header>
 
 <style>
-  .header {
-    padding-top: var(--space-8);
-    padding-bottom: var(--space-8);
+  .site-header {
+    padding-block: var(--space-4);
+    border-bottom: 1px solid var(--divider);
   }
 
   .header-inner {
@@ -42,64 +52,100 @@ const contactHref = isHome ? "#contact" : "/#contact";
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: var(--space-4);
+    gap: var(--space-3) var(--space-6);
   }
 
   .identity-link {
-    font-family: var(--font-serif);
-    font-size: 1.5rem;
-    color: var(--text);
-    text-decoration: none;
-    letter-spacing: -0.01em;
-    min-height: 44px;
     display: inline-flex;
     align-items: center;
+    gap: var(--space-2);
+    min-height: 44px;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--text);
+    text-decoration: none;
+    transition: color var(--duration-fast) var(--ease-out);
   }
 
-  .identity-link:hover {
+  .identity-mark {
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    font-weight: 400;
+    line-height: 1;
     color: var(--accent);
+    letter-spacing: -0.02em;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .identity-link:hover {
+      color: var(--accent);
+    }
   }
 
   .header-right {
     display: flex;
     align-items: center;
-    gap: var(--space-6);
+    gap: var(--space-4);
     flex-wrap: wrap;
   }
 
-  .nav-list {
+  .header-right nav {
     display: flex;
-    gap: var(--space-2);
     align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-1);
   }
 
-  .nav-link {
+  .header-right nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: var(--space-3);
     font-size: 0.9375rem;
     color: var(--secondary);
     text-decoration: none;
-    min-height: 44px;
-    display: inline-flex;
-    align-items: center;
-    padding-inline: var(--space-2);
+    border-radius: var(--radius-surface);
+    transition: color var(--duration-fast) var(--ease-out),
+                background-color var(--duration-fast) var(--ease-out);
   }
 
-  .nav-link:hover {
-    color: var(--text);
-    text-decoration: underline;
-    text-decoration-color: var(--accent);
+  .header-right nav a[aria-current="page"] {
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .header-right nav a:hover {
+      color: var(--text);
+      background-color: var(--surface);
+    }
+
+    .header-right nav a[aria-current="page"]:hover {
+      color: var(--accent-hover);
+    }
   }
 
   @media (max-width: 639px) {
     .header-inner {
       flex-direction: column;
-      align-items: flex-start;
-      gap: var(--space-3);
+      align-items: stretch;
+      gap: var(--space-2);
     }
-    
+
     .header-right {
       width: 100%;
       justify-content: space-between;
-      align-items: center;
+      gap: var(--space-2);
+    }
+
+    .header-right nav {
+      margin-inline-start: calc(var(--space-2) * -1);
+    }
+
+    .header-right nav a {
+      padding-inline: var(--space-2);
+      font-size: 0.875rem;
     }
   }
 </style>

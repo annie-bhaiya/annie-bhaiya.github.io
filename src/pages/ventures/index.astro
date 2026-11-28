@@ -1,7 +1,7 @@
 ---
 // src/pages/ventures/index.astro
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { profile } from "../../data/profile";
+import BrandMark from "../../components/BrandMark.astro";
 ---
 
 <BaseLayout
@@ -23,7 +23,10 @@ import { profile } from "../../data/profile";
           <span class="status-pill closed mono">Closed</span>
           <span class="period mono">Jun 2026 – Aug 2026</span>
         </div>
-        <h2 class="card-title">HighLift Pages</h2>
+        <div class="card-title-row">
+          <BrandMark src="/images/logos/highlift.png" surface="light" size={34} />
+          <h2 class="card-title">HighLift Pages</h2>
+        </div>
         <p class="card-sub">Web development and digital landing page agency.</p>
         <p class="card-summary">
           Structured as an agile agency delivering tailored landing page architectures and deployment pipelines for early-stage founders and initiatives.
@@ -38,7 +41,10 @@ import { profile } from "../../data/profile";
           <span class="status-pill closed mono">Closed</span>
           <span class="period mono">2024</span>
         </div>
-        <h2 class="card-title">chehra.ai</h2>
+        <div class="card-title-row">
+          <BrandMark src="/images/logos/chehra.jpg" surface="bleed" size={34} />
+          <h2 class="card-title">chehra.ai</h2>
+        </div>
         <p class="card-sub">AI virtual influencer generation platform and creator marketplace.</p>
         <p class="card-summary">
           Explored single-prompt generation of consistent synthetic models to democratize influencer marketing for small businesses and digital creators.
@@ -53,7 +59,10 @@ import { profile } from "../../data/profile";
           <span class="status-pill closed mono">Closed</span>
           <span class="period mono">Prior</span>
         </div>
-        <h2 class="card-title">rutwa.in</h2>
+        <div class="card-title-row">
+          <BrandMark src="/images/logos/rutwa.png" surface="light" size={34} />
+          <h2 class="card-title">rutwa.in</h2>
+        </div>
         <p class="card-sub">Direct-to-consumer apparel and custom graphic T-shirt brand.</p>
         <p class="card-summary">
           An e-commerce storefront handling regional textile manufacturing, custom apparel printing, and physical fulfillment across India.
@@ -104,6 +113,13 @@ import { profile } from "../../data/profile";
     border: 1px solid var(--divider);
     border-radius: var(--radius-surface);
     padding: var(--space-6);
+    transition: border-color var(--duration-fast) var(--ease-out);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .venture-card:hover {
+      border-color: var(--control-border);
+    }
   }
 
   @media (min-width: 640px) {
@@ -132,6 +148,17 @@ import { profile } from "../../data/profile";
     color: var(--muted);
   }
 
+  .card-title-row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-bottom: var(--space-2);
+  }
+
+  .card-title-row .card-title {
+    margin-bottom: 0;
+  }
+
   .card-title {
     font-size: 1.5rem;
     color: var(--text);
@@ -157,6 +184,10 @@ import { profile } from "../../data/profile";
     font-weight: 500;
     color: var(--accent);
     text-decoration: none;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    transition: color var(--duration-fast) var(--ease-out);
   }
 
   .read-link:hover {
@@ -172,6 +203,10 @@ import { profile } from "../../data/profile";
     font-size: 0.9375rem;
     color: var(--secondary);
     text-decoration: none;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    transition: color var(--duration-fast) var(--ease-out);
   }
 
   .back-link:hover {

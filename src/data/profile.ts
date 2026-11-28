@@ -4,6 +4,8 @@ export interface SocialLink {
   hero: boolean;
 }
 
+export type LogoSurface = "clear" | "bleed" | "light";
+
 export interface Venture {
   name: string;
   period: string;
@@ -11,6 +13,8 @@ export interface Venture {
   status: "Closed" | "Active";
   context: string;
   detailRoute: string;
+  logo: string;
+  logoSurface: LogoSurface;
 }
 
 export interface Project {
@@ -64,7 +68,12 @@ export const profile = {
       }
     ],
     tech: "Python · Flet · OpenCV · Google ML Kit · Windows OCR · AES-256",
-    screenshot: "/images/documents-1440.png",
+    logo: "/images/logos/docyard.png",
+    logoSurface: "clear" as LogoSurface,
+    screenshot: "/images/docyard/02-documents.png",
+    screenshotWidth: 1920,
+    screenshotHeight: 1080,
+    screenshotAlt: "DocYard's encrypted local document vault, showing Passport, PAN card, Driving licence, and Degree certificate entries",
     detailRoute: "/work/docyard"
   },
 
@@ -75,7 +84,9 @@ export const profile = {
       description: "Web development agency",
       status: "Closed",
       context: "Shut down due to founder non-alignment; planned as short-term.",
-      detailRoute: "/ventures/highlift-pages"
+      detailRoute: "/ventures/highlift-pages",
+      logo: "/images/logos/highlift.png",
+      logoSurface: "light"
     },
     {
       name: "chehra.ai",
@@ -83,7 +94,9 @@ export const profile = {
       description: "AI virtual influencer platform",
       status: "Closed",
       context: "Prompt-based virtual influencer generation and marketplace. Co-founded with Aditya Saha.",
-      detailRoute: "/ventures/chehra"
+      detailRoute: "/ventures/chehra",
+      logo: "/images/logos/chehra.jpg",
+      logoSurface: "bleed"
     },
     {
       name: "rutwa.in",
@@ -91,7 +104,9 @@ export const profile = {
       description: "Apparel & T-shirt brand",
       status: "Closed",
       context: "Direct-to-consumer apparel and custom T-shirt venture.",
-      detailRoute: "/ventures/rutwa"
+      detailRoute: "/ventures/rutwa",
+      logo: "/images/logos/rutwa.png",
+      logoSurface: "light"
     }
   ] as Venture[],
 
@@ -122,5 +137,22 @@ export const profile = {
     }
   ] as Project[],
 
-  personalNote: "I'm studying B.Tech General Engineering at IIT Mandi, with graduation expected in 2030. Away from code, I write Hindi-Urdu poetry, play the harmonium, and enjoy Hindustani classical music. Mathematics and physics shape how I approach problems."
+  photos: {
+    portrait: {
+      src: "/images/me/main.png",
+      alt: "Divyansh Jain, CEO of DocYard and engineering student at IIT Mandi",
+      caption: "Divyansh Jain · CEO, DocYard · IIT Mandi",
+      width: 1254,
+      height: 1254,
+    },
+    photography: {
+      src: "/images/me/photography.jpg",
+      alt: "Divyansh Jain outdoors with a camera in Himachal Pradesh",
+      caption: "Behind the lens · Exploring mountain light and landscape geometry around Mandi",
+      width: 1174,
+      height: 2087,
+    },
+  },
+
+  personalNote: "I'm studying B.Tech General Engineering at IIT Mandi, with graduation expected in 2030. Away from code, I spend time doing photography across Himachal Pradesh, write Hindi-Urdu poetry, play the harmonium, and enjoy Hindustani classical music. Mathematics and physics shape how I approach problems."
 };

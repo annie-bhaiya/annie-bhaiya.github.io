@@ -1,269 +1,333 @@
 ---
-// src/pages/index.astro
 import BaseLayout from "../layouts/BaseLayout.astro";
 import DocYardCard from "../components/DocYardCard.astro";
 import VentureRow from "../components/VentureRow.astro";
 import WorkCard from "../components/WorkCard.astro";
-import CopyEmail from "../components/CopyEmail.astro";
+import Icon from "../components/icons/Icon.astro";
 import { profile } from "../data/profile";
-
-const heroSocials = profile.socials.filter(s => s.hero);
-const isDev = import.meta.env.DEV;
 ---
 
 <BaseLayout isHome={true}>
-  <div class="container">
-    <!-- Hero Section -->
-    <section class="hero-section">
-      <p class="hero-context mono">{profile.name} · {profile.context}</p>
-      <h1 class="hero-heading">{profile.heroHeading}</h1>
-      <p class="hero-bio">{profile.heroBio}</p>
-
-      <div class="hero-actions">
-        <a
-          href={profile.docyardUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="primary-btn"
-        >
-          Explore DocYard &rarr;
-        </a>
-        <CopyEmail email={profile.email} />
+  <div class="container container-wide home">
+    <section class="intro">
+      <div class="intro-copy">
+        <h1>Building software.<br /><em>Making it matter.</em></h1>
+        <p class="intro-bio">{profile.heroBio}</p>
+        <div class="intro-actions">
+          <a class="button-primary" href="#work">
+            <span>Explore my work</span>
+            <Icon name="arrow-right" size={18} />
+          </a>
+          <a class="text-action" href="#contact">
+            <span>Get in touch</span>
+            <Icon name="arrow-down" size={17} />
+          </a>
+        </div>
+        <div class="intro-note">
+          <span>Currently building <a href="/work/docyard">DocYard</a></span>
+          <span class="mono">{profile.location}</span>
+        </div>
       </div>
-
-      <div class="hero-meta">
-        <nav class="hero-socials" aria-label="Quick links">
-          {heroSocials.map(social => (
-            <a
-              href={social.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="hero-social-link"
-            >
-              {social.label}
-            </a>
-          ))}
-        </nav>
-        <span class="location-tag mono">Based in {profile.location}</span>
-      </div>
+      <figure class="intro-portrait">
+        <img
+          src={profile.photos.portrait.src}
+          alt={profile.photos.portrait.alt}
+          width={profile.photos.portrait.width}
+          height={profile.photos.portrait.height}
+          fetchpriority="high"
+        />
+        <figcaption>
+          <span class="portrait-name">Divyansh Jain</span>
+          <span>IIT Mandi / CEO, DocYard</span>
+        </figcaption>
+      </figure>
     </section>
 
-    <!-- DocYard Spotlight -->
-    <section id="work" class="section-block">
-      <div class="section-header">
-        <h2 class="section-title">Current work</h2>
+    <section id="work" class="feature-section">
+      <div class="section-heading-row">
+        <h2>What I'm building</h2>
+        <span class="quiet-label">An ongoing practice</span>
       </div>
       <DocYardCard />
     </section>
 
-    <!-- Venture Log -->
-    <section id="logs" class="section-block">
-      <div class="section-header">
-        <div class="section-header-row">
-          <h2 class="section-title">Previous ventures</h2>
-          <a href="/ventures" class="view-all-link">All venture logs &rarr;</a>
-        </div>
-        <p class="section-sub">
-          Before DocYard, I worked on a web development agency, an AI startup, and an apparel brand. Those ventures are closed.
+    <section id="lab" class="split-section">
+      <div class="section-intro">
+        <h2>Systems,<br /><em>under the hood.</em></h2>
+        <p>
+          A selection of engineering work, from financial reconciliation to agent
+          policies and root-cause triage.
         </p>
+        <a class="text-action" href="/work">
+          <span>All case studies</span>
+          <Icon name="arrow-right" size={17} />
+        </a>
       </div>
-      <div class="ventures-list">
-        {profile.ventures.map(venture => (
-          <VentureRow venture={venture} />
-        ))}
+      <div class="project-index">
+        {profile.projects.map((project) => <WorkCard project={project} />)}
       </div>
     </section>
 
-    <!-- Selected Engineering Work -->
-    <section id="lab" class="section-block">
-      <div class="section-header">
-        <div class="section-header-row">
-          <h2 class="section-title">Selected engineering work</h2>
-          <a href="/work" class="view-all-link">All case studies &rarr;</a>
-        </div>
-        <p class="section-sub">
-          A selection of systems I've worked on, from dispute subledgers to autonomous agent spending policies and root-cause triage.
+    <section id="logs" class="split-section venture-section">
+      <div class="section-intro">
+        <h2>Built. Learned.<br /><em>Moved forward.</em></h2>
+        <p>
+          Before DocYard: an agency, an AI startup, and an apparel brand. Honest
+          notes on what worked, what didn't, and why they closed.
         </p>
+        <a class="text-action" href="/ventures">
+          <span>The venture archive</span>
+          <Icon name="arrow-right" size={17} />
+        </a>
       </div>
-      <div class="projects-list">
-        {profile.projects.map(project => (
-          <WorkCard project={project} />
-        ))}
+      <div class="venture-index">
+        {profile.ventures.map((venture) => <VentureRow venture={venture} />)}
       </div>
     </section>
 
-    <!-- A Little Beyond The Work -->
-    <section id="about" class="section-block">
-      <div class="section-header">
-        <h2 class="section-title">A little beyond the work</h2>
-      </div>
-      <div class="beyond-content">
-        <p class="beyond-text">{profile.personalNote}</p>
-        {isDev && (
-          <aside class="dev-portrait-note mono">
-            [Dev mode: Personal portrait configured behind feature flag; omitted in production]
-          </aside>
-        )}
+    <section id="about" class="about-section">
+      <figure>
+        <img
+          src={profile.photos.photography.src}
+          alt={profile.photos.photography.alt}
+          width={profile.photos.photography.width}
+          height={profile.photos.photography.height}
+        />
+        <figcaption>Giving the peak pose for a mid shot</figcaption>
+      </figure>
+      <div class="about-copy">
+        <h2>A little beyond<br /><em>the screen.</em></h2>
+        <p>{profile.personalNote}</p>
+        <a class="text-action" href="/now">
+          <span>What I'm up to now</span>
+          <Icon name="arrow-right" size={17} />
+        </a>
       </div>
     </section>
   </div>
 </BaseLayout>
 
 <style>
-  /* Hero */
-  .hero-section {
-    padding-top: var(--space-8);
-    margin-bottom: var(--section-gap);
+  .home {
+    padding-top: clamp(2.25rem, 5vw, 4rem);
   }
 
-  .hero-context {
-    color: var(--muted);
-    font-size: 0.9375rem;
-    margin-bottom: var(--space-4);
+  /* Hero / Intro */
+  .intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-8);
+    align-items: start;
   }
 
-  .hero-heading {
-    margin-bottom: var(--space-6);
-    color: var(--text);
+  @media (min-width: 860px) {
+    .intro {
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.85fr);
+      gap: clamp(2rem, 5vw, 4.5rem);
+      align-items: center;
+    }
   }
 
-  .hero-bio {
-    font-size: 1.125rem;
-    line-height: 1.6;
+  .intro-copy {
+    min-width: 0;
+  }
+
+  .intro-bio {
+    font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+    line-height: 1.65;
     color: var(--secondary);
+    max-width: 50ch;
+    margin-top: var(--space-6);
     margin-bottom: var(--space-8);
   }
 
-  .hero-actions {
+  .intro-actions {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--space-4);
+    gap: var(--space-3) var(--space-6);
     margin-bottom: var(--space-8);
   }
 
-  .primary-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 44px;
-    padding: var(--space-2) var(--space-6);
-    font-size: 0.9375rem;
-    font-weight: 500;
-    color: var(--on-accent);
-    background-color: var(--accent);
-    border-radius: var(--radius-action);
-    text-decoration: none;
-    transition: opacity 150ms ease;
-  }
-
-  .primary-btn:hover {
-    opacity: 0.9;
-    color: var(--on-accent);
-  }
-
-  .hero-meta {
+  .intro-note {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: var(--space-4);
+    align-items: baseline;
+    gap: var(--space-2) var(--space-6);
     padding-top: var(--space-4);
     border-top: 1px solid var(--divider);
-  }
-
-  .hero-socials {
-    display: flex;
-    gap: var(--space-4);
-  }
-
-  .hero-social-link {
     font-size: 0.875rem;
-    color: var(--secondary);
-    text-decoration: none;
-    min-height: 44px;
-    display: inline-flex;
-    align-items: center;
+    color: var(--muted);
   }
 
-  .hero-social-link:hover {
+  .intro-note a {
     color: var(--text);
-    text-decoration: underline;
+    font-weight: 500;
     text-decoration-color: var(--accent);
   }
 
-  .location-tag {
+  .intro-portrait {
+    margin: 0;
+    max-width: 24rem;
+    background-color: var(--surface);
+    border: 1px solid var(--divider);
+    border-radius: var(--radius-surface);
+    overflow: hidden;
+  }
+
+  @media (min-width: 860px) {
+    .intro-portrait {
+      max-width: none;
+      justify-self: end;
+      width: 100%;
+    }
+  }
+
+  .intro-portrait img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+  }
+
+  .intro-portrait figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-1) var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    border-top: 1px solid var(--divider);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+
+  .portrait-name {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  /* Feature Section (DocYard) */
+  .section-heading-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-2) var(--space-4);
+    margin-bottom: var(--space-6);
+  }
+
+  .quiet-label {
+    font-family: var(--font-mono);
     font-size: 0.8125rem;
     color: var(--muted);
   }
 
-  /* Section Common */
-  .section-block {
-    margin-bottom: var(--section-gap);
+  /* Split Sections (Work & Ventures) */
+  .split-section {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-6);
+    align-items: start;
   }
 
-  .section-header {
-    margin-bottom: var(--space-6);
-  }
+  @media (min-width: 860px) {
+    .split-section {
+      grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.35fr);
+      gap: clamp(2rem, 5vw, 4.5rem);
+    }
 
-  .section-header-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    flex-wrap: wrap;
-    gap: var(--space-2);
-    margin-bottom: var(--space-2);
-  }
-
-  .section-title {
-    margin-bottom: 0;
-  }
-
-  .view-all-link {
-    font-size: 0.875rem;
-    color: var(--accent);
-    text-decoration: none;
-    font-weight: 500;
-    min-height: 44px;
-    display: inline-flex;
-    align-items: center;
-  }
-
-  .view-all-link:hover {
-    text-decoration: underline;
-  }
-
-  .section-sub {
-    font-size: 1rem;
-    color: var(--secondary);
-    line-height: 1.5;
-  }
-
-  /* Beyond */
-  .beyond-content {
-    background-color: var(--surface);
-    border: 1px solid var(--divider);
-    border-radius: var(--radius-surface);
-    padding: var(--space-6);
-  }
-
-  @media (min-width: 640px) {
-    .beyond-content {
-      padding: var(--space-8);
+    .section-intro {
+      position: sticky;
+      top: var(--space-8);
     }
   }
 
-  .beyond-text {
-    font-size: 1.0625rem;
-    line-height: 1.6;
-    color: var(--text);
+  .section-intro {
+    min-width: 0;
   }
 
-  .dev-portrait-note {
-    margin-top: var(--space-4);
+  .section-intro h2 {
+    margin-bottom: var(--space-4);
+  }
+
+  .section-intro p {
+    font-size: 0.9375rem;
+    line-height: 1.65;
+    color: var(--secondary);
+    max-width: 38ch;
+    margin-bottom: var(--space-4);
+  }
+
+  .project-index,
+  .venture-index {
+    min-width: 0;
+  }
+
+  /* About Section */
+  .about-section {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-8);
+    align-items: center;
+    margin-bottom: clamp(3.5rem, 7vw, 5.5rem);
+  }
+
+  @media (min-width: 768px) {
+    .about-section {
+      grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+      gap: clamp(2rem, 5vw, 4.5rem);
+    }
+  }
+
+  .about-section figure {
+    margin: 0;
+    max-width: 24rem;
+    background-color: var(--surface);
+    border: 1px solid var(--divider);
+    border-radius: var(--radius-surface);
+    overflow: hidden;
+  }
+
+  @media (min-width: 768px) {
+    .about-section figure {
+      max-width: none;
+    }
+  }
+
+  .about-section figure img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: center 45%;
+    display: block;
+  }
+
+  .about-section figcaption {
+    padding: var(--space-3) var(--space-4);
+    border-top: 1px solid var(--divider);
+    font-family: var(--font-mono);
     font-size: 0.75rem;
+    line-height: 1.45;
     color: var(--muted);
-    border-top: 1px dashed var(--divider);
-    padding-top: var(--space-2);
+  }
+
+  .about-copy {
+    min-width: 0;
+  }
+
+  .about-copy h2 {
+    margin-bottom: var(--space-4);
+  }
+
+  .about-copy p {
+    font-size: 1rem;
+    line-height: 1.65;
+    color: var(--secondary);
+    max-width: 52ch;
+    margin-bottom: var(--space-4);
   }
 </style>

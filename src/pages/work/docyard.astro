@@ -1,6 +1,7 @@
 ---
 // src/pages/work/docyard.astro
 import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { profile } from "../../data/profile";
 ---
 
 <ArticleLayout
@@ -12,6 +13,8 @@ import ArticleLayout from "../../layouts/ArticleLayout.astro";
   backHref="/work"
   backText="Back to Selected Work"
   repoUrl="https://github.com/annie-bhaiya/docyard-website"
+  logo={profile.docyard.logo}
+  logoSurface={profile.docyard.logoSurface}
 >
   <h2>1. Context & Executive Summary</h2>
   <p>
@@ -71,12 +74,10 @@ import ArticleLayout from "../../layouts/ArticleLayout.astro";
 
   <figure>
     <img
-      src="/images/health-restored-1440.png"
-      alt="DocYard Document Health Check interface showing discrepancy detection between Aadhaar and secondary school marksheets"
-      width="1440"
-      height="900"
-      loading="lazy"
-      decoding="async"
+      src="/images/docyard/07-document-health.png"
+      alt="DocYard Document Health Check interface showing discrepancy evaluation across saved documents"
+      width="1920"
+      height="1080"
     />
     <figcaption>Figure 1: Document Health Check interface isolating demographic discrepancies across records.</figcaption>
   </figure>
@@ -93,6 +94,16 @@ import ArticleLayout from "../../layouts/ArticleLayout.astro";
     <li><strong>Multi-Scale Segment Processing:</strong> Preserves fine textual details on tall or high-resolution scans without destructive downsampling.</li>
     <li><strong>Deterministic Heuristic Scoring:</strong> Filters noise and verifies extraction completeness before saving records to the encrypted vault.</li>
   </ul>
+
+  <figure>
+    <img
+      src="/images/docyard/04-extracted-details.png"
+      alt="DocYard Smart Document Details interface showing local on-device OCR extraction and editable identity fields"
+      width="1920"
+      height="1080"
+    />
+    <figcaption>Figure 2: On-device OCR extraction and Smart Document Details running locally with zero cloud upload.</figcaption>
+  </figure>
 
   <h3>C. Examination Presets & Regulatory Compliance</h3>
   <p>
@@ -136,14 +147,12 @@ import ArticleLayout from "../../layouts/ArticleLayout.astro";
 
   <figure>
     <img
-      src="/images/applications-1440.png"
-      alt="DocYard application presets and preparation checklist interface"
-      width="1440"
-      height="900"
-      loading="lazy"
-      decoding="async"
+      src="/images/docyard/06-applications.png"
+      alt="DocYard Applications view listing JEE Main 2027, NEET UG 2026, and CUET UG 2026 submission checklists"
+      width="1920"
+      height="1080"
     />
-    <figcaption>Figure 2: Application presets interface managing JEE Main, NEET UG, and CUET UG submission packages.</figcaption>
+    <figcaption>Figure 3: Application presets interface managing JEE Main, NEET UG, and CUET UG submission packages.</figcaption>
   </figure>
 
   <h2>4. Engineering & Reliability Standards</h2>
