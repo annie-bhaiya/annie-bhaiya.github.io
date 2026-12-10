@@ -1,6 +1,8 @@
 # Portfolio Implementation Plan: divyansh.live
 
-Prepared on 23 November 2026. This plan details the execution steps to build and verify the personal engineering portfolio for Divyansh Jain (`divyansh.live`) following the approved specifications in `docs/CONTENT.md`, `docs/DESIGN.md`, `docs/DOCYARD.md`, `docs/VENTURES.md`, `docs/PROJECTS.md`, `docs/NOW.md`, and `docs/ARCHITECTURE.md`.
+> Historical plan from 23 November 2026. The site has evolved since this was written; use the [current architecture guide](../ARCHITECTURE.md) and [specification index](../../specs/README.md) for active guidance. Paths and implementation details below are preserved as originally planned.
+
+Prepared on 23 November 2026. This plan details the execution steps to build and verify the personal engineering portfolio for Divyansh Jain (`divyansh.live`) following the approved specifications now stored in `specs/`, with the current architecture guide at `docs/ARCHITECTURE.md`.
 
 ---
 
@@ -25,7 +27,7 @@ Prepared on 23 November 2026. This plan details the execution steps to build and
 ### Phase 2: Design Tokens, Typography & Assets
 - Create `src/styles/tokens.css` defining Warm Paper and Carbon Ink color tokens, font families, and spacing scale.
 - Create `src/styles/global.css` with semantic CSS reset, container constraint (`min(60ch, calc(100% - 2 * var(--gutter)))`), typography scale, and focus outlines.
-- Import Google Fonts (`Instrument Serif` and `Instrument Sans`) with robust system fallbacks (`Georgia` and system sans-serif).
+- Import Google Fonts (`Instrument Serif` and `Geist`) with robust system fallbacks (`Georgia` and system sans-serif).
 - Copy verified screenshots from `docyard/design-applied/` into `public/images/` (`documents-1440.png`, `health-restored-1440.png`, `applications-1440.png`, `editor-desktop.png`).
 
 ### Phase 3: Data Architecture & Components

@@ -1,6 +1,6 @@
 # Portfolio content specification
 
-Prepared 23 November 2026. This file defines copy, content selection, routes, and publication gates for divyansh.live. DESIGN.md defines presentation and implementation behavior.
+Prepared 23 November 2026. This file defines copy, content selection, routes, and publication gates for divyansh.live. [DESIGN.md](DESIGN.md) defines presentation and implementation behavior.
 
 ## Sources and editorial decisions
 

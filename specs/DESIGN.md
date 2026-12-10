@@ -1,6 +1,6 @@
 # Portfolio design and build brief
 
-Prepared 23 November 2026. Use `docs/CONTENT.md` as the source of copy, exact URLs, route inventory, and publication gates.
+Prepared 23 November 2026. Use [CONTENT.md](CONTENT.md) as the source of copy, exact URLs, route inventory, and publication gates.
 
 ## Direction
 
@@ -18,10 +18,10 @@ Specific choices made for this build: Instrument Serif headings, Instrument Sans
 4. **Venture log:** three editorial rows with name, period, concise description, and lifecycle status ("Closed"); thin dividers. HighLift Pages (Jun 2026 – Aug 2026), chehra.ai (2024), rutwa.in.
 5. **Engineering work:** three compact entries with direct links to verified GitHub repositories (`annie-bhaiya/rp`, `annie-bhaiya/agentkey-policy-proxy`, `annie-bhaiya/midnight-ghost`).
 6. **Writing:** hairline-separated title/date rows, rendered only for completed entries (omitted initially).
-7. **Personal note:** one short paragraph; portrait image is restricted to development mode and omitted from production builds.
+7. **Personal note & imagery:** one short paragraph accompanied by authentic portrait and photography field notes (`/public/images/me/`), framed in Warm Paper / Carbon Ink surfaces with responsive captions.
 8. **Contact/footer:** invitation, single visible address (`divyansh@docyard.live`), copy/send actions, all six labelled social links.
 
-Homepage navigation targets must match `docs/CONTENT.md`. On child pages use `/#work`, `/#logs`, `/now`, and `/#contact`. Detail pages use the same shell, a back link, one H1, metadata, readable prose, evidence, and limitations.
+Homepage navigation targets must match [CONTENT.md](CONTENT.md). On child pages use `/#work`, `/#logs`, `/now`, and `/#contact`. Detail pages use the same shell, a back link, one H1, metadata, readable prose, evidence, and limitations.
 
 ## Layout and spacing
 
@@ -95,11 +95,11 @@ Semantic list with heading, period, description, and status. Ordered chronologic
 
 ### DocYard evidence surface
 
-Real screenshots sourced from `docyard/design-applied/` (`documents-1440.png`, `health-restored-1440.png`) showing the local document vault and health check in action, with intrinsic dimensions and responsive images. If media is unavailable, cleanly fall back to text.
+Use reviewed screenshots in `public/images/docyard/` to show the document vault and health check, with intrinsic dimensions and responsive sizing. Private source captures in `docyard/design-applied/` are local reference material; do not publish them directly. If media is unavailable, fall back to text.
 
-### Personal portrait handling
+### Personal photography and portrait handling
 
-The personal portrait is configured behind a development-mode flag (`import.meta.env.DEV`). In production builds, the layout renders as a pure text narrative without empty image boxes.
+Authentic portrait and field photography (`/images/me/main.png` and `/images/me/photography.jpg`) are embedded with intrinsic dimensions (1254 × 1254 and 1174 × 2087), semantic figure tags, and responsive scaling.
 
 ## Build architecture
 
@@ -111,20 +111,18 @@ src/
   layouts/          BaseLayout, ArticleLayout
   styles/           tokens.css, global.css
   data/             profile.ts
-  content/          ventures/, work/
-  pages/            index.astro, now.astro, 404.astro
-  content.config.ts
+  pages/            index.astro, now.astro, colophon.astro, 404.astro, work/, ventures/
 public/
-  images/           docyard screenshots, share cards
-  fonts/            Instrument Serif, Instrument Sans
-docs/
+  images/           docyard screenshots, logos, personal photography
+specs/
   CONTENT.md        Full content specification
   DESIGN.md         Design brief & tokens
   DOCYARD.md        DocYard product & technical dossier
   VENTURES.md       Venture post-mortems and history
   PROJECTS.md       Engineering work dossiers and repository index
   NOW.md            /now page specifications
-  ARCHITECTURE.md   System architecture and build guide
+docs/
+  ARCHITECTURE.md   Current architecture and development guide
 ```
 
-Shared profile data holds name, canonical URL, primary email (`divyansh@docyard.live`), and all six social profiles from `docs/CONTENT.md`.
+Shared profile data holds name, canonical URL, primary email (`divyansh@docyard.live`), and all six social profiles from [CONTENT.md](CONTENT.md).

@@ -42,8 +42,9 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Build site with Astro
-        run: pnpm run build
+      - name: Verify and build site
+        shell: pwsh
+        run: ./scripts/production/build.ps1
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
