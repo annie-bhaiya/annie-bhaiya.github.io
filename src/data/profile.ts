@@ -4,8 +4,6 @@ export interface SocialLink {
   hero: boolean;
 }
 
-export type LogoSurface = "clear" | "bleed" | "light";
-
 export interface Venture {
   name: string;
   period: string;
@@ -13,8 +11,6 @@ export interface Venture {
   status: "Closed" | "Active";
   context: string;
   detailRoute: string;
-  logo: string;
-  logoSurface: LogoSurface;
 }
 
 export interface Project {
@@ -35,9 +31,7 @@ export const profile = {
   email: "divyansh@docyard.live",
   website: "https://divyansh.live",
   docyardUrl: "https://docyard.live",
-  heroHeading: "Building simpler ways to manage sensitive documents.",
-  heroBio: "I'm a first-year General Engineering student at IIT Mandi and CEO of DocYard. I build full-stack software, with a focus on practical AI and privacy-first tools.",
-  
+
   socials: [
     { label: "GitHub", url: "https://github.com/annie-bhaiya", hero: true },
     { label: "LinkedIn", url: "https://linkedin.com/in/annie-bhaiya", hero: true },
@@ -51,7 +45,7 @@ export const profile = {
     heading: "Currently building DocYard",
     role: "CEO · 2026–present",
     status: "In development",
-    summary: "Managing sensitive documents often means juggling files, fixing formats, and checking that details match. DocYard brings an encrypted personal document vault and document utilities into one place, with local storage and offline tools at its core.",
+    summary: "An encrypted vault that checks identity records for mismatched details and prepares files for exam applications. Documents stay on your device.",
     userFocus: "Students preparing for competitive examinations (JEE Main, NEET UG, CUET UG) and individuals managing identity and application documents in India.",
     capabilities: [
       {
@@ -68,12 +62,6 @@ export const profile = {
       }
     ],
     tech: "Python · Flet · OpenCV · Google ML Kit · Windows OCR · AES-256",
-    logo: "/images/logos/docyard.png",
-    logoSurface: "clear" as LogoSurface,
-    screenshot: "/images/docyard/02-documents.png",
-    screenshotWidth: 1920,
-    screenshotHeight: 1080,
-    screenshotAlt: "DocYard's encrypted local document vault, showing Passport, PAN card, Driving licence, and Degree certificate entries",
     detailRoute: "/work/docyard"
   },
 
@@ -83,10 +71,8 @@ export const profile = {
       period: "Jun 2026 – Aug 2026",
       description: "Web development agency",
       status: "Closed",
-      context: "Shut down due to founder non-alignment; planned as short-term.",
-      detailRoute: "/ventures/highlift-pages",
-      logo: "/images/logos/highlift.png",
-      logoSurface: "light"
+      context: "A short-term agency building landing pages for early-stage founders.",
+      detailRoute: "/ventures/highlift-pages"
     },
     {
       name: "chehra.ai",
@@ -94,26 +80,22 @@ export const profile = {
       description: "AI virtual influencer platform",
       status: "Closed",
       context: "Prompt-based virtual influencer generation and marketplace. Co-founded with Aditya Saha.",
-      detailRoute: "/ventures/chehra",
-      logo: "/images/logos/chehra.jpg",
-      logoSurface: "bleed"
+      detailRoute: "/ventures/chehra"
     },
     {
       name: "rutwa.in",
-      period: "Prior",
+      period: "Before 2024",
       description: "Apparel & T-shirt brand",
       status: "Closed",
       context: "Direct-to-consumer apparel and custom T-shirt venture.",
-      detailRoute: "/ventures/rutwa",
-      logo: "/images/logos/rutwa.png",
-      logoSurface: "light"
+      detailRoute: "/ventures/rutwa"
     }
   ] as Venture[],
 
   projects: [
     {
       name: "ResolvePay Rescue",
-      summary: "An e-commerce dispute-resolution platform that models deterministic policy remedies and reconciles funds in an append-only double-entry subledger.",
+      summary: "A dispute system that applies refund policies and records each change to an order in a double-entry ledger.",
       tech: "TypeScript, Next.js 15, NestJS, PostgreSQL 16 (Drizzle ORM), Zod",
       period: "November 2026",
       repo: "https://github.com/annie-bhaiya/rp",
@@ -121,7 +103,7 @@ export const profile = {
     },
     {
       name: "AgentKey",
-      summary: "A non-custodial session-key policy vault exploring on-chain spending limits for autonomous AI agents using account abstraction and ephemeral session keys.",
+      summary: "A vault that lets AI agents spend within a set budget using temporary keys and on-chain rules.",
       tech: "Solidity, ERC-4337, Hardhat, Next.js, Sepolia",
       period: "November 2026",
       repo: "https://github.com/annie-bhaiya/agentkey-policy-proxy",
@@ -129,30 +111,13 @@ export const profile = {
     },
     {
       name: "Aegis-9",
-      summary: "A root-cause triage system ('The Midnight Ghost in Cluster 9') combining DuckDB recursive CTEs, causal discovery, and a budget-constrained LangGraph agent.",
+      summary: "An incident triage tool that traces an outage across services to find where the first failure happened.",
       tech: "Python, DuckDB, causal-learn, LangGraph, Azure",
       period: "September 2026",
       repo: "https://github.com/annie-bhaiya/midnight-ghost",
       detailRoute: "/work/aegis-9"
     }
   ] as Project[],
-
-  photos: {
-    portrait: {
-      src: "/images/me/main.png",
-      alt: "Divyansh Jain, CEO of DocYard and engineering student at IIT Mandi",
-      caption: "Divyansh Jain · CEO, DocYard · IIT Mandi",
-      width: 1254,
-      height: 1254,
-    },
-    photography: {
-      src: "/images/me/photography.jpg",
-      alt: "Divyansh Jain outdoors with a camera in Himachal Pradesh",
-      caption: "Behind the lens · Exploring mountain light and landscape geometry around Mandi",
-      width: 1174,
-      height: 2087,
-    },
-  },
 
   personalNote: "I'm studying B.Tech General Engineering at IIT Mandi, with graduation expected in 2030. Away from code, I spend time doing photography across Himachal Pradesh, write Hindi-Urdu poetry, play the harmonium, and enjoy Hindustani classical music. Mathematics and physics shape how I approach problems."
 };

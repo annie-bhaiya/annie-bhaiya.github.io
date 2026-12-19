@@ -1,5 +1,6 @@
 ---
 // src/pages/work/resolvepay.astro
+import Diagram from "../../components/Diagram.astro";
 import ArticleLayout from "../../layouts/ArticleLayout.astro";
 ---
 
@@ -36,14 +37,12 @@ import ArticleLayout from "../../layouts/ArticleLayout.astro";
     ResolvePay enforces strict financial and mathematical invariants across all dispute lifecycle events:
   </p>
 
-  <pre><code>┌───────────────────────────────────────────────────────────────────────┐
-│                       DISPUTE SUBLEDGER INVARIANTS                    │
-├───────────────────────────────────────────────────────────────────────┤
-│ 1. Append-Only: No transaction row is ever mutated or deleted.        │
-│ 2. Double-Entry Balance: SUM(debits) - SUM(credits) == 0 for all IDs. │
-│ 3. Zero-Sum Escrow: Escrowed funds match verified gateway deposits.   │
-│ 4. Deterministic Remedies: Policy(dispute_evidence) -> Action.        │
-└───────────────────────────────────────────────────────────────────────┘</code></pre>
+  <Diagram title="Dispute ledger rules" items={[
+    ["Append-only","Existing transaction rows stay unchanged. Corrections create new entries."],
+    ["Double entry","Debits and credits must balance for each transaction ID."],
+    ["Escrow","Funds held in escrow must match verified gateway deposits."],
+    ["Remedies","A given policy and set of evidence always produce the same decision."]
+  ]} />
 
   <h3>A. Double-Entry Subledger Model</h3>
   <p>

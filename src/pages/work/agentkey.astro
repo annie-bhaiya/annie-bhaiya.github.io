@@ -1,5 +1,6 @@
 ---
 // src/pages/work/agentkey.astro
+import Diagram from "../../components/Diagram.astro";
 import ArticleLayout from "../../layouts/ArticleLayout.astro";
 ---
 
@@ -32,27 +33,12 @@ import ArticleLayout from "../../layouts/ArticleLayout.astro";
   </ul>
 
   <h2>3. The AgentKey Architecture</h2>
-  <pre><code>[ Agent Intent ]
-       │ (Signs intent with ephemeral session key)
-       ▼
-[ Gas Relayer ]
-       │ (Submits transaction & pays gas fees)
-       ▼
-┌───────────────────────────────────────────────────────────────────────┐
-│                    AgentKey Policy Vault (Solidity)                   │
-│                                                                       │
-│   1. Verify Session Key signature against registered session hash     │
-│   2. Check Target Contract against Allowed Whitelist                  │
-│   3. Check Function Selector against Allowed Interface                │
-│   4. Enforce Call Value <= MAX_PER_TRANSACTION                        │
-│   5. Enforce Cumulative Window Value <= ROLLING_24H_CAP               │
-└───────────────────────────────────────────────────────────────────────┘
-       │                                       │
-  [ ALLOWED ]                             [ BLOCKED ]
-       │                                       │
-       ▼                                       ▼
-[ Target Protocol ]                 Revert: TARGET_NOT_ALLOWED
-(e.g., Compute Provider)            or EXCEEDS_LIMIT (Zero Loss)</code></pre>
+  <Diagram title="Spending policy" flow items={[
+    ["Agent intent","The agent signs its request with a temporary session key."],
+    ["Gas relayer","The relayer submits the transaction and pays the gas fee."],
+    ["Policy vault","The contract checks the signature, target, function selector, per-call value, and rolling 24-hour cap."],
+    ["Execution","Approved requests reach the target. Invalid targets or excess spending revert the transaction."]
+  ]} />
 
   <h2>4. Core Security Capabilities</h2>
 

@@ -4,17 +4,16 @@ import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import { profile } from "../data/profile";
 import "../styles/global.css";
+import "../styles/print.css";
 
 interface Props {
   title?: string;
   description?: string;
-  isHome?: boolean;
 }
 
 const {
   title = "Divyansh Jain — Building DocYard",
   description = "General Engineering student at IIT Mandi and CEO of DocYard. Selected engineering work, venture notes, and current projects.",
-  isHome = false,
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site || "https://divyansh.live");
@@ -48,7 +47,7 @@ const personJsonLd = {
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalURL} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23f33a1b' d='M13 0h6v32h-6zM0 13h32v6H0zM2 6l4-4 24 24-4 4zM2 26L26 2l4 4L6 30z'/%3E%3C/svg%3E" />
 
     <!-- Open Graph -->
     <meta property="og:title" content={title} />
@@ -64,13 +63,7 @@ const personJsonLd = {
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
 
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Instrument+Serif:ital@0;1&display=swap"
-      rel="stylesheet"
-    />
+    <slot name="head" />
 
     <!-- Theme Initialization (Pre-paint to prevent FOIT) -->
     <script is:inline>
@@ -91,25 +84,29 @@ const personJsonLd = {
     <!-- Structured Data -->
     <script type="application/ld+json" set:html={JSON.stringify(personJsonLd)} />
   </head>
-  <body>
+  <body id="top">
     <a href="#main" class="skip-link">Skip to main content</a>
-    <Header isHome={isHome} />
+    <Header />
     <main id="main">
       <slot />
     </main>
     <Footer />
-
-    <!-- Scroll Storytelling & View Continuity (GSAP & ScrollTrigger) -->
     <script>
-      import { initScrollStorytelling } from "../scripts/scroll-storytelling";
-
-      if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", initScrollStorytelling);
-      } else {
-        initScrollStorytelling();
-      }
-
-      document.addEventListener("astro:after-swap", initScrollStorytelling);
+      // Stop the continuous artwork when the page or its section is out of view.
+      const scenes = document.querySelectorAll("[data-motion]");
+      const visible = new Set<Element>();
+      const sync = () => scenes.forEach(scene => {
+        scene.toggleAttribute("data-rest", document.hidden || !visible.has(scene));
+      });
+      const observer = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) visible.add(entry.target);
+          else visible.delete(entry.target);
+        }
+        sync();
+      });
+      scenes.forEach(scene => observer.observe(scene));
+      document.addEventListener("visibilitychange", sync);
     </script>
   </body>
 </html>

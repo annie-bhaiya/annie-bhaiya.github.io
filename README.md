@@ -29,8 +29,8 @@ pnpm build
 | `src/components/` | Shared Astro components |
 | `src/data/profile.ts` | Shared identity, links, project, and venture data |
 | `src/styles/` | Global styles and design tokens |
-| `public/` | Files included in the published site |
+| `deployment/` | GitHub Pages domain and publishing markers |
 
-The private local `docyard/` research directory and `divyansh.md` draft are excluded from Git. Published DocYard images are in `public/images/docyard/`.
+The private local `docyard/` research directory and `divyansh.md` draft are excluded from Git. The site imports selected photographs, brand marks and DocYard screenshots from `public/images/`. Astro generates WebP images at build time, and the cover combines the portrait with SVG and canvas artwork.
 
 See the [architecture and development guide](docs/ARCHITECTURE.md) for data flow, asset handling, and deployment.

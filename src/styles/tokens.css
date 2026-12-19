@@ -1,64 +1,59 @@
-:root {
-  /* Warm Paper Palette (Default) */
-  --canvas: #FAF9F6;
-  --surface: #F0EFEA;
-  --surface-hover: #E7E6E0;
-  --text: #1C1C1A;
-  --secondary: #51514B;
-  --muted: #66665E;
-  --divider: #DADAD2;
-  --control-border: #76766C;
-  --accent: #0F6E4A;
-  --accent-hover: #0B573A;
-  --on-accent: #FFFFFF;
-  --accent-soft: rgba(15, 110, 74, 0.08);
-
-  /* Spacing Scale */
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --space-6: 24px;
-  --space-8: 32px;
-  --space-12: 48px;
-  --space-16: 64px;
-  --space-24: 96px;
-
-  /* Layout */
-  --measure: 60ch;
-  --measure-wide: 64rem;
-  --gutter: clamp(1.25rem, 4vw, 3rem);
-  --section-gap: clamp(4rem, 8vw, 6rem);
-  --radius-surface: 8px;
-  --radius-action: 999px;
-
-  /* Typography */
-  --font-serif: "Instrument Serif", Georgia, Cambria, serif;
-  --font-sans: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
-
-  /* Motion & Animation Tokens (Emil Kowalski Design Engineering) */
-  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
-  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
-  --duration-instant: 100ms;
-  --duration-fast: 160ms;
-  --duration-normal: 240ms;
-  --duration-slow: 320ms;
+@font-face {
+  font-family: "Archivo";
+  src: url("@fontsource-variable/archivo/files/archivo-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
 }
-
+@font-face {
+  font-family: "Anton";
+  src: url("@fontsource/anton/files/anton-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+:root {
+  --canvas: #f5f3eb;
+  --surface: #ebe9e0;
+  --surface-hover: #e2ded3;
+  --text: #161612;
+  --secondary: #393934;
+  --muted: #585851;
+  --divider: #bbb9af;
+  --control-border: #85837b;
+  --signal: #f33a1b;
+  --accent: #bd2c0e;
+  --on-accent: #fff;
+  --space-2: 8px;
+  --space-4: 16px;
+  --gutter: clamp(20px,5vw,112px);
+  --measure: 1600px;
+  --gap: clamp(68px,8vw,144px);
+  --mast: clamp(76px,6.45vw,102px);
+  --font-sans: Archivo, Arial, sans-serif;
+  --font-display: Anton, Impact, "Arial Narrow", sans-serif;
+  --font-mono: "IBM Plex Mono", Consolas, "Courier New", monospace;
+  --ease-out: cubic-bezier(.19,1,.22,1);
+  --duration-fast: 180ms;
+  --duration-normal: 260ms;
+  --radius-action: 0;
+  --radius-surface: 0;
+}
 [data-theme="dark"] {
-  /* Carbon Ink Palette */
-  --canvas: #111113;
-  --surface: #1A1A1E;
-  --surface-hover: #24242A;
-  --text: #ECECEA;
-  --secondary: #B4B4AC;
-  --muted: #A0A098;
-  --divider: #36363B;
-  --control-border: #85857D;
-  --accent: #34D399;
-  --accent-hover: #4BE0A8;
-  --on-accent: #111113;
-  --accent-soft: rgba(52, 211, 153, 0.12);
+  color-scheme: dark;
+  --canvas: #191917;
+  --surface: #22221e;
+  --surface-hover: #31312d;
+  --text: #f5f2e8;
+  --secondary: #d4d1c8;
+  --muted: #b2afa6;
+  --divider: #595954;
+  --control-border: #898982;
+  --signal: #ff5132;
+  --accent: #ff795e;
+  --on-accent: #12120f;
 }

@@ -1,7 +1,11 @@
 ---
 // src/pages/work/docyard.astro
+import Diagram from "../../components/Diagram.astro";
 import ArticleLayout from "../../layouts/ArticleLayout.astro";
-import { profile } from "../../data/profile";
+import Capture from "../../components/Capture.astro";
+import health from "../../../public/images/docyard/07-document-health.png";
+import details from "../../../public/images/docyard/04-extracted-details.png";
+import applications from "../../../public/images/docyard/06-applications.png";
 ---
 
 <ArticleLayout
@@ -13,8 +17,6 @@ import { profile } from "../../data/profile";
   backHref="/work"
   backText="Back to Selected Work"
   repoUrl="https://github.com/annie-bhaiya/docyard-website"
-  logo={profile.docyard.logo}
-  logoSurface={profile.docyard.logoSurface}
 >
   <h2>1. Context & Executive Summary</h2>
   <p>
@@ -33,28 +35,11 @@ import { profile } from "../../data/profile";
     The system maintains an absolute boundary: sensitive files and extraction algorithms never leave the host device.
   </p>
 
-  <pre><code>┌───────────────────────────────────────────────────────────────────────┐
-│                         DocYard Client Application                    │
-│                        (Cross-Platform Desktop & Mobile)              │
-└───────────────────────────────────────────────────────────────────────┘
-        │                                       │
-        ▼                                       ▼
-┌───────────────────────┐              ┌────────────────────────────────┐
-│  Local Vault Engine   │              │   On-Device Intelligence       │
-│  • AES-256 Encryption │              │   • Multi-Pass Local OCR       │
-│  • Local Credential DB│              │   • Document Health Check      │
-│  • Device PIN Shield  │              │   • Adaptive Contrast Repair   │
-└───────────────────────┘              └────────────────────────────────┘
-        │                                       │
-        └───────────────────┬───────────────────┘
-                            │
-                            ▼
-┌───────────────────────────────────────────────────────────────────────┐
-│                     Application Preparation Engine                    │
-│   • JEE Main Cycle: Standardized Photograph, Signature, Certificates  │
-│   • NEET UG Cycle: Cycle-Specific Dimension & Format Compliance       │
-│   • CUET UG Cycle: Format Conversion, Password Protection, Watermark  │
-└───────────────────────────────────────────────────────────────────────┘</code></pre>
+  <Diagram title="Inside the DocYard client" items={[
+    ["Local vault","AES-256 encryption, a local credential database, and a device PIN protect the files."],
+    ["Document checks","On-device OCR and adaptive contrast processing extract fields for comparison across documents."],
+    ["Exam preparation","Exam-specific presets resize photos, convert signatures, and prepare certificates for JEE Main, NEET UG, and CUET UG."]
+  ]} />
 
   <h2>3. Core Capabilities</h2>
 
@@ -72,15 +57,8 @@ import { profile } from "../../data/profile";
     Rather than presenting a vague percentage score, DocYard isolates exact discrepancy details and surfaces direct links to official update portals (such as UIDAI and examination boards) with actionable instructions on how to rectify records prior to registration deadlines.
   </p>
 
-  <figure>
-    <img
-      src="/images/docyard/07-document-health.png"
-      alt="DocYard Document Health Check interface showing discrepancy evaluation across saved documents"
-      width="1920"
-      height="1080"
-    />
-    <figcaption>Figure 1: Document Health Check interface isolating demographic discrepancies across records.</figcaption>
-  </figure>
+  <Capture src={health} alt="DocYard Document Health Check showing a complete check with no differences found"
+    caption="The health check compares details across saved records." />
 
   <h3>B. Adaptive On-Device Document Processing</h3>
   <p>
@@ -95,15 +73,8 @@ import { profile } from "../../data/profile";
     <li><strong>Deterministic Heuristic Scoring:</strong> Filters noise and verifies extraction completeness before saving records to the encrypted vault.</li>
   </ul>
 
-  <figure>
-    <img
-      src="/images/docyard/04-extracted-details.png"
-      alt="DocYard Smart Document Details interface showing local on-device OCR extraction and editable identity fields"
-      width="1920"
-      height="1080"
-    />
-    <figcaption>Figure 2: On-device OCR extraction and Smart Document Details running locally with zero cloud upload.</figcaption>
-  </figure>
+  <Capture src={details} alt="A passport preview beside editable fields in Smart Document Details"
+    caption="Applicants can check the extracted fields against the original document." />
 
   <h3>C. Examination Presets & Regulatory Compliance</h3>
   <p>
@@ -145,15 +116,8 @@ import { profile } from "../../data/profile";
     DocYard's preset engine handles proportional image resizing, format conversion (PNG, WebP, JPEG, PDF), compression, and local password protection. Original high-resolution files remain untouched in their secure folders while compliant copies are generated for submission.
   </p>
 
-  <figure>
-    <img
-      src="/images/docyard/06-applications.png"
-      alt="DocYard Applications view listing JEE Main 2027, NEET UG 2026, and CUET UG 2026 submission checklists"
-      width="1920"
-      height="1080"
-    />
-    <figcaption>Figure 3: Application presets interface managing JEE Main, NEET UG, and CUET UG submission packages.</figcaption>
-  </figure>
+  <Capture src={applications} alt="DocYard Applications showing separate checklists for JEE Main, NEET UG and CUET UG"
+    caption="Each exam has its own checklist and file requirements." />
 
   <h2>4. Engineering & Reliability Standards</h2>
   <p>

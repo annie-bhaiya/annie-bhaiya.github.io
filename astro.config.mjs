@@ -5,6 +5,7 @@ import { defineConfig } from 'astro/config';
 export default defineConfig({
   site: 'https://divyansh.live',
   output: 'static',
+  publicDir: './deployment',
   build: {
     format: 'file'
   }

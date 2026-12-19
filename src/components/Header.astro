@@ -1,151 +1,54 @@
 ---
 import ThemeToggle from "./ThemeToggle.astro";
-
-interface Props {
-  isHome?: boolean;
-}
-
-const { isHome = true } = Astro.props;
-const currentPath = Astro.url.pathname.replace(/\.html$/, "") || "/";
+import Icon from "./icons/Icon.astro";
+const path = Astro.url.pathname.replace(/\.html$/, "");
 const links = [
-  { label: "Work", href: isHome ? "#work" : "/work" },
-  { label: "Ventures", href: isHome ? "#logs" : "/ventures" },
-  { label: "Now", href: "/now" },
-  { label: "Contact", href: "#contact" },
+  ["Index", "/"], ["Work", "/work"], ["Ventures", "/ventures"], ["Now", "/now"]
 ];
-
-const isCurrent = (href: string) =>
-  href.startsWith("/") &&
-  (currentPath === href || (href !== "/" && currentPath.startsWith(`${href}/`)));
 ---
-
-<header class="site-header">
-  <div class="container container-wide header-inner">
-    <a href="/" class="identity-link" aria-label="Divyansh Jain, home">
-      <span class="identity-mark" aria-hidden="true">dj.</span>
-      <span>Divyansh Jain</span>
-    </a>
-    <div class="header-right">
-      <nav aria-label="Primary">
-        {links.map((link) => (
-          <a
-            href={link.href}
-            aria-current={isCurrent(link.href) ? "page" : undefined}
-          >
-            {link.label}
-          </a>
-        ))}
-      </nav>
-      <ThemeToggle />
-    </div>
+<header class="container mast mono">
+  <a class="mark" href="/" aria-label="Divyansh Jain, home">
+    <svg width="64" height="36" viewBox="0 0 64 36" fill="currentColor" aria-hidden="true">
+      <g transform="translate(7 1) skewX(-11)">
+        <path fill-rule="evenodd" d="M0 0h15Q28 0 28 15v3q0 16-14 16H0ZM10 8v18h3q5 0 5-9t-5-9Z"/>
+        <path d="M37 0h10v22q0 12-13 12h-11q5-3 6-9h4q4 0 4-4Z"/>
+        <path fill="var(--signal)" d="M48 25h9v9h-9Z"/>
+      </g>
+    </svg>
+  </a>
+  <nav aria-label="Primary">
+    {links.map(([label,href]) => <a href={href} aria-current={path === href || path.startsWith(href+"/") ? "page" : undefined}>{label}</a>)}
+  </nav>
+  <div class="tools">
+    <ThemeToggle />
+    <a class="link" href="#contact">Contact <Icon name="arrow-up-right" size={21}/></a>
   </div>
 </header>
 
 <style>
-  .site-header {
-    padding-block: var(--space-4);
-    border-bottom: 1px solid var(--divider);
+  .mast {display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:var(--mast);border-bottom:1px solid var(--text);font-weight:600}
+  a {display:inline-flex;align-items:center;min-height:44px}
+  .mark {justify-self:start}
+  .tools, nav {display:flex;align-items:center;gap:clamp(22px,3.35vw,68px)}
+  .tools {justify-self:end;gap:clamp(10px,1.6vw,25px)}
+  .link {gap:6px;font-weight:600}
+  nav a {position:relative}
+  nav a[aria-current]::before {content:"";width:7px;height:7px;border-radius:50%;background:var(--signal);position:absolute;right:calc(100% + 7px)}
+  @media(max-width:720px){
+    .mast {grid-template-columns:auto 1fr auto;gap:12px;font-size:10px}
+    .mark svg {width:44px}
+    nav {justify-content:center;gap:4vw}
+    nav a:first-child {display:none}
+    .tools {gap:0}
+    .link {font-size:10px;gap:1px}
+    .tools :global(.theme-toggle) {min-width:33px}
+    .link :global(svg) {width:15px}
   }
-
-  .header-inner {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-3) var(--space-6);
-  }
-
-  .identity-link {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-2);
-    min-height: 44px;
-    font-size: 1rem;
-    font-weight: 600;
-    letter-spacing: -0.015em;
-    color: var(--text);
-    text-decoration: none;
-    transition: color var(--duration-fast) var(--ease-out);
-  }
-
-  .identity-mark {
-    font-family: var(--font-serif);
-    font-size: 1.5rem;
-    font-weight: 400;
-    line-height: 1;
-    color: var(--accent);
-    letter-spacing: -0.02em;
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    .identity-link:hover {
-      color: var(--accent);
-    }
-  }
-
-  .header-right {
-    display: flex;
-    align-items: center;
-    gap: var(--space-4);
-    flex-wrap: wrap;
-  }
-
-  .header-right nav {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: var(--space-1);
-  }
-
-  .header-right nav a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    padding-inline: var(--space-3);
-    font-size: 0.9375rem;
-    color: var(--secondary);
-    text-decoration: none;
-    border-radius: var(--radius-surface);
-    transition: color var(--duration-fast) var(--ease-out),
-                background-color var(--duration-fast) var(--ease-out);
-  }
-
-  .header-right nav a[aria-current="page"] {
-    color: var(--accent);
-    font-weight: 500;
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    .header-right nav a:hover {
-      color: var(--text);
-      background-color: var(--surface);
-    }
-
-    .header-right nav a[aria-current="page"]:hover {
-      color: var(--accent-hover);
-    }
-  }
-
-  @media (max-width: 639px) {
-    .header-inner {
-      flex-direction: column;
-      align-items: stretch;
-      gap: var(--space-2);
-    }
-
-    .header-right {
-      width: 100%;
-      justify-content: space-between;
-      gap: var(--space-2);
-    }
-
-    .header-right nav {
-      margin-inline-start: calc(var(--space-2) * -1);
-    }
-
-    .header-right nav a {
-      padding-inline: var(--space-2);
-      font-size: 0.875rem;
-    }
+  @media(max-width:420px) {
+    .mast {gap:5px;letter-spacing:0}
+    nav {gap:3.2vw}
+    .mark svg {width:36px}
+    .link :global(svg) {display:none}
+    nav a[aria-current]::before {right:calc(50% - 2px);top:6px;width:5px;height:5px}
   }
 </style>

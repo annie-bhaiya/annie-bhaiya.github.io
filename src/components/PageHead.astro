@@ -1,0 +1,28 @@
+---
+import Study from "./Study.astro";
+import Contours from "./Contours.astro";
+interface Props {
+  kind:"work"|"ventures"|"now"|"colophon"|"error";
+  title:string;
+  label:string;
+}
+const {kind,title,label} = Astro.props;
+---
+<header class="page-head">
+  <Contours position="heading"/>
+  <div>
+    <div class="mono"><i class="stripes"></i>{label}</div>
+    <h1 class="display">{title}</h1>
+    <slot />
+  </div>
+  <Study kind={kind}/>
+</header>
+<style>
+  .page-head {display:grid;grid-template-columns:1fr 29%;gap:6%;align-items:center;position:relative;isolation:isolate}
+  @media(max-width:760px){
+    .page-head {display:block;position:relative;padding-top:66px}
+    .page-head :global(.study) {position:absolute;top:12px;width:24%;right:0;max-width:132px}
+    .mono{max-width:74%}
+    .page-head h1 {font-size:clamp(48px,14vw,100px);margin-top:40px}
+  }
+</style>
