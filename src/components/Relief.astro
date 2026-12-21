@@ -1,59 +1,20 @@
 ---
 interface Props { portrait: string }
 const { portrait } = Astro.props;
-const ticks = Array.from({length: 41}, (_,i) => i);
 ---
-<figure class="relief" data-motion role="img" aria-label="Divyansh Jain in a halftone portrait above the mountains, framed by a vermilion sun and an orbit">
-  <svg viewBox="0 0 700 600" fill="none" stroke="currentColor" aria-hidden="true">
-    <defs>
-      <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
-        <path d="M0 32V0H32" stroke-width=".65"/>
-      </pattern>
-      <radialGradient id="fade"><stop offset="45%" stop-color="white"/><stop offset="100%" stop-color="white" stop-opacity="0"/></radialGradient>
-      <mask id="soft"><ellipse cx="366" cy="292" rx="364" ry="298" fill="url(#fade)" stroke="none"/></mask>
-      <pattern id="stipple" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
-        <circle r=".8" cx="2" cy="2" fill="currentColor" stroke="none"/>
-      </pattern>
-      <path id="cross" d="M-7 0H7M0-7V7" stroke-width="1.3"/>
-    </defs>
-    <path d="M0 0H700V600H0Z" fill="url(#grid)" mask="url(#soft)" opacity=".45"/>
-    <g stroke-width=".65" opacity=".53">
-      <circle cx="384" cy="267" r="223"/>
-      <path d="M90 44H632M45 267H680M161 20V567M607 16V562M384 2V568M317 540L626 61M26 465L645 110"/>
-      <path d="M74 377H657M64 170H645M62 497V178M477 27V462" stroke-dasharray="4 5"/>
-      {ticks.map(i=><path d={`M607 ${66+i*10}h${i%5 === 0 ? 11 : 4}`} />)}
-    </g>
-    <g class="dial" stroke-width="1.2">
-      <circle cx="384" cy="267" r="229" pathLength="360" stroke-dasharray=".23 1.77" stroke-width="5" opacity=".65"/>
-      <circle cx="384" cy="267" r="233" pathLength="360" stroke-dasharray=".32 9.68" stroke-width="13"/>
-      <path d="M608 314A229 229 0 0 1 535 439" stroke-width="4" stroke="var(--signal)"/>
-      <path d="M164 198l-10 2 4 11z" fill="var(--signal)" stroke="none"/>
-    </g>
-    <g class="sun">
-      <circle cx="384" cy="267" r="200" stroke="none" fill="var(--signal)"/>
-      <circle cx="384" cy="267" r="200" stroke="none" fill="url(#stipple)" opacity=".25"/>
-    </g>
-    <g stroke-width=".9">
-      <ellipse cx="358" cy="281" rx="330" ry="83" transform="rotate(-22 358 281)"/>
-      <ellipse cx="358" cy="281" rx="330" ry="93" transform="rotate(-22 358 281)" opacity=".55"/>
-      <path d="M118 199V110H67M530 228L586 106H673"/>
-    </g>
-    <circle cx="118" cy="199" r="3" fill="currentColor"/>
-    <circle cx="530" cy="228" r="3" fill="currentColor"/>
-    <g class="notation">
-      <text x="66" y="87">FIG. 01</text>
-      <text x="66" y="102">D. JAIN</text>
-      <text x="672" y="96" text-anchor="end">H.P. / IN</text>
-      <text transform="translate(666 354) rotate(-90)">31.71° N · 76.93° E</text>
-    </g>
-    {[[62,44],[161,44],[384,44],[607,44],[661,44],[62,267],[607,267],[661,377]].map(([x,y])=><use href="#cross" x={x} y={y} />)}
-    <g class="fallback">
-      <path fill="var(--text)" stroke="none" d="M0 522L95 399L141 410L202 323L240 325L343 178L373 213L397 200L487 318L525 292L700 527Z"/>
-      <path fill="var(--canvas)" stroke="none" d="M343 178L209 408L232 332L178 372L202 323L240 325ZM397 200L366 312L374 214ZM525 292L479 420L487 318Z"/>
-    </g>
+<figure class="relief" role="img" aria-label="Divyansh Jain in a halftone print with a lime brushstroke above a mountain ridge">
+  <svg class="wash" viewBox="0 0 720 660" aria-hidden="true" fill="var(--signal)">
+    <!-- Two passes of the same wide, almost dry marker. -->
+    <path d="M680 -117C526 -21 27 153 30 289C32 399 250 311 326 289C234 325 49 414 5 482C-73 601 74 643 221 590L866 362L903 209C627 316 280 453 83 510C133 426 752 203 888 111L852 -18C618 93 391 183 117 247C190 167 581 5 765 -75Z"/>
+    <path d="M714 -77Q269 82 71 219Q163 129 702 -94ZM116 257C311 215 652 83 878 -25Q582 142 116 257ZM308 318Q85 409 16 494Q44 420 308 318ZM62 585Q420 487 865 271L849 320C536 435 315 538 62 585Z"/>
+    <path d="M102 285C365 228 628 114 792 57M132 555L751 326" stroke="var(--canvas)" stroke-width="3" fill="none"/>
   </svg>
-  <canvas width="1320" height="770" aria-hidden="true"></canvas>
-  <svg class="portrait" viewBox="0 0 700 600" aria-hidden="true">
+  <svg class="ridge fallback" viewBox="0 0 1100 640" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="currentColor" d="M0 640 135 422 166 438 230 183 269 264 305 228 390 449 730 380 826 159 892 248 922 217 1100 640Z"/>
+    <path fill="var(--canvas)" d="M230 183 166 438 205 387 198 457 242 346 234 306 269 264ZM826 159 730 380 812 286 797 370 846 231Z"/>
+  </svg>
+  <canvas class="ridge" width="1100" height="642" aria-hidden="true"></canvas>
+  <svg class="portrait" viewBox="0 0 720 660" aria-hidden="true">
     <defs>
       <!-- Contour traced in the original portrait's 1254 px coordinate space. -->
       <path id="silhouette" d="M384 936L334 930 321 916Q286 910 282 802L304 714
@@ -71,62 +32,52 @@ const ticks = Array.from({length: 41}, (_,i) => i);
       <radialGradient id="dot">
         <stop stop-color="#000"/><stop offset="1" stop-color="#fff"/>
       </radialGradient>
-      <pattern id="screen" width="5.3" height="5.3" patternUnits="userSpaceOnUse" patternTransform="rotate(26)">
-        <rect width="5.4" height="5.4" fill="url(#dot)"/>
+      <pattern id="screen" width="4.15" height="4.15" patternUnits="userSpaceOnUse" patternTransform="rotate(26)">
+        <rect width="4.25" height="4.25" fill="url(#dot)"/>
       </pattern>
+      <pattern id="coarse" href="#screen" patternTransform="rotate(26) scale(1.5)"/>
     </defs>
-    <g transform="translate(-16 -110) scale(.63)">
-      <use href="#silhouette" fill="var(--signal)" class="underprint"/>
-      <use href="#silhouette" fill="var(--canvas)" stroke="var(--canvas)" stroke-width="11"/>
+    <g transform="translate(-204 -175) scale(1.02)">
+      <use href="#silhouette" fill="#faf8ee" stroke="#faf8ee" stroke-width="15" stroke-linejoin="round"/>
       <g clip-path="url(#cut)" class="ink">
         <image href={portrait} width="1254" height="1254"/>
-        <rect width="1254" height="1254" fill="url(#screen)" opacity=".31"/>
+        <rect width="1254" height="1254" fill="url(#screen)" opacity=".30"/>
       </g>
     </g>
-  </svg>
-  <svg class="overlay" viewBox="0 0 700 600" fill="none" stroke="currentColor" aria-hidden="true">
-    <g transform="rotate(-22 358 281)">
-      <path d="M28 281a330 83 0 0 0 660 0" stroke="var(--signal)" stroke-width="1.8"/>
-      <g class="satellite">
-        <circle r="7" fill="var(--signal)" stroke="none"/>
-        <circle r="11" stroke="var(--signal)" stroke-width=".8"/>
-      </g>
+    <g class="rays" fill="var(--text)" transform="translate(539 82) rotate(9)">
+      <path d="M0 32 19 -39 30 -34 7 33ZM21 40 83 -19 91 -7 25 45ZM35 60 103 42 104 53 36 66Z"/>
     </g>
-    <path d="M5 516H690M161 481V546M607 467V554M384 480V582" stroke-width=".8"/>
-    <path d="M154 516h14M377 516h14M600 516h14" stroke="var(--signal)" stroke-width="2"/>
-    <use href="#cross" x="62" y="554"/><use href="#cross" x="661" y="554"/>
-    <g class="notation">
-      <text x="160" y="566">A — A′</text>
-      <text x="605" y="566" text-anchor="end">MANDI / IN</text>
+    <g stroke="var(--signal)" fill="none" stroke-linecap="round">
+      <path class="spark" stroke-width="9" d="M480 357 520 466M448 431 552 393M452 388 549 438M523 363 477 459"/>
     </g>
-    {ticks.map(i=><path stroke-width=".8" d={`M${304+i*4} 552v${i%5 === 0 ? 12 : 5}`} />)}
   </svg>
 </figure>
-
 <style>
-  .relief {position:relative;aspect-ratio:7/6;isolation:isolate;width:100%}
-  svg, canvas {position:absolute;width:100%;inset:0;overflow:visible}
-  .notation {font:500 11px var(--font-mono);letter-spacing:.045em;fill:currentColor;stroke:none}
-  .sun {transform-origin:384px 267px;animation:rise 1s var(--ease-out) both;translate:var(--dx,0) var(--dy,0);transition:translate 1s var(--ease-out)}
-  canvas {top:48%;height:42%;opacity:0}
-  .portrait {animation:register .85s var(--ease-out) both}
-  .underprint {translate:18px 5px;animation:offset-ink 1.1s var(--ease-out) both}
-  .ink {filter:grayscale(1) brightness(1.12) contrast(2.05) sepia(.16)}
-  .sun + g {animation:engrave 1.25s var(--ease-out) both;stroke-dasharray:1700}
-  @keyframes engrave {from {stroke-dashoffset:1700}}
-  @keyframes register {from {translate:-3% 1%;opacity:.72} 48% {translate:1% 0}}
-  @keyframes offset-ink {from {translate:116px 15px} 45% {translate:-24px -5px}}
-  .printed canvas {opacity:1;animation:develop .8s var(--ease-out) both}
+  .relief {position:relative;aspect-ratio:720/660;container-type:inline-size}
+  svg, canvas {display:block;position:absolute;inset:0;width:100%;overflow:visible}
+  .wash {
+    translate:calc(11% + var(--dx,0px)) calc(-5% + var(--dy,0px));
+    transition:translate .85s var(--ease-out);
+    animation:swipe .75s var(--ease-out) both;
+  }
+  .ridge {inset:auto auto -6% -34%;width:158%;height:44%}
+  canvas {opacity:0}
   .printed .fallback {display:none}
-  .satellite {offset-path:path("M28 281a330 83 0 0 0 660 0");offset-distance:7%}
-  .printed .satellite {animation:transit 12s ease-in-out infinite alternate}
-  .overlay {transition:translate .8s var(--ease-out);translate:calc(var(--dx,0px)*-.38) calc(var(--dy,0px)*-.38)}
-  .dial {transform-origin:384px 267px;animation:turn 48s linear infinite}
-  @keyframes turn {to {rotate:360deg}}
-  :global([data-theme=dark]) canvas {filter:invert(1)}
-  @keyframes transit {from{offset-distance:7%}to{offset-distance:93%}}
-  @keyframes rise {from{transform:translateY(100px) scale(.78)}}
-  @keyframes develop {from{clip-path:inset(0 0 22%);transform:translateY(8px)}to{clip-path:inset(0)}}
+  .printed canvas {opacity:1}
+  .ink {filter:grayscale(1) brightness(1.13) contrast(1.9) sepia(.1)}
+  .spark {transform-origin:500px 411px;animation:stamp .46s .45s var(--ease-out) backwards}
+  @keyframes swipe {from {clip-path:inset(-30% -50% 105% -25%)} to {clip-path:inset(-30% -50% -30% -25%)}}
+  @keyframes stamp {from {scale:.5;rotate:-35deg;opacity:0}}
+  @container (width < 390px) {
+    .ink rect {fill:url(#coarse)}
+  }
+  @media(min-width:761px) and (max-width:1050px) {
+    .ridge {width:135%;left:-16%;height:35%}
+  }
+  @media(max-width:760px) {
+    .ridge {width:126%;left:-13%}
+    .wash {scale:1 .82;transform-origin:bottom;translate:0 -4%}
+  }
 </style>
 
 <script>

@@ -27,9 +27,9 @@ The local `docyard/` directory contains private research and audit material. It 
 
 Astro generates static HTML into `dist/`. Pages under `src/pages/` define the routes. `BaseLayout.astro` owns the shared document shell, metadata, navigation, and footer; `ArticleLayout.astro` is used for detail pages. Shared profile data lives in `src/data/profile.ts`. Update that registry when links, project summaries, or venture metadata change, then check any longer page copy in the corresponding `.astro` page.
 
-Styles are in `src/styles/tokens.css`, `src/styles/global.css` and `src/styles/print.css`, with component styles colocated in Astro files. The CSS tokens define colors, spacing and font stacks. Fontsource packages supply local WOFF2 files for Anton, Archivo and IBM Plex Mono.
+Styles are in `src/styles/tokens.css`, `src/styles/global.css` and `src/styles/print.css`, with component styles colocated in Astro files. The CSS tokens define colors, spacing and font stacks. Fontsource packages supply local WOFF2 files for Anton, Archivo and IBM Plex Mono. The local print assets in `src/assets/print/` supply Instrument Serif Italic, Caveat, their licenses and the paper texture. See the [design system](../DESIGN.md) for visual rules.
 
-`Nameplate.astro` draws the heading in SVG. `Relief.astro` layers a halftone portrait and drafting marks over terrain rendered by a web worker. The portrait and a fallback ridgeline remain visible without JavaScript. When replacing `public/images/me/main.png`, update the silhouette in `Relief.astro` to match the new photograph.
+`Nameplate.astro` sets the name in Anton and the role on a strip of lime. `Relief.astro` layers a halftone portrait and a lime brushstroke over terrain rendered by a web worker. The portrait and a fallback ridgeline remain visible without JavaScript. When replacing `public/images/me/main.png`, update the silhouette in `Relief.astro` to match the new photograph.
 
 ## Local workflow
 

@@ -2,27 +2,29 @@
 import Study from "./Study.astro";
 import Contours from "./Contours.astro";
 interface Props {
-  kind:"work"|"ventures"|"now"|"colophon"|"error";
+  kind:"work"|"experience"|"now"|"error";
   title:string;
-  label:string;
 }
-const {kind,title,label} = Astro.props;
+const {kind,title} = Astro.props;
 ---
 <header class="page-head">
   <Contours position="heading"/>
   <div>
-    <div class="mono"><i class="stripes"></i>{label}</div>
-    <h1 class="display">{title}</h1>
+    <div class="title">
+      <h1 class="display">{title}</h1>
+    </div>
     <slot />
   </div>
   <Study kind={kind}/>
 </header>
 <style>
   .page-head {display:grid;grid-template-columns:1fr 29%;gap:6%;align-items:center;position:relative;isolation:isolate}
+  .title {display:flex;align-items:center;gap:1.2rem 2.2rem;flex-wrap:wrap;margin-bottom:2rem}
+  .page-head h1 {margin:0;font-size:clamp(64px,9.2vw,164px)}
   @media(max-width:760px){
-    .page-head {display:block;position:relative;padding-top:66px}
-    .page-head :global(.study) {position:absolute;top:12px;width:24%;right:0;max-width:132px}
-    .mono{max-width:74%}
-    .page-head h1 {font-size:clamp(48px,14vw,100px);margin-top:40px}
+    .page-head {display:block;position:relative;padding-top:44px}
+    .page-head :global(.study) {position:absolute;top:36px;width:24%;right:0;max-width:132px}
+    .title {flex-direction:column;align-items:flex-start;gap:18px;margin-bottom:25px}
+    .page-head h1 {font-size:clamp(43px,13.3vw,90px)}
   }
 </style>

@@ -16,24 +16,40 @@
   font-weight: 500;
   font-display: swap;
 }
+@font-face {
+  font-family: "Instrument Serif";
+  font-style: italic;
+  src: url("../assets/print/InstrumentSerif-Italic.ttf") format("truetype");
+  font-display: swap;
+}
+@font-face {
+  font-family: Caveat;
+  font-weight: 400 700;
+  src: url("../assets/print/Caveat.ttf") format("truetype");
+  font-display: swap;
+}
 :root {
-  --canvas: #f5f3eb;
+  --paper: #f4f1e7;
+  --ink: #151512;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-hand: Caveat, cursive;
+  --canvas: var(--paper);
   --surface: #ebe9e0;
   --surface-hover: #e2ded3;
-  --text: #161612;
+  --text: var(--ink);
   --secondary: #393934;
   --muted: #585851;
   --divider: #bbb9af;
   --control-border: #85837b;
-  --signal: #f33a1b;
-  --accent: #bd2c0e;
+  --signal: #b5fa28;
+  --accent: #365908;
   --on-accent: #fff;
   --space-2: 8px;
   --space-4: 16px;
   --gutter: clamp(20px,5vw,112px);
   --measure: 1600px;
   --gap: clamp(68px,8vw,144px);
-  --mast: clamp(76px,6.45vw,102px);
+  --mast: clamp(72px,5.55vw,94px);
   --font-sans: Archivo, Arial, sans-serif;
   --font-display: Anton, Impact, "Arial Narrow", sans-serif;
   --font-mono: "IBM Plex Mono", Consolas, "Courier New", monospace;
@@ -45,15 +61,15 @@
 }
 [data-theme="dark"] {
   color-scheme: dark;
-  --canvas: #191917;
+  --canvas: var(--ink);
   --surface: #22221e;
   --surface-hover: #31312d;
-  --text: #f5f2e8;
+  --text: var(--paper);
   --secondary: #d4d1c8;
   --muted: #b2afa6;
   --divider: #595954;
   --control-border: #898982;
-  --signal: #ff5132;
-  --accent: #ff795e;
+  --signal: #b5fa28;
+  --accent: #b5fa28;
   --on-accent: #12120f;
 }

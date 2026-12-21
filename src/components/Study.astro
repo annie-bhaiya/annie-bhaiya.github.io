@@ -1,6 +1,6 @@
 ---
 import { getImage } from "astro:assets";
-interface Props { kind: "work" | "ventures" | "now" | "colophon" | "error"; mark?: ImageMetadata }
+interface Props { kind: "work" | "experience" | "now" | "error"; mark?: ImageMetadata }
 const {kind, mark} = Astro.props;
 const logo = mark && await getImage({src:mark, width:Math.min(mark.width,320), format:"webp", quality:92});
 const steps = Array.from({length:27},(_,i)=>i);
@@ -18,7 +18,7 @@ const steps = Array.from({length:27},(_,i)=>i);
   <g class:list={["drawing",kind]} stroke-width="1.25" opacity={logo ? .55 : 1}>
     {kind==="work" ? steps.filter(i=>i%2===0).map(i=>
       <path style={`--i:${i}`} d={`M51 ${90+4*i}l139 -57 139 57 -139 57z`}/>
-    ) : kind==="ventures" ? steps.map(i=>
+    ) : kind==="experience" ? steps.map(i=>
       <ellipse style={`--i:${i}`} cx="190" cy="137" rx="136" ry="48" transform={`rotate(${i*6.7})`}/>
     ) : kind==="now" ? steps.map(i=>
       <ellipse style={`--i:${i}`} cx={60+i*10} cy={136+Math.sin(i*.245)*46} rx="33" ry={55+Math.sin(i*.45)*28}/>
@@ -40,14 +40,15 @@ const steps = Array.from({length:27},(_,i)=>i);
     transform-origin:190px 138px;
   }
   .work {--cycle:stack}
-  .ventures {transform-origin:190px 137px;animation:revolve 40s infinite linear}
-  .ventures > * {--cycle:fan;transform-origin:190px 137px}
+  .experience {transform-origin:190px 137px;animation:revolve 40s infinite linear}
+  .experience > * {--cycle:fan;transform-origin:190px 137px}
   .now {--cycle:wave}
   @keyframes stack {50% {translate:0 calc((var(--i) - 13)*2px)}}
   @keyframes fan {50% {scale:1 .68}}
   @keyframes wave {50% {translate:0 28px}}
   @keyframes twist {50% {rotate:42deg}}
   @keyframes revolve {to {rotate:360deg}}
+  :global([data-theme=dark]) .disc {opacity:.5}
   .disc {transform-origin:center;animation:imprint .85s var(--ease-out) backwards}
   @keyframes trace {from{stroke-dasharray:1100;stroke-dashoffset:1100}to{stroke-dasharray:1100;stroke-dashoffset:0}}
   @keyframes imprint {from{scale:.5;translate:0 15%}}

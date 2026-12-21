@@ -65,14 +65,14 @@ export const profile = {
     detailRoute: "/work/docyard"
   },
 
-  ventures: [
+  experience: [
     {
       name: "HighLift Pages",
       period: "Jun 2026 – Aug 2026",
       description: "Web development agency",
       status: "Closed",
       context: "A short-term agency building landing pages for early-stage founders.",
-      detailRoute: "/ventures/highlift-pages"
+      detailRoute: "/experience/highlift-pages"
     },
     {
       name: "chehra.ai",
@@ -80,7 +80,7 @@ export const profile = {
       description: "AI virtual influencer platform",
       status: "Closed",
       context: "Prompt-based virtual influencer generation and marketplace. Co-founded with Aditya Saha.",
-      detailRoute: "/ventures/chehra"
+      detailRoute: "/experience/chehra"
     },
     {
       name: "rutwa.in",
@@ -88,7 +88,7 @@ export const profile = {
       description: "Apparel & T-shirt brand",
       status: "Closed",
       context: "Direct-to-consumer apparel and custom T-shirt venture.",
-      detailRoute: "/ventures/rutwa"
+      detailRoute: "/experience/rutwa"
     }
   ] as Venture[],
 

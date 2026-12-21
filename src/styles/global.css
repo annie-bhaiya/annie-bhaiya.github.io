@@ -30,8 +30,8 @@ body {
 
 /* Browser Surfaces: Selection, Caret, Scrollbars */
 ::selection {
-  background-color: var(--accent);
-  color: var(--on-accent);
+  background-color: var(--signal);
+  color: var(--ink);
 }
 
 * {

@@ -5,11 +5,11 @@ import { marks } from "../data/marks";
 import vault from "../../public/images/docyard/02-documents.png";
 import details from "../../public/images/docyard/04-extracted-details.png";
 import { profile } from "../data/profile";
-interface Props { kind:"work"|"ventures"; full?:boolean }
+interface Props { kind:"work"|"experience"; full?:boolean }
 const {kind,full=false}=Astro.props;
 const Heading = full ? "h2" : "h3";
 const work = kind==="work";
-const entries = work ? profile.projects : profile.ventures.map(v=>({...v,summary:v.description,tech:v.context,repo:null}));
+const entries = work ? profile.projects : profile.experience.map(v=>({...v,summary:v.description,tech:v.context,repo:null}));
 const doc = profile.docyard;
 ---
 <div class="index">
@@ -23,7 +23,7 @@ const doc = profile.docyard;
       <p>{doc.summary}</p>
       {full && <div class="tech">{doc.tech}</div>}
       <div class="links">
-        <a href={doc.detailRoute} class="link">Read case study <Icon name="arrow-right"/></a>
+        <a href={doc.detailRoute} class="action">Read case study <Icon name="arrow-right"/></a>
         <a href={profile.docyardUrl} target="_blank" rel="noopener noreferrer" class="link">Website <Icon name="arrow-up-right"/></a>
       </div>
     </div>
@@ -70,11 +70,24 @@ const doc = profile.docyard;
   .feature {display:grid;grid-template-columns:38% 1fr;align-items:center;gap:6%;border-top:1px solid var(--divider);padding-block:clamp(42px,5vw,96px)}
   .brand {display:flex;align-items:center;gap:18px;margin-bottom:22px}
   .brand img {width:clamp(50px,4.4vw,84px);height:auto}
-  .brand .heading {font-size:clamp(36px,4.5vw,80px)}
   .feature p {margin-top:22px;font-size:clamp(18px,1.55vw,28px);letter-spacing:-.02em;line-height:1.45;max-width:42ch}
-  .feature .links {margin-top:20px}
-  .vault {display:block;position:relative;isolation:isolate;margin:0 14px 14px 0}
-  .vault::before {content:"";position:absolute;inset:0;background:var(--signal);translate:12px 12px;z-index:-1;transition:translate .45s var(--ease-out)}
+  .feature .links {margin-top:28px;align-items:center;row-gap:8px}
+  .feature .action {padding:14px 18px;gap:12px}
+  .brand .heading {font:400 clamp(44px,5.2vw,98px)/1 var(--font-display);letter-spacing:-.02em}
+  .heading a {color:inherit}
+  .item .heading a {background:linear-gradient(var(--signal),var(--signal)) left bottom / 0 .23em no-repeat;transition:background-size .32s var(--ease-out)}
+  .item:is(:hover,:focus-within) .heading a {background-size:100% .23em}
+  :global([data-theme=dark]) .item .heading a {background-position:left bottom;background-image:linear-gradient(#517d00,#517d00)}
+  .item .number svg {color:var(--ink)}
+  .item .number svg g {stroke:var(--text)}
+  .item .number svg circle {fill:var(--signal)}
+  :global([data-theme=dark]) .item .number svg circle {opacity:.4}
+  .vault {display:block;position:relative;isolation:isolate;margin-top:10px}
+  .vault::before {
+    content:"";position:absolute;z-index:1;pointer-events:none;
+    top:-4%;left:37%;width:26%;height:8%;background:var(--signal);opacity:.87;rotate:-4deg;
+    clip-path:polygon(0 0,98% 1%,100% 14%,98% 43%,100% 94%,60% 99%,0 96%,1% 77%,0 60%,2% 38%);
+  }
   .vault img {display:block;width:100%;height:auto;border:1px solid var(--text)}
   .vault .preview {position:absolute;inset:0}
   .documents {position:relative;clip-path:inset(0)}
@@ -91,7 +104,6 @@ const doc = profile.docyard;
     .vault {animation:bind linear both;animation-timeline:view();animation-range:entry 0% entry 85%}
     @keyframes bind {from {translate:5% 4%;rotate:3deg} to {translate:0 0;rotate:0deg}}
   }
-  .vault:is(:hover,:focus-visible)::before {translate:5px 5px}
   .item {position:relative;display:grid;grid-template-columns:9% 30% 1fr 15% 4%;gap:16px 1%;align-items:center;padding:clamp(28px,3.6vw,68px) 0;border-top:1px solid var(--divider)}
   .item::before {position:absolute;content:"";height:2px;inset:-1px 0 auto;background:var(--signal);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease-out)}
   .item:focus-within::before,.item:hover::before {transform:none}
@@ -107,7 +119,7 @@ const doc = profile.docyard;
   .triage ellipse {animation:pulse 4s calc(-.29s*var(--step)) ease-in-out infinite}
   @keyframes spin {to {rotate:360deg}}
   @keyframes pulse {0%,100% {translate:0 -5px} 50% {translate:0 5px}}
-  .heading {font-size:clamp(24px,2.95vw,52px);letter-spacing:-.035em;line-height:1.04;padding-right:12px}
+  .heading {font-size:clamp(25px,3vw,54px);letter-spacing:-.035em;line-height:1.04;padding-right:12px}
   .item .heading a::after {content:"";position:absolute;inset:0}
   .desc {max-width:52ch;font-size:clamp(16px,1.15vw,21px);line-height:1.5;letter-spacing:-.016em}
   .tech {margin-top:14px;font:400 .82em/1.6 var(--font-mono);color:var(--muted)}

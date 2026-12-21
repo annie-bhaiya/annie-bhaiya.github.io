@@ -5,7 +5,7 @@ import rutwa from "../../public/images/logos/rutwa.png";
 
 export const marks: Partial<Record<string, ImageMetadata>> = {
   "/work/docyard": docyard,
-  "/ventures/highlift-pages": highlift,
-  "/ventures/chehra": chehra,
-  "/ventures/rutwa": rutwa,
+  "/experience/highlift-pages": highlift,
+  "/experience/chehra": chehra,
+  "/experience/rutwa": rutwa,
 };

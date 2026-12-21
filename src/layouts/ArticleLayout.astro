@@ -7,7 +7,7 @@ import { marks } from "../data/marks";
 interface Props {
   title: string;
   description: string;
-  category: "Venture Post-Mortem" | "Case Study";
+  category: "Experience" | "Case Study";
   date: string;
   readingTime: string;
   backHref: string;
@@ -16,7 +16,7 @@ interface Props {
 }
 const {title,description,category,date,readingTime,backHref,backText,repoUrl} = Astro.props;
 const name = title.split(":")[0].replace(" Post-Mortem", "");
-const kind = category==="Case Study"?"work":"ventures";
+const kind = category==="Case Study"?"work":"experience";
 ---
 <BaseLayout title={`${title} — Divyansh Jain`} description={description}>
   <div id="progress" aria-hidden="true"></div>
@@ -25,7 +25,6 @@ const kind = category==="Case Study"?"work":"ventures";
     <header>
       <Contours position="heading"/>
       <div>
-        <div class="mono"><i class="stripes"></i>{category}</div>
         <h1 class="display">{name}</h1>
         <p>{description}</p>
       </div>
@@ -53,7 +52,7 @@ const kind = category==="Case Study"?"work":"ventures";
   #progress {position:fixed;inset:0 0 auto;height:4px;background:var(--signal);z-index:50;transform-origin:left;scale:0 1}
   article {padding-block:24px var(--gap)}
   header {position:relative;isolation:isolate;display:grid;grid-template-columns:1fr 25%;gap:4%;align-items:center;padding:clamp(42px,5vw,110px) 0}
-  h1 {font-size:clamp(54px,8vw,140px);margin-block:24px;text-wrap:balance}
+  h1 {font-size:clamp(54px,8vw,140px);margin-block:0 24px;text-wrap:balance}
   header p {font-size:clamp(19px,1.7vw,32px);line-height:1.38;max-width:55ch;letter-spacing:-.026em}
   .meta {border-block:1px solid var(--text);padding-block:10px;min-height:62px;gap:8px 24px}
   .meta span:nth-child(2) {margin-right:auto;color:var(--muted)}
@@ -62,18 +61,19 @@ const kind = category==="Case Study"?"work":"ventures";
   aside:has(nav:empty) {visibility:hidden}
   nav {display:grid;margin-top:18px}
   nav :global(a) {font-size:15px;letter-spacing:-.025em;padding:12px 0;line-height:1.4;border-top:1px solid var(--divider)}
-  nav :global([aria-current]) {color:var(--accent)}
+  nav :global([aria-current]) {background:var(--signal);color:var(--ink);padding-inline:8px;font-weight:650}
   .prose {font-size:clamp(17px,1.32vw,21px);line-height:1.72;letter-spacing:-.012em;overflow-wrap:anywhere}
-  .prose :global(h2) {scroll-margin:42px;font-size:clamp(30px,3vw,54px);margin-bottom:26px}
+  .prose :global(h2) {scroll-margin:42px;font-size:clamp(30px,3vw,54px);margin-bottom:26px;letter-spacing:-.035em}
   .prose :global(h2:not(:first-child)) {margin-top:72px;border-top:1px solid var(--divider);padding-top:42px}
   .prose :global(h3) {font-size:1.35em;margin:42px 0 16px;line-height:1.22}
   .prose :global(p),.prose :global(ul),.prose :global(ol) {margin-bottom:1.4em}
   .prose :global(ul),.prose :global(ol) {padding-left:1.3em}
   .prose :global(li) {padding-left:.35em;margin-bottom:1em}
+  .prose :global(a:not(.link)) {text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:4px}
   .prose :global(li::marker) {color:var(--accent);font-family:var(--font-mono)}
   .prose :global(code) {font:400 .9em var(--font-mono);background:var(--surface)}
   .prose :global(pre) {margin-block:24px;padding:20px;overflow:auto;background:var(--surface);border-left:3px solid var(--signal);font:400 .9em/1.6 var(--font-mono)}
-  .prose :global(blockquote) {letter-spacing:-.035em;border-left:5px solid var(--signal);padding-left:24px;font-size:1.22em;line-height:1.45;margin:38px 0}
+  .prose :global(blockquote) {letter-spacing:-.035em;border-block:1px solid var(--text);padding-block:24px;font:italic 400 1.62em/1.2 var(--font-serif);margin:38px 0}
   .prose :global(.table-responsive) {overflow-x:auto;margin-bottom:28px}
   .prose :global(table) {border-collapse:collapse;font-size:.84em;line-height:1.4;text-align:left}
   .prose :global(td),.prose :global(th) {padding:12px;border:1px solid var(--divider);min-width:118px}
@@ -82,10 +82,9 @@ const kind = category==="Case Study"?"work":"ventures";
   @media(max-width:900px) {
     aside {display:none}
     .article-body {display:block;max-width:720px;margin:auto}
-    header {display:block;position:relative;padding-top:64px}
-    header :global(.study) {position:absolute;top:16px;right:0;max-width:122px;width:25%}
+    header {display:block;position:relative;padding-top:clamp(40px,11vw,114px)}
+    header :global(.study) {position:absolute;top:2px;right:0;max-width:122px;width:25%}
     h1 {margin-top:54px;font-size:clamp(42px,13vw,90px)}
-    header .mono {max-width:72%}
   }
 </style>
 <script>

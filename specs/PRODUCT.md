@@ -39,8 +39,8 @@ A product-first founder and systems engineer notebook. It establishes DocYard—
 ## Brand Commitments
 
 - **Tone & Voice:** Unvarnished, factual, concise, and intellectually honest. No corporate fluff, animated status indicators, or decorative 3D.
-- **Visual Identity:** Warm Paper (`#FAF9F6`) default, Carbon Ink (`#111113`) dark theme, Himalayan Pine (`#0F6E4A` / `#34D399`) accent.
-- **Typography:** Harmonized editorial pairing—Instrument Serif for headings, Instrument Sans for body and controls, system monospace for code, dates, and tabular numbers.
+- **Visual identity** uses warm paper (#F4F1E7), ink (#151512) and lime (#B5FA28) with a dark theme. Keep the real portrait recognizable under its halftone screen.
+- **Typography** pairs Anton with Instrument Serif Italic. Use Archivo for prose and controls, Caveat for handwritten labels and IBM Plex Mono for metadata.
 - **Social Profiles:** Direct links to verified profiles on GitHub, LinkedIn, X, Instagram, YouTube, and Telegram.
 
 ## Evidence on Hand

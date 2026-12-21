@@ -5,11 +5,10 @@ import Icon from "./icons/Icon.astro";
 import { profile } from "../data/profile";
 ---
 <footer id="contact" class="container chapter">
-  <div class="rail"><span><i class="stripes"></i>Contact</span><a href="#top" class="link">Back to top <Icon name="arrow-up" /></a></div>
   <div class="contact reveal">
     <Contours position="contact"/>
     <div>
-      <h2 class="display">Get in touch<span>.</span></h2>
+      <h2 class="display">Get in <em>touch</em><span>.</span></h2>
       <p>Have a project in mind or a question about DocYard?</p>
     </div>
     <div>
@@ -17,25 +16,28 @@ import { profile } from "../data/profile";
       <CopyEmail email={profile.email} />
     </div>
   </div>
-  <nav aria-label="Social profiles">
-    {profile.socials.map(({url,label}) => <a class="link" href={url} target="_blank" rel="noopener noreferrer">{label} <Icon name="arrow-up-right" size={16}/></a>)}
-  </nav>
+  <div class="profiles">
+    <nav aria-label="Social profiles">
+      {profile.socials.map(({url,label}) => <a class="link" href={url} target="_blank" rel="noopener noreferrer"><Icon name={label.toLowerCase() as "github"|"linkedin"|"x"|"instagram"|"youtube"|"telegram"} size={20}/>{label}</a>)}
+    </nav>
+    <a href="#top" class="link return">Back to top <Icon name="arrow-up" /></a>
+  </div>
   <div class="rail end">
     <span>© {new Date().getFullYear()} Divyansh Jain</span>
-    <span class="barcode" aria-hidden="true"></span>
-    <a class="link" href="/colophon">Colophon <Icon name="arrow-right" /></a>
   </div>
 </footer>
 <style>
-  footer {padding-block:24px;margin-top:auto}
+  footer {padding-block:0 24px;margin-top:auto}
   .contact {isolation:isolate;position:relative}
   .contact {display:grid;grid-template-columns:1.4fr 1fr;align-items:center;gap:36px;padding:var(--gap) 0}
   h2 {font-size:clamp(3.6rem,9.1vw,165px);margin-bottom:16px}
-  h2 span {color:var(--signal)}
+  h2 span {color:var(--signal);-webkit-text-stroke:1px var(--text)}
   p {font-size:clamp(16px,1.4vw,23px);letter-spacing:-.025em}
-  .address {display:flex;align-items:center;gap:12px;width:fit-content;letter-spacing:-.05em;font-weight:600;font-size:clamp(20px,2.75vw,48px);margin-bottom:24px}
-  nav {display:flex;gap:0 clamp(16px,3vw,58px);flex-wrap:wrap;padding-block:16px;border-block:1px solid var(--divider)}
+  .address {display:flex;align-items:center;gap:12px;width:fit-content;letter-spacing:-.04em;font-weight:600;font-size:clamp(20px,2.75vw,48px);margin-bottom:24px}
+  .profiles, nav {display:flex;gap:0 clamp(16px,3vw,58px);flex-wrap:wrap}
+  .profiles {padding-block:16px;border-block:1px solid var(--divider)}
   .link {gap:6px}
+  @media(min-width:900px){.return {margin-left:auto}}
   .end {padding-top:16px}
-  @media(max-width:760px){.contact {grid-template-columns:1fr}.address{font-size:6.5vw;margin-bottom:12px}.barcode{display:none}}
+  @media(max-width:760px){.contact {grid-template-columns:1fr}.address{font-size:6.5vw;margin-bottom:12px}}
 </style>
