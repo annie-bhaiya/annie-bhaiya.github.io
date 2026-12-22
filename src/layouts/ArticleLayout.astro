@@ -2,8 +2,6 @@
 import { Image } from "astro:assets";
 import BaseLayout from "./BaseLayout.astro";
 import Icon from "../components/icons/Icon.astro";
-import Study from "../components/Study.astro";
-import Contours from "../components/Contours.astro";
 import { marks } from "../data/marks";
 interface Props {
   title: string;
@@ -16,9 +14,8 @@ interface Props {
   repoUrl?: string;
   cover?: {src: ImageMetadata; alt: string};
 }
-const {title,description,category,date,readingTime,backHref,backText,repoUrl,cover} = Astro.props;
+const {title,description,date,readingTime,backHref,backText,repoUrl,cover} = Astro.props;
 const name = title.split(":")[0].replace(" Post-Mortem", "");
-const kind = category==="Case Study"?"work":"experience";
 const mark = marks[Astro.url.pathname.replace(/(?:\.html|\/)$/, "")];
 ---
 <BaseLayout title={`${title} — Divyansh Jain`} description={description}>
@@ -26,7 +23,6 @@ const mark = marks[Astro.url.pathname.replace(/(?:\.html|\/)$/, "")];
   <article class="container">
     <a class="link" href={backHref}><Icon name="arrow-left" />{backText}</a>
     <header class:list={{illustrated:cover}}>
-      <Contours position="heading"/>
       <div>
         <h1 class="display">
           {cover && mark && <Image src={mark} width={160} height={160} alt="" loading="eager"/>}
@@ -38,7 +34,7 @@ const mark = marks[Astro.url.pathname.replace(/(?:\.html|\/)$/, "")];
         <Image class="cover" src={cover.src} alt={cover.alt} widths={[480, 768, 1200, 1600]}
           sizes="(max-width: 760px) 90vw, (max-width: 1778px) 44vw, 768px"
           loading="eager" fetchpriority="high" quality={92}/>
-      ) : <Study kind={kind} mark={mark}/>}
+      ) : mark && <Image class="project-logo" src={mark} width={320} height={320} alt="" loading="eager"/>}
     </header>
     <div class="meta rail">
       <span>{date}</span>
@@ -65,10 +61,11 @@ const mark = marks[Astro.url.pathname.replace(/(?:\.html|\/)$/, "")];
   #progress {position:fixed;inset:0 0 auto;height:4px;background:var(--signal);z-index:50;transform-origin:left;scale:0 1}
   article {padding-block:12px var(--gap)}
   header {
-    position:relative;isolation:isolate;display:grid;align-items:center;
+    display:grid;align-items:center;
     grid-template-columns:minmax(0,1fr) 26%;gap:5%;padding:clamp(28px,3.6vw,64px) 0
   }
   header.illustrated {grid-template-columns:minmax(0,1fr) 48%}
+  .project-logo {justify-self:center;width:40%;height:auto;object-fit:contain}
   h1 {
     display:flex;align-items:center;gap:.24em;font-size:clamp(3rem,7.4vw,6rem);
     margin-bottom:clamp(18px,2vw,32px);overflow-wrap:anywhere
@@ -121,7 +118,7 @@ const mark = marks[Astro.url.pathname.replace(/(?:\.html|\/)$/, "")];
   }
   @media(max-width:760px) {
     header, header.illustrated {grid-template-columns:minmax(0,1fr);gap:24px;padding:20px 0 28px}
-    header:not(.illustrated) :global(.study) {display:none}
+    .project-logo {display:none}
     h1 {font-size:clamp(3rem,14vw,5rem)}
     .meta {column-gap:16px;padding-top:12px;font-size:.75rem;letter-spacing:.025em}
     .meta span:nth-child(2) {margin-right:0}
