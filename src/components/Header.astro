@@ -1,6 +1,8 @@
 ---
 import ThemeToggle from "./ThemeToggle.astro";
 import Icon from "./icons/Icon.astro";
+interface Props { logo: string }
+const { logo } = Astro.props;
 const path = Astro.url.pathname === "/index.html"
   ? "/"
   : Astro.url.pathname.replace(/\.html$/, "");
@@ -10,6 +12,9 @@ const links = [
 ---
 <header class="container mast">
   <nav aria-label="Primary">
+    <a class="logo" href="/" aria-label="Divyansh Jain, home">
+      <img src={logo} alt="" width="44" height="44" />
+    </a>
     {links.map(([label,href]) => <a href={href} aria-current={path === href || path.startsWith(href+"/") ? "page" : undefined}>{label}</a>)}
   </nav>
   <div class="tools">
@@ -29,8 +34,9 @@ const links = [
   .tools, nav {display:flex;align-items:center;gap:clamp(24px,3.6vw,68px)}
   .tools {gap:clamp(12px,1.7vw,28px)}
   .link {gap:7px}
-  nav a {position:relative;isolation:isolate}
-  nav a::before {
+  .logo img {border-radius:50%}
+  nav a:not(.logo) {position:relative;isolation:isolate}
+  nav a:not(.logo)::before {
     content:"";position:absolute;z-index:-1;inset:50% -.46em auto;height:1.35em;
     background:var(--signal);
     clip-path:polygon(0 5%,100% 0,96% 33%,100% 93%,0 100%,3% 60%);
@@ -40,12 +46,16 @@ const links = [
   nav a:is([aria-current],:hover,:focus-visible) {color:var(--ink)}
   nav a:is([aria-current],:hover,:focus-visible)::before {transform:translateY(-45%) rotate(-4deg)}
   @media(max-width:760px) {
+    .logo img {width:34px;height:34px}
     .mast {gap:10px;font-size:14px}
     nav {gap:4vw}
     .tools {gap:5px}
     .link {font-size:14px;gap:2px}
     .tools :global(.theme-toggle) {min-width:36px}
     .link :global(svg) {width:16px}
+  }
+  @media(max-width:480px) {
+    nav a[href="/"]:not(.logo) {display:none}
   }
   @media(max-width:430px) {
     .mast {gap:4px;font-size:13px}
