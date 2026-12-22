@@ -7,35 +7,25 @@ const links = [
 ];
 ---
 <header class="container mast">
-  <a class="mark" href="/" aria-label="Divyansh Jain, home">
-    <svg width="64" height="36" viewBox="0 0 64 36" fill="currentColor" aria-hidden="true">
-      <g transform="translate(7 1) skewX(-11)">
-        <path fill-rule="evenodd" d="M0 0h15Q28 0 28 15v3q0 16-14 16H0ZM10 8v18h3q5 0 5-9t-5-9Z"/>
-        <path d="M37 0h10v22q0 12-13 12h-11q5-3 6-9h4q4 0 4-4Z"/>
-        <path fill="var(--signal)" stroke="currentColor" stroke-width="1.7" d="M48 25h9v9h-9Z"/>
-      </g>
-    </svg>
-  </a>
   <nav aria-label="Primary">
     {links.map(([label,href]) => <a href={href} aria-current={path === href || path.startsWith(href+"/") ? "page" : undefined}>{label}</a>)}
   </nav>
   <div class="tools">
-    <ThemeToggle />
     <a class="link" href="#contact">Contact <Icon name="arrow-up-right" size={21}/></a>
+    <ThemeToggle />
   </div>
 </header>
 
 <style>
   .mast {
-    display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:var(--mast);
+    display:flex;justify-content:space-between;align-items:center;height:var(--mast);
     font-size:clamp(15px,1.15vw,19px);font-weight:600;letter-spacing:-.02em;
     position:relative;
   }
   .mast::after {position:absolute;content:"";bottom:0;left:50%;translate:-50%;width:100vw;height:1px;background:currentColor}
   a {display:inline-flex;align-items:center;min-height:44px}
-  .mark {justify-self:start}
   .tools, nav {display:flex;align-items:center;gap:clamp(24px,3.6vw,68px)}
-  .tools {justify-self:end;gap:clamp(12px,1.7vw,28px)}
+  .tools {gap:clamp(12px,1.7vw,28px)}
   .link {gap:7px}
   nav a {position:relative;isolation:isolate}
   nav a::before {
@@ -48,10 +38,8 @@ const links = [
   nav a:is([aria-current],:hover,:focus-visible) {color:var(--ink)}
   nav a:is([aria-current],:hover,:focus-visible)::before {transform:translateY(-45%) rotate(-4deg)}
   @media(max-width:760px) {
-    .mast {grid-template-columns:auto 1fr auto;gap:10px;font-size:14px}
-    .mark svg {width:46px}
-    nav {justify-content:center;gap:4vw}
-    nav a:first-child {display:none}
+    .mast {gap:10px;font-size:14px}
+    nav {gap:4vw}
     .tools {gap:5px}
     .link {font-size:14px;gap:2px}
     .tools :global(.theme-toggle) {min-width:36px}
@@ -59,16 +47,15 @@ const links = [
   }
   @media(max-width:430px) {
     .mast {gap:4px;font-size:13px}
-    nav {gap:3.6vw}
+    nav {gap:3vw}
     .tools {gap:2px}
-    .mark svg {width:38px}
     .link {font-size:13px}
     .link :global(svg) {display:none}
   }
   @media(max-width:360px) {
     .mast {font-size:12px}
-    .mark svg {width:32px}
-    nav {gap:10px}
+    nav {gap:8px}
+    .link {font-size:12px}
     .tools :global(.theme-toggle) {min-width:30px}
   }
 </style>
