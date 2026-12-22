@@ -21,7 +21,6 @@ const mark = marks[Astro.url.pathname.replace(/(?:\.html|\/)$/, "")];
 <BaseLayout title={`${title} — Divyansh Jain`} description={description}>
   <div id="progress" aria-hidden="true"></div>
   <article class="container">
-    <a class="link article-back" href={backHref}><Icon name="arrow-left" />{backText}</a>
     <header class:list={{illustrated:cover}}>
       <div>
         <h1 class="display">

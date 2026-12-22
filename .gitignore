@@ -64,6 +64,7 @@ pnpm-debug.log*
 .agents/
 coverage/
 .nyc_output/
+link-in-bio/
 *.tmp
 *.temp
 
