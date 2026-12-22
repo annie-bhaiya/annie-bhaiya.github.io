@@ -94,5 +94,5 @@ export const profile = {
 
   projects: [] as Project[],
 
-  personalNote: "I'm studying B.Tech General Engineering at IIT Mandi, with graduation expected in 2030. Away from code, I spend time doing photography across Himachal Pradesh, write Hindi-Urdu poetry, play the harmonium, and enjoy Hindustani classical music. Mathematics and physics shape how I approach problems."
+  personalNote: "Though you'll mostly find me building or planning shi, but when my tokens are exhausted, I like to do some photography here and there, sing and play the harmonium or keyboard, write stuff (mostly hindi/urdu poems) and go on random solo walks in the mountains."
 };
