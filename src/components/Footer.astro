@@ -1,5 +1,4 @@
 ---
-import CopyEmail from "./CopyEmail.astro";
 import Contours from "./Contours.astro";
 import Icon from "./icons/Icon.astro";
 import { profile } from "../data/profile";
@@ -13,17 +12,18 @@ import { profile } from "../data/profile";
     </div>
     <div>
       <a class="address" href={`mailto:${profile.email}`}>{profile.email} <Icon name="arrow-up-right" size={35}/></a>
-      <CopyEmail email={profile.email} />
+      <nav aria-label="Social profiles">
+        {profile.socials.map(({url,label}) => (
+          <a href={url} aria-label={label} target="_blank" rel="noopener noreferrer">
+            <Icon name={label.toLowerCase() as "github"|"linkedin"|"x"|"instagram"|"youtube"|"telegram"} size={22}/>
+          </a>
+        ))}
+      </nav>
     </div>
-  </div>
-  <div class="profiles">
-    <nav aria-label="Social profiles">
-      {profile.socials.map(({url,label}) => <a class="link" href={url} target="_blank" rel="noopener noreferrer"><Icon name={label.toLowerCase() as "github"|"linkedin"|"x"|"instagram"|"youtube"|"telegram"} size={20}/>{label}</a>)}
-    </nav>
-    <a href="#top" class="link return">Back to top <Icon name="arrow-up" /></a>
   </div>
   <div class="rail end">
     <span>© {new Date().getFullYear()} Divyansh Jain</span>
+    <a href="#top" class="link">Back to top <Icon name="arrow-up" /></a>
   </div>
 </footer>
 <style>
@@ -34,10 +34,9 @@ import { profile } from "../data/profile";
   h2 span {color:var(--signal);-webkit-text-stroke:1px var(--text)}
   p {font-size:clamp(16px,1.4vw,23px);letter-spacing:-.025em}
   .address {display:flex;align-items:center;gap:12px;width:fit-content;letter-spacing:-.04em;font-weight:600;font-size:clamp(20px,2.75vw,48px);margin-bottom:24px}
-  .profiles, nav {display:flex;gap:0 clamp(16px,3vw,58px);flex-wrap:wrap}
-  .profiles {padding-block:16px;border-block:1px solid var(--divider)}
+  nav {display:flex;flex-wrap:wrap;gap:0 clamp(0px,calc(10vw - 30px),12px);margin-left:-11px}
+  nav a {display:grid;place-items:center;width:44px;height:44px}
   .link {gap:6px}
-  @media(min-width:900px){.return {margin-left:auto}}
-  .end {padding-top:16px}
+  .end {padding-top:16px;border-top:1px solid var(--divider)}
   @media(max-width:760px){.contact {grid-template-columns:1fr}.address{font-size:6.5vw;margin-bottom:12px}}
 </style>

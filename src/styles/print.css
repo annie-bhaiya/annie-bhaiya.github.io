@@ -12,7 +12,7 @@ body::after {
 [data-theme=dark] body::after {mix-blend-mode:screen; opacity:.24;filter:invert(1)}
 body {position:relative;overflow-x:clip}
 @media (scripting:none) {
-  #theme-toggle, #copy-email-btn {display:none}
+  #theme-toggle {display:none}
 }
 [data-motion][data-rest] * {animation-play-state:paused!important}
 main {overflow:clip}
