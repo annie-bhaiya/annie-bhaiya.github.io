@@ -19,7 +19,7 @@ const {
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site || "https://divyansh.live");
-const logo = await getImage({ src: portrait, width: 96, format: "png" });
+const favicon = await getImage({ src: portrait, width: 96, format: "png" });
 
 const personJsonLd = {
   "@context": "https://schema.org",
@@ -50,7 +50,7 @@ const personJsonLd = {
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalURL} />
-    <link rel="icon" type="image/png" sizes="96x96" href={logo.src} />
+    <link rel="icon" type="image/png" sizes="96x96" href={favicon.src} />
 
     <!-- Open Graph -->
     <meta property="og:title" content={title} />
@@ -89,7 +89,7 @@ const personJsonLd = {
   </head>
   <body id="top">
     <a href="#main" class="skip-link">Skip to main content</a>
-    <Header logo={logo.src} />
+    <Header />
     <main id="main">
       <slot />
     </main>
