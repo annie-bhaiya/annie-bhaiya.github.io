@@ -21,7 +21,7 @@ const mark = marks[Astro.url.pathname.replace(/(?:\.html|\/)$/, "")];
 <BaseLayout title={`${title} — Divyansh Jain`} description={description}>
   <div id="progress" aria-hidden="true"></div>
   <article class="container">
-    <a class="link" href={backHref}><Icon name="arrow-left" />{backText}</a>
+    <a class="link article-back" href={backHref}><Icon name="arrow-left" />{backText}</a>
     <header class:list={{illustrated:cover}}>
       <div>
         <h1 class="display">
@@ -51,7 +51,7 @@ const mark = marks[Astro.url.pathname.replace(/(?:\.html|\/)$/, "")];
       </aside>
       <div class="prose">
         <slot />
-        <a class="link" href={backHref}><Icon name="arrow-left" />{backText}</a>
+        <a class="link article-back article-back-bottom" href={backHref}><Icon name="arrow-left" />{backText}</a>
       </div>
     </div>
   </article>
@@ -60,6 +60,8 @@ const mark = marks[Astro.url.pathname.replace(/(?:\.html|\/)$/, "")];
 <style>
   #progress {position:fixed;inset:0 0 auto;height:4px;background:var(--signal);z-index:50;transform-origin:left;scale:0 1}
   article {padding-block:12px var(--gap)}
+  .article-back {width:fit-content;min-height:44px}
+  .article-back-bottom {margin-top:32px}
   header {
     display:grid;align-items:center;
     grid-template-columns:minmax(0,1fr) 26%;gap:5%;padding:clamp(28px,3.6vw,64px) 0
