@@ -12,7 +12,7 @@ import ArticleLayout from "../../layouts/ArticleLayout.astro";
   backHref="/experience"
   backText="Back to Experience"
 >
-  <h2>1. Executive Summary</h2>
+  <h2 id="section-1">Executive Summary</h2>
   <p>
     <strong>chehra.ai</strong> was an artificial intelligence startup founded in early 2024 by Divyansh Jain and Aditya Saha. The core premise was to enable creators, brands, and small-to-medium businesses (SMBs) to generate, customize, and monetize photorealistic <em>virtual influencers</em> via natural language text prompts.
   </p>
@@ -20,7 +20,7 @@ import ArticleLayout from "../../layouts/ArticleLayout.astro";
     Despite functional prototypes and interest from creators, the project was closed in late 2024 due to high GPU inference unit economics, early diffusion model consistency boundaries, and hesitant commercial adoption in the Indian regional marketing ecosystem.
   </p>
 
-  <h2>2. Problem Statement & Hypothesis</h2>
+  <h2 id="section-2">Problem Statement & Hypothesis</h2>
   <p>
     Influencer marketing in India was rapidly inflating:
   </p>
@@ -32,14 +32,14 @@ import ArticleLayout from "../../layouts/ArticleLayout.astro";
     <strong>The Hypothesis:</strong> If businesses could generate a tailored, brand-owned virtual persona through simple prompts (specifying facial symmetry, ethnicity, hairstyle, posture, and wardrobe), they could run continuous campaigns at 10% of the cost of traditional photography.
   </p>
 
-  <h2>3. What Shipped</h2>
+  <h2 id="section-3">What Shipped</h2>
   <ul>
     <li><strong>Prompt-Based Human Generation:</strong> Built an end-to-end pipeline that parsed descriptive prompts into structured facial and anatomical embeddings, rendering synthetic human personas across multiple styles.</li>
     <li><strong>Demonstration Harness:</strong> Released video demonstrations showcasing synthetic model generation and scene variations under the <code>@Annie-Bhaiya</code> technical channel.</li>
     <li><strong>Marketplace Prototype:</strong> Developed a creator-brand portal allowing creators to license their custom virtual models for commercial promotions.</li>
   </ul>
 
-  <h2>4. Why It Shut Down (Root Cause)</h2>
+  <h2 id="section-4">Why It Shut Down (Root Cause)</h2>
   <ol>
     <li>
       <strong>Temporal and Facial Consistency Limits:</strong> In early 2024, maintaining strict multi-angle facial identity without drift across different lighting, angles, and clothing required heavy ControlNet tuning, LoRA training, and manual post-touchups. The pipeline could not reliably achieve 100% autonomous consistency on commercial deadlines.
@@ -52,7 +52,7 @@ import ArticleLayout from "../../layouts/ArticleLayout.astro";
     </li>
   </ol>
 
-  <h2>5. Lessons Applied to DocYard</h2>
+  <h2 id="section-5">Lessons Applied to DocYard</h2>
   <blockquote>
     "Avoid high cloud inference costs for core features. Build deterministic, local software that solves non-discretionary survival problems rather than speculative marketing experiments."
   </blockquote>

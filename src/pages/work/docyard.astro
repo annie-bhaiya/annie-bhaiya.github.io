@@ -3,6 +3,7 @@
 import Diagram from "../../components/Diagram.astro";
 import ArticleLayout from "../../layouts/ArticleLayout.astro";
 import Capture from "../../components/Capture.astro";
+import documents from "../../../public/images/docyard/02-documents.png";
 import health from "../../../public/images/docyard/07-document-health.png";
 import details from "../../../public/images/docyard/04-extracted-details.png";
 import applications from "../../../public/images/docyard/06-applications.png";
@@ -11,6 +12,7 @@ import applications from "../../../public/images/docyard/06-applications.png";
 <ArticleLayout
   title="DocYard: Privacy-First Document Intelligence & Civic Vault"
   description="Architecture and product design of an offline-first civic vault, on-device discrepancy detection, and automated Indian examination preparation."
+  cover={{src: documents, alt: "DocYard’s Documents view with a passport, PAN card, driving licence and degree certificate"}}
   category="Case Study"
   date="2026 – Present · Active Development"
   readingTime="6 min read"
@@ -18,7 +20,7 @@ import applications from "../../../public/images/docyard/06-applications.png";
   backText="Back to Selected Work"
   repoUrl="https://github.com/annie-bhaiya/docyard-website"
 >
-  <h2>1. Context & Executive Summary</h2>
+  <h2 id="section-1">Context & Executive Summary</h2>
   <p>
     <strong>DocYard</strong> is an offline-first civic document vault and on-device formatting utility built specifically for the complexities of identity and academic records in India. As CEO, Divyansh architected the platform to operate entirely locally on client hardware, eliminating the widespread habit of uploading sensitive Aadhaar cards, Class 10/12 marksheets, and signatures to unverified third-party cloud tools.
   </p>
@@ -30,7 +32,7 @@ import applications from "../../../public/images/docyard/06-applications.png";
     <li><strong>Strict Entrance Examination Constraints:</strong> Automating the precise resolution, byte limits, and formatting rules mandated by national examination authorities (including NTA for JEE Main, NEET UG, and CUET UG) with zero external network transmission.</li>
   </ul>
 
-  <h2>2. System Architecture & Privacy Boundaries</h2>
+  <h2 id="section-2">System Architecture & Privacy Boundaries</h2>
   <p>
     The system maintains an absolute boundary: sensitive files and extraction algorithms never leave the host device.
   </p>
@@ -41,9 +43,9 @@ import applications from "../../../public/images/docyard/06-applications.png";
     ["Exam preparation","Exam-specific presets resize photos, convert signatures, and prepare certificates for JEE Main, NEET UG, and CUET UG."]
   ]} />
 
-  <h2>3. Core Capabilities</h2>
+  <h2 id="section-3">Core Capabilities</h2>
 
-  <h3>A. The Document Health Check</h3>
+  <h3>The Document Health Check</h3>
   <p>
     The Document Health Check extracts and cross-evaluates core demographic data points across imported documents:
   </p>
@@ -60,7 +62,7 @@ import applications from "../../../public/images/docyard/06-applications.png";
   <Capture src={health} alt="DocYard Document Health Check showing a complete check with no differences found"
     caption="The health check compares details across saved records." />
 
-  <h3>B. Adaptive On-Device Document Processing</h3>
+  <h3>Adaptive On-Device Document Processing</h3>
   <p>
     Indian identity documents frequently suffer from difficult real-world capture conditions: low-light phone cameras, holographic background interference, thermal paper fading, and low-contrast physical prints.
   </p>
@@ -76,11 +78,11 @@ import applications from "../../../public/images/docyard/06-applications.png";
   <Capture src={details} alt="A passport preview beside editable fields in Smart Document Details"
     caption="Applicants can check the extracted fields against the original document." />
 
-  <h3>C. Examination Presets & Regulatory Compliance</h3>
+  <h3>Examination Presets & Regulatory Compliance</h3>
   <p>
     Official entrance examination portals enforce rigid upload validation gates:
   </p>
-  <div class="table-responsive">
+  <div class="table-responsive" role="region" aria-label="Exam upload requirements" tabindex="0">
     <table>
       <thead>
         <tr>
@@ -119,7 +121,7 @@ import applications from "../../../public/images/docyard/06-applications.png";
   <Capture src={applications} alt="DocYard Applications showing separate checklists for JEE Main, NEET UG and CUET UG"
     caption="Each exam has its own checklist and file requirements." />
 
-  <h2>4. Engineering & Reliability Standards</h2>
+  <h2 id="section-4">Engineering & Reliability Standards</h2>
   <p>
     The product architecture follows strict production gates:
   </p>
@@ -129,7 +131,7 @@ import applications from "../../../public/images/docyard/06-applications.png";
     <li><strong>Data Isolation:</strong> Processed documents and original records are stored in isolated cryptographic containers.</li>
   </ul>
 
-  <h2>5. Product Boundaries</h2>
+  <h2 id="section-5">Product Boundaries</h2>
   <ul>
     <li><strong>Informational Health Check:</strong> The Document Health Check highlights discrepancies between documents to assist the applicant; it does not issue sovereign government certifications or replace official verification authorities.</li>
     <li><strong>Quality Thresholds:</strong> For severely damaged or unreadable physical scans, the application prompts the user to re-capture rather than relying on speculative cloud guesses.</li>
