@@ -92,32 +92,7 @@ export const profile = {
     }
   ] as Venture[],
 
-  projects: [
-    {
-      name: "ResolvePay Rescue",
-      summary: "A dispute system that applies refund policies and records each change to an order in a double-entry ledger.",
-      tech: "TypeScript, Next.js 15, NestJS, PostgreSQL 16 (Drizzle ORM), Zod",
-      period: "November 2026",
-      repo: "https://github.com/annie-bhaiya/rp",
-      detailRoute: "/work/resolvepay"
-    },
-    {
-      name: "AgentKey",
-      summary: "A vault that lets AI agents spend within a set budget using temporary keys and on-chain rules.",
-      tech: "Solidity, ERC-4337, Hardhat, Next.js, Sepolia",
-      period: "November 2026",
-      repo: "https://github.com/annie-bhaiya/agentkey-policy-proxy",
-      detailRoute: "/work/agentkey"
-    },
-    {
-      name: "Aegis-9",
-      summary: "An incident triage tool that traces an outage across services to find where the first failure happened.",
-      tech: "Python, DuckDB, causal-learn, LangGraph, Azure",
-      period: "September 2026",
-      repo: "https://github.com/annie-bhaiya/midnight-ghost",
-      detailRoute: "/work/aegis-9"
-    }
-  ] as Project[],
+  projects: [] as Project[],
 
   personalNote: "I'm studying B.Tech General Engineering at IIT Mandi, with graduation expected in 2030. Away from code, I spend time doing photography across Himachal Pradesh, write Hindi-Urdu poetry, play the harmonium, and enjoy Hindustani classical music. Mathematics and physics shape how I approach problems."
 };
