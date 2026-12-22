@@ -45,7 +45,7 @@ export const profile = {
     heading: "Currently building DocYard",
     role: "CEO · 2026–present",
     status: "In development",
-    summary: "An encrypted vault that checks identity records for mismatched details and prepares files for exam applications. Documents stay on your device.",
+    summary: "An encrypted vault that checks identity records for mismatched details and prepares files for government applications. Documents stay on your device.",
     userFocus: "Students preparing for competitive examinations (JEE Main, NEET UG, CUET UG) and individuals managing identity and application documents in India.",
     capabilities: [
       {
@@ -61,7 +61,7 @@ export const profile = {
         desc: "exam cycle-specific checklists (JEE Main, NEET UG, CUET UG) with automated compression, resizing, and watermark workflows."
       }
     ],
-    tech: "Python · Flet · OpenCV · Google ML Kit · Windows OCR · AES-256",
+    tech: "Python · Flet · Rust · Java · OpenCV · Google ML Kit · Windows OCR · AES-256",
     detailRoute: "/work/docyard"
   },
 
