@@ -1,7 +1,7 @@
 ---
 import ThemeToggle from "./ThemeToggle.astro";
 import Icon from "./icons/Icon.astro";
-const path = Astro.url.pathname.replace(/index\.html$/, match => match) === "/index.html"
+const path = Astro.url.pathname === "/index.html"
   ? "/"
   : Astro.url.pathname.replace(/\.html$/, "");
 const links = [
