@@ -51,17 +51,20 @@ const mark = marks[Astro.url.pathname.replace(/(?:\.html|\/)$/, "")];
       </aside>
       <div class="prose">
         <slot />
-        <a class="link article-back article-back-bottom" href={backHref}><Icon name="arrow-left" />{backText}</a>
       </div>
+    </div>
+    <div class="article-return">
+      <a class="link article-back" href={backHref}><Icon name="arrow-left" />{backText}</a>
     </div>
   </article>
 </BaseLayout>
 
 <style>
   #progress {position:fixed;inset:0 0 auto;height:4px;background:var(--signal);z-index:50;transform-origin:left;scale:0 1}
-  article {padding-block:12px var(--gap)}
-  .article-back {width:fit-content;min-height:44px}
-  .article-back-bottom {margin-top:32px}
+  article {padding-block:24px var(--gap)}
+  .article-back {display:flex;justify-content:flex-start;width:fit-content;min-height:44px}
+  .article-back :global(svg) {flex-shrink:0}
+  .article-return {display:flex;justify-content:flex-start;margin-top:48px;padding-top:16px;border-top:1px solid var(--divider)}
   header {
     display:grid;align-items:center;
     grid-template-columns:minmax(0,1fr) 26%;gap:5%;padding:clamp(28px,3.6vw,64px) 0
@@ -109,7 +112,6 @@ const mark = marks[Astro.url.pathname.replace(/(?:\.html|\/)$/, "")];
   .prose :global(table) {width:100%;border-collapse:collapse;font-size:.84em;line-height:1.4;text-align:left}
   .prose :global(td),.prose :global(th) {padding:12px;border:1px solid var(--divider);min-width:132px;overflow-wrap:normal}
   .prose :global(th) {background:var(--surface)}
-  .prose > a {margin-top:32px}
   @media(max-width:900px) {
     .article-body {display:block;max-width:69ch;font-size:1.125rem;padding-top:0}
     aside {position:static;max-height:none;overflow:visible;margin:0 0 32px;padding:0;border-bottom:1px solid var(--divider)}
