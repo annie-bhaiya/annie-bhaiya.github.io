@@ -1,13 +1,13 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import PageHead from "../../components/PageHead.astro";
-import Index from "../../components/Index.astro";
+import Work from "../../components/Work.astro";
 ---
-<BaseLayout title="Work — Divyansh Jain" description="How I built DocYard, a private document vault that works offline.">
+<BaseLayout title="Work — Divyansh Jain" description="Software projects, photography, graphic design and video editing by Divyansh Jain.">
   <div class="container archive">
-    <PageHead title="Work" kind="work">
-      <p>How I built DocYard to help people check and format documents without uploading them.</p>
-    </PageHead>
-    <Index kind="work" full/>
+    <h1 class="display chapter-title">Work</h1>
+    <Work/>
   </div>
 </BaseLayout>
+<style>
+  .archive {padding-top:var(--gap)}
+</style>

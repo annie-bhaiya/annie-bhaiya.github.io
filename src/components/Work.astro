@@ -1,0 +1,42 @@
+---
+import Icon from "./icons/Icon.astro";
+import Study from "./Study.astro";
+
+const portfolios = [
+  { name: "Builds", description: "Software projects", study: "work", port: 4322 },
+  { name: "Photobooth", description: "Photography", study: "experience", port: 4323 },
+  { name: "Studio", description: "Graphic design & video editing", study: "now", port: 4324 },
+] as const;
+---
+<nav class="portfolios" aria-label="Work portfolios">
+  {portfolios.map(({ name, description, study, port }, i) => (
+    <a class="reveal" href={new URL(`/${name.toLowerCase()}/`,
+      import.meta.env.DEV ? `http://localhost:${port}` : Astro.site).href}>
+      <div class="rail">
+        <span>0{i + 1} / 03</span>
+        <Icon name="arrow-up-right" size={30}/>
+      </div>
+      <Study kind={study}/>
+      <strong class="display">{name}</strong>
+      <span>{description}</span>
+    </a>
+  ))}
+</nav>
+<style>
+  .portfolios {display:grid;grid-template-columns:repeat(3,1fr);margin-top:clamp(32px,4vw,74px);border-top:1px solid}
+  a {color:inherit;display:grid;align-content:start;gap:10px;padding:24px 2vw;font-size:clamp(16px,1.3vw,22px)}
+  a + a {border-left:1px solid var(--divider)}
+  a :global(.study) {width:86%;justify-self:center;margin:4% 0 9%}
+  strong {width:fit-content;font-size:clamp(36px,4.7vw,84px);background:linear-gradient(var(--signal),var(--signal)) left bottom / 0 22% no-repeat;transition:background-size .35s var(--ease-out)}
+  a:is(:hover,:focus-visible) strong {background-size:100% 22%}
+  .rail :global(svg) {transition:translate .3s}
+  a:is(:hover,:focus-visible) .rail :global(svg) {translate:3px -3px}
+  @media(max-width:760px) {
+    .portfolios {grid-template-columns:1fr}
+    a {grid-template-columns:1fr 32%;align-items:center;padding:20px 0;gap:8px}
+    a + a {border-left:0;border-top:1px solid var(--divider)}
+    a :global(.study) {grid-area:1/2/4/3;width:100%;margin:0}
+    .rail {justify-content:start}
+    strong {font-size:clamp(32px,8.6vw,56px)}
+  }
+</style>
