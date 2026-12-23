@@ -9,41 +9,36 @@ import Icon from "../components/icons/Icon.astro";
 
 <BaseLayout
   title="Now · Divyansh Jain"
-  description="What Divyansh Jain is spending time on right now: building DocYard and studying at IIT Mandi."
+  description="What Divyansh Jain is spending time on right now: building DocYard, planning how to reach more people, and studying at IIT Mandi."
 >
   <div class="container archive notes">
     <PageHead title="Now" kind="now">
-      <p>What I’m building, what I’m studying, and how I spend my time away from the screen.</p>
+      <p>I'm building DocYard and studying at IIT Mandi. I also want to get better at reaching the people I'm building for.</p>
     </PageHead>
 
     <section>
       <h2 class="section-heading">1. Building DocYard</h2>
       <div>
-      <p class="section-desc">
-        Serving as CEO, driving daily product engineering, on-device algorithms, and testing runs:
-      </p>
-      <ul class="detail-list">
-        <li>
-          <strong>On-Device OCR &amp; Document Intelligence:</strong> Refining multi-pass local document extraction, contrast enhancement, and noise filtering for degraded physical scans.
-        </li>
-        <li>
-          <strong>Exam Presets Engine:</strong> Validating file preparation constraints against published NTA bulletins for JEE Main and NEET UG entrance cycles.
-        </li>
-        <li>
-          <strong>Local Security Boundaries:</strong> Hardening AES-256 local storage encryption and testing device PIN lock screens across diverse viewports.
-        </li>
-      </ul>
-      <div class="route-link-wrap">
-        <a href={docyard} class="link">
-          <span>DocYard case study</span>
-          <Icon name="arrow-right" size={13} />
-        </a>
-      </div>
+        <p>I'm working on making DocYard better at reading blurry scans and spotting mismatches across documents. I'm also testing the photo and signature presets for JEE Main and NEET UG so students can prepare their files without uploading them.</p>
+        <div class="route-link-wrap">
+          <a href={docyard} class="link">
+            <span>DocYard case study</span>
+            <Icon name="arrow-right" size={13} />
+          </a>
+        </div>
       </div>
     </section>
 
     <section>
-      <h2 class="section-heading">2. Undergraduate Studies at IIT Mandi</h2>
+      <h2 class="section-heading">2. Personal branding</h2>
+      <div>
+        <p>I'm planning to put more effort into my personal brand. I want to share what I'm learning as I build DocYard, including what goes wrong and how I fix it.</p>
+        <p>The goal is to build distribution. By the time I launch something, I'd like to have a way to reach people who could use it.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-heading">3. Undergraduate Studies at IIT Mandi</h2>
       <div>
       <p class="section-desc">
         First-year B.Tech in General Engineering at the Indian Institute of Technology Mandi (graduating class of 2030):
@@ -63,7 +58,7 @@ import Icon from "../components/icons/Icon.astro";
     </section>
 
     <section>
-      <h2 class="section-heading">3. Away From Code</h2>
+      <h2 class="section-heading">4. Away From Code</h2>
       <div>
       <ul class="detail-list">
         <li>

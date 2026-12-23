@@ -17,6 +17,7 @@ The `/now` page offers visitors a dated, public record of current focus, active 
 ### Core Focus Points
 
 * **Building DocYard:** Working on document-management tools, offline OCR pipelines, and application presets for students and citizens in India.
+* **Personal branding:** Divyansh plans to spend more time on his personal brand to build distribution for his projects. Keep this as a plan in the short Experience summary and on Now.
 * **Studying at IIT Mandi:** First-year General Engineering undergraduate coursework, mathematics, and systems programming.
 * **Exploring AI & Privacy-First Software:** Building practical agentic workflows, on-chain policy proxies (AgentKey), and local-first utilities.
 * **Open to Collaborations:** Interested in hackathons, systems engineering, and focused technical builds.
