@@ -2,16 +2,17 @@
 import Icon from "./icons/Icon.astro";
 import Study from "./Study.astro";
 
+import { builds, photobooth, studio } from "../data/portfolios";
+
 const portfolios = [
-  { name: "Builds", description: "Software projects", study: "work", port: 4322 },
-  { name: "Photobooth", description: "Photography", study: "experience", port: 4323 },
-  { name: "Studio", description: "Graphic design & video editing", study: "now", port: 4324 },
+  { name: "Builds", description: "Software projects", study: "work", href: builds },
+  { name: "Photobooth", description: "Photography", study: "experience", href: photobooth },
+  { name: "Studio", description: "Graphic design & video editing", study: "now", href: studio },
 ] as const;
 ---
 <nav class="portfolios" aria-label="Work portfolios">
-  {portfolios.map(({ name, description, study, port }, i) => (
-    <a class="reveal" href={new URL(`/${name.toLowerCase()}/`,
-      import.meta.env.DEV ? `http://localhost:${port}` : Astro.site).href}>
+  {portfolios.map(({ name, description, study, href }, i) => (
+    <a class="reveal" href={href}>
       <div class="rail">
         <span>0{i + 1} / 03</span>
         <Icon name="arrow-up-right" size={30}/>

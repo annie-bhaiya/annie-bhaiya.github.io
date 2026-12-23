@@ -43,11 +43,8 @@ For prospective collaborators, founding-engineer teams, and student-founder revi
 | `/ventures/highlift-pages` | HighLift Pages post-mortem (Jun–Aug 2026) | Active |
 | `/ventures/chehra` | chehra.ai post-mortem (2024 AI virtual influencer startup) | Active |
 | `/ventures/rutwa` | rutwa.in post-mortem (D2C apparel brand) | Active |
-| `/work` | Complete engineering case study directory | Active |
-| `/work/docyard` | Flagship case study: DocYard offline vault & OCR | Active |
-| `/work/resolvepay` | Case study: ResolvePay double-entry dispute subledger | Active |
-| `/work/agentkey` | Case study: AgentKey ERC-4337 AI spending limit vault | Active |
-| `/work/aegis-9` | Case study: Aegis-9 autonomous root-cause triage | Active |
+| `/work` | Links to Builds, Photobooth and Studio | Active |
+| `/builds/docyard/` | DocYard case study owned by annie-bhaiya/builds | External portfolio |
 
 Do not generate empty detail pages or a blank writing index. Keep drafts out of production navigation, sitemaps, and structured data.
 

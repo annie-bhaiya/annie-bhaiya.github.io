@@ -46,7 +46,7 @@ Semantic list with heading, period, description, and status. Ordered chronologic
 
 ### DocYard evidence surface
 
-Use reviewed screenshots in `public/images/docyard/` to show the document vault and health check, with intrinsic dimensions and responsive sizing. Private source captures in `docyard/design-applied/` are local reference material; do not publish them directly. If media is unavailable, fall back to text.
+The Builds repository owns the DocYard case study and reviewed screenshots. Keep private captures out of all public repositories.
 
 ### Personal photography and portrait handling
 

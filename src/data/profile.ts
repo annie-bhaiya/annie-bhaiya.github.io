@@ -13,15 +13,6 @@ export interface Venture {
   detailRoute: string;
 }
 
-export interface Project {
-  name: string;
-  summary: string;
-  tech: string;
-  period: string;
-  repo: string;
-  detailRoute: string;
-}
-
 export const profile = {
   name: "Divyansh Jain",
   context: "IIT Mandi",
@@ -40,30 +31,6 @@ export const profile = {
     { label: "YouTube", url: "https://youtube.com/@annie-bhaiya", hero: false },
     { label: "Telegram", url: "https://t.me/anniebhaiya", hero: false },
   ] as SocialLink[],
-
-  docyard: {
-    heading: "Currently building DocYard",
-    role: "CEO · 2026–present",
-    status: "In development",
-    summary: "An encrypted vault that checks identity records for mismatched details and prepares files for government applications. Documents stay on your device.",
-    userFocus: "Students preparing for competitive examinations (JEE Main, NEET UG, CUET UG) and individuals managing identity and application documents in India.",
-    capabilities: [
-      {
-        title: "Store and work locally",
-        desc: "an AES-256 encrypted vault, offline OCR, and on-device PDF/image editing."
-      },
-      {
-        title: "Check consistency",
-        desc: "Document Health Check detects name, date-of-birth, and identifier discrepancies across records."
-      },
-      {
-        title: "Prepare submissions",
-        desc: "exam cycle-specific checklists (JEE Main, NEET UG, CUET UG) with automated compression, resizing, and watermark workflows."
-      }
-    ],
-    tech: "Python · Flet · Rust · Java · OpenCV · Google ML Kit · Windows OCR · AES-256",
-    detailRoute: "/work/docyard"
-  },
 
   experience: [
     {
@@ -91,8 +58,6 @@ export const profile = {
       detailRoute: "/experience/rutwa"
     }
   ] as Venture[],
-
-  projects: [] as Project[],
 
   personalNote: "Though you'll mostly find me building or planning shi, but when my tokens are exhausted, I like to do some photography here and there, sing and play the harmonium or keyboard, write stuff (mostly hindi/urdu poems) and go on random solo walks in the mountains."
 };

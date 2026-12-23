@@ -1,5 +1,6 @@
 ---
 // src/pages/now.astro
+import { docyard } from "../data/portfolios";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHead from "../components/PageHead.astro";
 import FieldPhoto from "../components/FieldPhoto.astro";
@@ -33,7 +34,7 @@ import Icon from "../components/icons/Icon.astro";
         </li>
       </ul>
       <div class="route-link-wrap">
-        <a href="/work/docyard" class="link">
+        <a href={docyard} class="link">
           <span>DocYard case study</span>
           <Icon name="arrow-right" size={13} />
         </a>
