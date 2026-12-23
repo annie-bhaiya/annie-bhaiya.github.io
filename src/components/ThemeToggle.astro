@@ -21,10 +21,10 @@ import Icon from "./icons/Icon.astro";
 
 <style>
   .theme-toggle {display:grid;place-items:center;min-width:42px;height:44px}
-  .theme-icon {display:flex;transition:transform .3s}
-  .theme-toggle:hover .theme-icon {transform:rotate(25deg)}
-  .dark-icon,:global(html[data-theme=dark]) .light-icon,.sr-only {display:none}
-  :global(html[data-theme=dark]) .dark-icon {display:flex}
+  .theme-icon {grid-area:1/1;display:flex;transition:opacity var(--duration-fast) ease-out}
+  .dark-icon,:global(html[data-theme=dark]) .light-icon {opacity:0}
+  :global(html[data-theme=dark]) .dark-icon {opacity:1}
+  .sr-only {display:none}
 </style>
 
 <script>

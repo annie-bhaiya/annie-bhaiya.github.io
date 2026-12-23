@@ -9,20 +9,11 @@ const Heading = full ? "h2" : "h3";
 const entries = profile.experience;
 ---
 <div class="index">
-  {entries.map((entry,i) =>
-    <article class="item reveal">
+  {entries.map((entry) =>
+    <article class="item">
       <div class="number">
         {marks[entry.detailRoute] ? <Image class="mark" src={marks[entry.detailRoute]!} alt="" width={160} height={160} quality={92}/> :
-        <svg data-motion class={["ledger","keys","triage"][i]} viewBox="-50 -50 100 100" fill="none" aria-hidden="true">
-          <circle r="32" fill="var(--signal)" />
-          <g stroke="currentColor" stroke-width="2">
-            {Array.from({length:9},(_,j) => {
-              if (i===0) return <ellipse rx="41" ry="17" transform={`rotate(${20*j})`} />;
-              if (i===1) return <rect x="-30" y="-30" width="60" height="60" transform={`rotate(${7*j}) scale(${1.1-j*.095})`} />;
-              return <ellipse style={`--step:${j}`} rx="10" ry="31" cx={8*j-32} cy={Math.sin(.785*j)*10} />;
-            })}
-          </g>
-        </svg>}
+        <span class="mono">{entry.name.slice(0,2)}</span>}
       </div>
       <Heading class="heading"><a href={entry.detailRoute}>{entry.name}</a></Heading>
       <div class="desc">
@@ -41,41 +32,26 @@ const entries = profile.experience;
 <style>
   .index {margin-top:clamp(32px,4vw,74px)}
   .heading a {color:inherit}
-  .item .heading a {background:linear-gradient(var(--signal),var(--signal)) left bottom / 0 .23em no-repeat;transition:background-size .32s var(--ease-out)}
+  .item .heading a {background:linear-gradient(var(--signal),var(--signal)) left bottom / 0 .23em no-repeat;transition:background-size var(--duration-fast) ease-out}
   .item:is(:hover,:focus-within) .heading a {background-size:100% .23em}
   :global([data-theme=dark]) .item .heading a {background-position:left bottom;background-image:linear-gradient(#517d00,#517d00)}
-  .item .number svg {color:var(--ink)}
-  .item .number svg g {stroke:var(--text)}
-  .item .number svg circle {fill:var(--signal)}
-  :global([data-theme=dark]) .item .number svg circle {opacity:.4}
   .item {position:relative;display:grid;grid-template-columns:9% 30% 1fr 15% 4%;gap:16px 1%;align-items:center;padding:clamp(28px,3.6vw,68px) 0;border-top:1px solid var(--divider)}
-  .item::before {position:absolute;content:"";height:2px;inset:-1px 0 auto;background:var(--signal);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease-out)}
-  .item:focus-within::before,.item:hover::before {transform:none}
-  .mark {display:block;width:66%;max-width:86px;height:auto;filter:grayscale(1);transition:filter .32s,rotate .4s var(--ease-out)}
-  .item:is(:hover,:focus-within) .mark {filter:none;rotate:-5deg}
+  .mark {display:block;width:66%;max-width:86px;height:auto;filter:grayscale(1);transition:filter var(--duration-fast)}
+  .item:is(:hover,:focus-within) .mark {filter:none}
   .period span {color:var(--accent)}
   .period span {display:block;margin-top:6px}
-  .number svg {display:block;width:80%;max-width:112px;overflow:visible}
-  .number svg {transition:rotate .8s var(--ease-out)}
-  .item:is(:hover,:focus-within) .number svg {rotate:90deg}
-  .ledger g {animation:spin 30s linear infinite}
-  .keys g {animation:spin 21s linear infinite reverse}
-  .triage ellipse {animation:pulse 4s calc(-.29s*var(--step)) ease-in-out infinite}
-  @keyframes spin {to {rotate:360deg}}
-  @keyframes pulse {0%,100% {translate:0 -5px} 50% {translate:0 5px}}
   .heading {font-size:clamp(25px,3vw,54px);letter-spacing:-.035em;line-height:1.04;padding-right:12px}
   .item .heading a::after {content:"";position:absolute;inset:0}
   .desc {max-width:52ch;font-size:clamp(16px,1.15vw,21px);line-height:1.5;letter-spacing:-.016em}
   .tech {margin-top:14px;font:400 .82em/1.6 var(--font-mono);color:var(--muted)}
   .period {text-align:right;font-size:clamp(10px,.81vw,13px)}
-  .item > :global(svg) {justify-self:end;transition:rotate .4s var(--ease-out);pointer-events:none}
-  .item:hover > :global(svg) {rotate:45deg;color:var(--accent)}
+  .item > :global(svg) {justify-self:end;pointer-events:none}
+  .item:is(:hover,:focus-within) > :global(svg) {color:var(--accent)}
   .links {display:flex;flex-wrap:wrap;gap:0 25px;grid-column:3/-1;width:fit-content;position:relative}
   .links a {gap:6px}
   @media(max-width:830px){
     .mark {width:50px;filter:none}
     .item {grid-template-columns:1fr auto;gap:12px}
-    .number svg {width:55px}
     .heading {grid-row:2;grid-column:1/-1;padding-right:40px;font-size:clamp(28px,7.5vw,44px)}
     .period {grid-row:1;grid-column:2}
     .item > :global(svg) {grid-row:2;grid-column:2}

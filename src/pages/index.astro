@@ -36,19 +36,19 @@ const coverPhoto = await getImage({src:portrait, format:"webp", quality:88});
       </div>
     </section>
     <section class="chapter" id="work">
-      <div class="rail reveal">
+      <div class="rail">
         <h2 class="chapter-title display">Selected <em>work</em></h2>
       </div>
       <div id="lab"><Work/></div>
     </section>
     <section id="logs" class="chapter">
-      <div class="rail reveal">
+      <div class="rail">
         <h2 class="chapter-title display">Past <em>experience</em></h2>
         <a class="link" href="/experience">Experience archive <Icon name="arrow-right" /></a>
       </div>
       <Index/>
     </section>
-    <section class="chapter about reveal" id="about">
+    <section class="chapter about" id="about">
       <FieldPhoto poster/>
       <div>
         <h2 class="chapter-title display">Off <em>screen</em></h2>
@@ -73,8 +73,8 @@ const coverPhoto = await getImage({src:portrait, format:"webp", quality:88});
   .actions,nav {display:flex;align-items:center}
   .actions {gap:clamp(18px,2.1vw,36px)}
   nav {gap:4px}
-  nav a {display:grid;place-items:center;width:44px;height:44px;transition:translate .22s,background .22s}
-  nav a:is(:hover,:focus-visible) {translate:0 -3px;background:var(--signal);color:var(--ink)}
+  nav a {display:grid;place-items:center;width:44px;height:44px;transition:background-color var(--duration-fast)}
+  nav a:is(:hover,:focus-visible) {background:var(--signal);color:var(--ink)}
   .art {
     position:absolute;right:-3%;bottom:0;width:59%;pointer-events:none;
     /* Trim the artwork at the top of the sheet and at the clock's rule. */

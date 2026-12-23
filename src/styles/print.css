@@ -38,14 +38,16 @@ p,figcaption {text-wrap:pretty}
   text-transform:none;
   letter-spacing:-.018em;
   display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:44px}
-.action {background:var(--text);color:var(--canvas);padding:16px 24px;gap:32px;transition:background .25s,color .25s}
-.action:hover {background:var(--signal);color:var(--ink)}
-.link svg, .action svg {transition:transform .35s var(--ease-out)}
-.link:hover svg, .action:hover svg {transform:translateX(4px)}
-.link:hover .icon-arrow-up-right {transform:translate(3px,-3px)}
-.action:hover .icon-arrow-down {transform:translateY(4px)}
-.link:hover .icon-arrow-left {transform:translateX(-4px)}
-.link:hover .icon-arrow-up {transform:translateY(-4px)}
+.action {background:var(--text);color:var(--canvas);padding:16px 24px;gap:32px;transition:background-color var(--duration-fast),color var(--duration-fast)}
+.action:is(:hover,:focus-visible) {background:var(--signal);color:var(--ink)}
+@media (prefers-reduced-motion:no-preference) {
+  .link svg, .action svg {transition:transform var(--duration-fast) ease-out}
+  .link:is(:hover,:focus-visible) svg, .action:is(:hover,:focus-visible) svg {transform:translateX(4px)}
+  .link:is(:hover,:focus-visible) .icon-arrow-up-right {transform:translate(3px,-3px)}
+  .action:is(:hover,:focus-visible) .icon-arrow-down {transform:translateY(4px)}
+  .link:is(:hover,:focus-visible) .icon-arrow-left {transform:translateX(-4px)}
+  .link:is(:hover,:focus-visible) .icon-arrow-up {transform:translateY(-4px)}
+}
 
 .rail {display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .chapter {padding-block:var(--gap);border-top:1px solid var(--text)}
