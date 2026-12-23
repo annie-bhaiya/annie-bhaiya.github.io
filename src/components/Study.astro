@@ -1,6 +1,6 @@
 ---
 import { getImage } from "astro:assets";
-interface Props { kind: "photobooth" | "studio" | "work" | "experience" | "now" | "error"; mark?: ImageMetadata }
+interface Props { kind: "experience" | "now" | "error"; mark?: ImageMetadata }
 const {kind, mark} = Astro.props;
 const logo = mark && await getImage({src:mark, width:Math.min(mark.width,320), format:"webp", quality:92});
 const steps = Array.from({length:27},(_,i)=>i);
@@ -16,25 +16,7 @@ const steps = Array.from({length:27},(_,i)=>i);
     {[[60,24],[320,24],[60,254],[320,254]].map(([x,y])=><path d={`M${x-6} ${y}h12m-6-6v12`}/>)}
   </g>
   <g class:list={["drawing",kind]} stroke-width="1.25" opacity={logo ? .55 : 1}>
-    {kind==="work" ? steps.filter(i=>i%2===0).map(i=>
-      <path class="layer" style={`--offset:${(i-13)*1.6}px`} d={`M51 ${90+4*i}l139 -57 139 57 -139 57z`}/>
-    ) : kind==="photobooth" ? (
-      <g>
-        {steps.slice(0,11).map(i=><circle cx="190" cy="138" r={100-i*3}/>)}
-        <circle cx="190" cy="138" r="48"/>
-        {steps.slice(0,8).map(i=><path d="M190 90h52" transform={`rotate(${45*i} 190 138)`}/>)}
-        <path class="focus" stroke-width="3" d="M95 52H73v22m212-22h22v22M95 224H73v-22m212 22h22v-22"/>
-      </g>
-    ) : kind==="studio" ? (
-      <g>
-        <path d="M54 49h272v178H54zM54 138h272"/>
-        {steps.map(i=><ellipse cx={60+i*10} cy="138" rx="9" ry={10+Math.abs(Math.sin(i*.38)*Math.cos(i*.18))*68}/>)}
-        <g class="playhead" stroke-width="3">
-          <path d="M122 41v194"/>
-          <path fill="currentColor" d="M114 39h16v9l-8 8-8-8z"/>
-        </g>
-      </g>
-    ) : kind==="experience" ? steps.map(i=>
+    {kind==="experience" ? steps.map(i=>
       <ellipse cx="190" cy="137" rx="136" ry="48" transform={`rotate(${i*6.7})`}/>
     ) : kind==="now" ? steps.map(i=>
       <ellipse cx={60+i*10} cy={136+Math.sin(i*.245)*46} rx="33" ry={55+Math.sin(i*.45)*28}/>
@@ -50,10 +32,4 @@ const steps = Array.from({length:27},(_,i)=>i);
 <style>
   svg {width:100%;overflow:visible}
   :global([data-theme=dark]) .disc {opacity:.5}
-  @media (prefers-reduced-motion:no-preference) {
-    .layer,.focus,.playhead {transition:transform var(--duration-normal) cubic-bezier(.22,.7,.26,1)}
-    .layer {transform:translateY(calc(var(--engaged,0) * var(--offset)))}
-    .focus {transform-origin:190px 138px;transform:scale(calc(1 - .28 * var(--engaged,0)))}
-    .playhead {transform:translateX(calc(116px * var(--engaged,0)));transition-duration:340ms}
-  }
 </style>
