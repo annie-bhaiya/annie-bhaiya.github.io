@@ -94,5 +94,13 @@ const personJsonLd = {
       <slot />
     </main>
     <Footer />
+    <script>
+      // A root registration also covers project sites served under this hostname.
+      if (location.hostname === "divyansh.live" && "serviceWorker" in navigator) {
+        navigator.serviceWorker.register("/missing-page.js").catch(error => {
+          console.warn("Could not register the missing-page redirect", error);
+        });
+      }
+    </script>
   </body>
 </html>

@@ -54,3 +54,9 @@ Pushes to `main` trigger `.github/workflows/deploy.yml`. The workflow installs d
 ## Documentation maintenance
 
 Keep requirements in `specs/`, implementation guidance in `docs/`, and the project entry point in the root [README](../README.md). Update the relevant spec when content or behavior is intentionally changed. The [original implementation plan](archive/IMPLEMENTATION_PLAN.md) is historical; it does not describe the current site.
+
+## Missing pages across repositories
+
+GitHub Pages selects a project's own 404 handler before the account site's handler. Keep deployment/404.html for direct requests to missing parent pages. The parent registers /missing-page.js at the root of divyansh.live to redirect subsequent top-level GET navigations that return 404, including paths owned by other repositories. It does no caching and leaves subresources and other statuses alone.
+
+A first visit directly to another project's missing URL still depends on that project's handler. Other domains and more specific service worker scopes are independent. To test, visit the homepage, wait for the worker to activate, then open a nonexistent path under /link-in-bio/ in the same browser profile.
