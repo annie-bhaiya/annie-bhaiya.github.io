@@ -2,39 +2,13 @@
 import Icon from "./icons/Icon.astro";
 import { Image } from "astro:assets";
 import { marks } from "../data/marks";
-import vault from "../../public/images/docyard/02-documents.png";
-import details from "../../public/images/docyard/04-extracted-details.png";
 import { profile } from "../data/profile";
-interface Props { kind:"work"|"experience"; full?:boolean }
-const {kind,full=false}=Astro.props;
+interface Props { full?:boolean }
+const {full=false}=Astro.props;
 const Heading = full ? "h2" : "h3";
-const work = kind==="work";
-const entries = work ? profile.projects : profile.experience.map(v=>({...v,summary:v.description,tech:v.context,repo:null}));
-const doc = profile.docyard;
+const entries = profile.experience;
 ---
 <div class="index">
-  {work && <article class="feature reveal">
-    <div>
-      <div class="brand">
-        <Image src={marks[doc.detailRoute]!} alt="" width={192} height={192} quality={92}/>
-        <Heading class="heading"><a href={doc.detailRoute}>DocYard</a></Heading>
-      </div>
-      <div class="mono">{doc.role} · {doc.status}</div>
-      <p>{doc.summary}</p>
-      {full && <div class="tech">{doc.tech}</div>}
-      <div class="links">
-        <a href={doc.detailRoute} class="action">Read case study <Icon name="arrow-right"/></a>
-        <a href={profile.docyardUrl} target="_blank" rel="noopener noreferrer" class="link">Website <Icon name="arrow-up-right"/></a>
-      </div>
-    </div>
-    <a class="vault" href={doc.detailRoute} aria-label="View the DocYard case study">
-      <Image class="preview" src={details} widths={[640, 1024, 1536]} sizes="(max-width:830px) 90vw, 50vw"
-        alt="" quality={92}/>
-      <Image class="documents" src={vault} widths={[640, 1024, 1536, 1920]} sizes="(max-width:830px) 90vw, 50vw"
-        alt="DocYard Documents view showing a passport, PAN card, driving licence and degree certificate" quality={92}/>
-      <span class="scanner" aria-hidden="true"></span>
-    </a>
-  </article>}
   {entries.map((entry,i) =>
     <article class="item reveal">
       <div class="number">
@@ -52,28 +26,20 @@ const doc = profile.docyard;
       </div>
       <Heading class="heading"><a href={entry.detailRoute}>{entry.name}</a></Heading>
       <div class="desc">
-        <p>{entry.summary}</p>
-        {full && <p class="tech">{entry.tech}</p>}
+        <p>{entry.description}</p>
+        {full && <p class="tech">{entry.context}</p>}
       </div>
       <div class="mono period">{entry.period}
         {full && "status" in entry && <span>{entry.status}</span>}
       </div>
       <Icon name="arrow-up-right" size={34}/>
       {full && <div class="links">
-        <a href={entry.detailRoute} class="link">Read {work?"case study":"post-mortem"} <Icon name="arrow-right"/></a>
-        {entry.repo && <a href={entry.repo} target="_blank" rel="noopener noreferrer" class="link">GitHub <Icon name="arrow-up-right"/></a>}
+        <a href={entry.detailRoute} class="link">Read post-mortem <Icon name="arrow-right"/></a>
       </div>}
     </article>)}
 </div>
 <style>
   .index {margin-top:clamp(32px,4vw,74px)}
-  .feature {display:grid;grid-template-columns:38% 1fr;align-items:center;gap:6%;border-top:1px solid var(--divider);padding-block:clamp(42px,5vw,96px)}
-  .brand {display:flex;align-items:center;gap:18px;margin-bottom:22px}
-  .brand img {width:clamp(50px,4.4vw,84px);height:auto}
-  .feature p {margin-top:22px;font-size:clamp(18px,1.55vw,28px);letter-spacing:-.02em;line-height:1.45;max-width:42ch}
-  .feature .links {margin-top:28px;align-items:center;row-gap:8px}
-  .feature .action {padding:14px 18px;gap:12px}
-  .brand .heading {font:400 clamp(44px,5.2vw,98px)/1 var(--font-display);letter-spacing:-.02em}
   .heading a {color:inherit}
   .item .heading a {background:linear-gradient(var(--signal),var(--signal)) left bottom / 0 .23em no-repeat;transition:background-size .32s var(--ease-out)}
   .item:is(:hover,:focus-within) .heading a {background-size:100% .23em}
@@ -82,28 +48,6 @@ const doc = profile.docyard;
   .item .number svg g {stroke:var(--text)}
   .item .number svg circle {fill:var(--signal)}
   :global([data-theme=dark]) .item .number svg circle {opacity:.4}
-  .vault {display:block;position:relative;isolation:isolate;margin-top:10px}
-  .vault::before {
-    content:"";position:absolute;z-index:1;pointer-events:none;
-    top:-4%;left:37%;width:26%;height:8%;background:var(--signal);opacity:.87;rotate:-4deg;
-    clip-path:polygon(0 0,98% 1%,100% 14%,98% 43%,100% 94%,60% 99%,0 96%,1% 77%,0 60%,2% 38%);
-  }
-  .vault img {display:block;width:100%;height:auto;border:1px solid var(--text)}
-  .vault .preview {position:absolute;inset:0}
-  .documents {position:relative;clip-path:inset(0)}
-  .scanner {position:absolute;inset:-6px auto -6px 0;width:2px;background:var(--signal);opacity:0}
-  .scanner::before,.scanner::after {content:"";position:absolute;left:-3px;width:8px;height:5px;background:inherit}
-  .scanner::after {bottom:0}
-  @media(hover:hover) and (prefers-reduced-motion:no-preference) {
-    .documents {transition:clip-path .65s cubic-bezier(.65,0,.35,1)}
-    .scanner {transition:left .65s cubic-bezier(.65,0,.35,1),opacity .18s}
-    .vault:is(:hover,:focus-visible) .documents {clip-path:inset(0 0 0 100%)}
-    .vault:is(:hover,:focus-visible) .scanner {left:100%;opacity:1}
-  }
-  @supports (animation-timeline:view()) {
-    .vault {animation:bind linear both;animation-timeline:view();animation-range:entry 0% entry 85%}
-    @keyframes bind {from {translate:5% 4%;rotate:3deg} to {translate:0 0;rotate:0deg}}
-  }
   .item {position:relative;display:grid;grid-template-columns:9% 30% 1fr 15% 4%;gap:16px 1%;align-items:center;padding:clamp(28px,3.6vw,68px) 0;border-top:1px solid var(--divider)}
   .item::before {position:absolute;content:"";height:2px;inset:-1px 0 auto;background:var(--signal);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease-out)}
   .item:focus-within::before,.item:hover::before {transform:none}
@@ -129,7 +73,6 @@ const doc = profile.docyard;
   .links {display:flex;flex-wrap:wrap;gap:0 25px;grid-column:3/-1;width:fit-content;position:relative}
   .links a {gap:6px}
   @media(max-width:830px){
-    .feature {grid-template-columns:1fr;gap:30px;padding-block:30px 40px}
     .mark {width:50px;filter:none}
     .item {grid-template-columns:1fr auto;gap:12px}
     .number svg {width:55px}

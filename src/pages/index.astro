@@ -3,6 +3,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import Nameplate from "../components/Nameplate.astro";
 import FieldPhoto from "../components/FieldPhoto.astro";
 import Relief from "../components/Relief.astro";
+import Work from "../components/Work.astro";
 import Index from "../components/Index.astro";
 import Icon from "../components/icons/Icon.astro";
 import { profile } from "../data/profile";
@@ -37,14 +38,14 @@ const coverPhoto = await getImage({src:portrait, format:"webp", quality:88});
       <div class="rail reveal">
         <h2 class="chapter-title display">Selected <em>work</em></h2>
       </div>
-      <div id="lab"><Index kind="work"/></div>
+      <div id="lab"><Work/></div>
     </section>
     <section id="logs" class="chapter">
       <div class="rail reveal">
         <h2 class="chapter-title display">Past <em>experience</em></h2>
         <a class="link" href="/experience">Experience archive <Icon name="arrow-right" /></a>
       </div>
-      <Index kind="experience"/>
+      <Index/>
     </section>
     <section class="chapter about reveal" id="about">
       <FieldPhoto poster/>
