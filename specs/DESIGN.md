@@ -62,7 +62,7 @@ src/
   layouts/          BaseLayout, ArticleLayout
   styles/           tokens.css, global.css
   data/             profile.ts
-  pages/            index.astro, now.astro, colophon.astro, 404.astro, work/, ventures/
+  pages/            index.astro, now.astro, colophon.astro, work/, ventures/
 public/
   images/           docyard screenshots, logos, personal photography
 specs/

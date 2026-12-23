@@ -29,7 +29,7 @@ A product-first founder and systems engineer notebook. It establishes DocYard—
 
 ## Capabilities and Constraints
 
-- The parent owns Home, Work, Experience and its venture pages, Now and 404. Builds, Photobooth and Studio publish independent Astro sites at `/builds/`, `/photobooth/` and `/studio/`. Keep detail routes inside their respective repositories.
+- The parent owns Home, Work, Experience and its venture pages, and Now. Each deployment serves a redirect-only 404.html for missing URLs. Builds, Photobooth and Studio publish independent Astro sites at `/builds/`, `/photobooth/` and `/studio/`. Keep detail routes inside their respective repositories.
 - **Role Constraint:** Divyansh Jain's role is strictly **CEO, DocYard**. Do not use "Co-founder" or "CTO".
 - **Contact Constraint:** Sole public contact email is **`divyansh@docyard.live`** (interactive copy button with accessible polite live region and mailto fallback).
 - **Evidence Format:** Concise executive summaries paired with high-level architecture diagrams, authentic interface captures, and direct links to public GitHub repositories.
