@@ -41,12 +41,12 @@ p,figcaption {text-wrap:pretty}
 .action {background:var(--text);color:var(--canvas);padding:16px 24px;gap:32px;transition:background-color var(--duration-fast),color var(--duration-fast)}
 .action:is(:hover,:focus-visible) {background:var(--signal);color:var(--ink)}
 @media (prefers-reduced-motion:no-preference) {
-  .link svg, .action svg {transition:transform var(--duration-fast) ease-out}
-  .link:is(:hover,:focus-visible) svg, .action:is(:hover,:focus-visible) svg {transform:translateX(4px)}
-  .link:is(:hover,:focus-visible) .icon-arrow-up-right {transform:translate(3px,-3px)}
-  .action:is(:hover,:focus-visible) .icon-arrow-down {transform:translateY(4px)}
-  .link:is(:hover,:focus-visible) .icon-arrow-left {transform:translateX(-4px)}
-  .link:is(:hover,:focus-visible) .icon-arrow-up {transform:translateY(-4px)}
+  :is(.link,.action) svg {transition:transform var(--duration-fast) ease-out}
+  :is(.link,.action):is(:hover,:focus-visible) .icon-arrow-right {transform:translateX(4px)}
+  :is(.link,.action):is(:hover,:focus-visible) .icon-arrow-left {transform:translateX(-4px)}
+  :is(.link,.action):is(:hover,:focus-visible) .icon-arrow-down {transform:translateY(4px)}
+  :is(.link,.action):is(:hover,:focus-visible) .icon-arrow-up {transform:translateY(-4px)}
+  :is(.link,.action):is(:hover,:focus-visible) .icon-arrow-up-right {transform:translate(3px,-3px)}
 }
 
 .rail {display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
