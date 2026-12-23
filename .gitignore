@@ -89,3 +89,8 @@ $RECYCLE.BIN/
 *.njsproj
 *.sln
 *.sw?
+
+# Independent portfolio repositories
+/builds/
+/photobooth/
+/studio/

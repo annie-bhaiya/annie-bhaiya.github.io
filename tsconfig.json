@@ -3,5 +3,11 @@
   "compilerOptions": {
     "strictNullChecks": true,
     "allowJs": true
-  }
+  },
+  "exclude": [
+    "builds",
+    "photobooth",
+    "studio",
+    "dist"
+  ]
 }
