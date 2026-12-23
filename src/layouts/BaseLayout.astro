@@ -94,22 +94,5 @@ const personJsonLd = {
       <slot />
     </main>
     <Footer />
-    <script>
-      // Stop the continuous artwork when the page or its section is out of view.
-      const scenes = document.querySelectorAll("[data-motion]");
-      const visible = new Set<Element>();
-      const sync = () => scenes.forEach(scene => {
-        scene.toggleAttribute("data-rest", document.hidden || !visible.has(scene));
-      });
-      const observer = new IntersectionObserver(entries => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) visible.add(entry.target);
-          else visible.delete(entry.target);
-        }
-        sync();
-      });
-      scenes.forEach(scene => observer.observe(scene));
-      document.addEventListener("visibilitychange", sync);
-    </script>
   </body>
 </html>

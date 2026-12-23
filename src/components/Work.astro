@@ -6,13 +6,13 @@ import { builds, photobooth, studio } from "../data/portfolios";
 
 const portfolios = [
   { name: "Builds", description: "Software projects", study: "work", href: builds },
-  { name: "Photobooth", description: "Photography", study: "experience", href: photobooth },
-  { name: "Studio", description: "Graphic design & video editing", study: "now", href: studio },
+  { name: "Photobooth", description: "Photography", study: "photobooth", href: photobooth },
+  { name: "Studio", description: "Graphic design & video editing", study: "studio", href: studio },
 ] as const;
 ---
 <nav class="portfolios" aria-label="Work portfolios">
   {portfolios.map(({ name, description, study, href }, i) => (
-    <a class="reveal" href={href}>
+    <a href={href}>
       <div class="rail">
         <span>0{i + 1} / 03</span>
         <Icon name="arrow-up-right" size={30}/>
@@ -28,10 +28,13 @@ const portfolios = [
   a {color:inherit;display:grid;align-content:start;gap:10px;padding:24px 2vw;font-size:clamp(16px,1.3vw,22px)}
   a + a {border-left:1px solid var(--divider)}
   a :global(.study) {width:86%;justify-self:center;margin:4% 0 9%}
-  strong {width:fit-content;font-size:clamp(36px,4.7vw,84px);background:linear-gradient(var(--signal),var(--signal)) left bottom / 0 22% no-repeat;transition:background-size .35s var(--ease-out)}
-  a:is(:hover,:focus-visible) strong {background-size:100% 22%}
-  .rail :global(svg) {transition:translate .3s}
-  a:is(:hover,:focus-visible) .rail :global(svg) {translate:3px -3px}
+  strong {width:fit-content;font-size:clamp(36px,4.7vw,84px);background:linear-gradient(var(--signal),var(--signal)) left bottom / 0 22% no-repeat;transition:background-size var(--duration-fast) ease-out}
+  a:focus-visible, a:active {--engaged:1}
+  @media (hover:hover) {
+    a:hover {--engaged:1}
+  }
+  a:is(:hover,:focus-visible,:active) strong {background-size:100% 22%}
+  :global([data-theme=dark]) strong {background-image:linear-gradient(#517d00,#517d00)}
   @media(max-width:760px) {
     .portfolios {grid-template-columns:1fr}
     a {grid-template-columns:1fr 32%;align-items:center;padding:20px 0;gap:8px}

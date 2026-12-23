@@ -55,19 +55,12 @@ const { portrait } = Astro.props;
 <style>
   .relief {position:relative;aspect-ratio:720/660;container-type:inline-size}
   svg, canvas {display:block;position:absolute;inset:0;width:100%;overflow:visible}
-  .wash {
-    translate:calc(11% + var(--dx,0px)) calc(-5% + var(--dy,0px));
-    transition:translate .85s var(--ease-out);
-    animation:swipe .75s var(--ease-out) both;
-  }
+  .wash {translate:11% -5%}
   .ridge {inset:auto auto -6% -34%;width:158%;height:44%}
   canvas {opacity:0}
   .printed .fallback {display:none}
   .printed canvas {opacity:1}
   .ink {filter:grayscale(1) brightness(1.13) contrast(1.9) sepia(.1)}
-  .spark {transform-origin:500px 411px;animation:stamp .46s .45s var(--ease-out) backwards}
-  @keyframes swipe {from {clip-path:inset(-30% -50% 105% -25%)} to {clip-path:inset(-30% -50% -30% -25%)}}
-  @keyframes stamp {from {scale:.5;rotate:-35deg;opacity:0}}
   @container (width < 390px) {
     .ink rect {fill:url(#coarse)}
   }
@@ -95,18 +88,4 @@ const { portrait } = Astro.props;
     worker.terminate();
   };
   worker.postMessage({width:canvas.width, height:canvas.height});
-
-  const hero = figure.closest("section")!;
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  function resetOffset() {
-    figure.style.removeProperty("--dx");
-    figure.style.removeProperty("--dy");
-  }
-  reduced.addEventListener("change",resetOffset);
-  hero.addEventListener("pointerleave",resetOffset);
-  hero.addEventListener("pointermove", e => {
-    if (reduced.matches || e.pointerType !== "mouse") return;
-    figure.style.setProperty("--dx", (e.clientX / innerWidth - .5) * 30 + "px");
-    figure.style.setProperty("--dy", (e.clientY / innerHeight - .5) * 26 + "px");
-  });
 </script>

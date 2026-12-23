@@ -14,7 +14,6 @@ body {position:relative;overflow-x:clip}
 @media (scripting:none) {
   #theme-toggle {display:none}
 }
-[data-motion][data-rest] * {animation-play-state:paused!important}
 main {overflow:clip}
 a {text-decoration:none}
 button {background:none;border:0;cursor:pointer;color:inherit;font:inherit}
@@ -62,13 +61,6 @@ p,figcaption {text-wrap:pretty}
 @media(max-width:720px) {
   :root {--mast:68px}
   .action {padding:13px 18px;gap:18px}
-}
-@media(prefers-reduced-motion:no-preference) {
-  @view-transition {navigation:auto}
-  @supports (animation-timeline:view()) {
-    .reveal {animation:print-in linear both;animation-timeline:view();animation-range:entry 0% entry 32%}
-    @keyframes print-in {from {translate:0 22px;opacity:.48}}
-  }
 }
 @media(prefers-reduced-motion:reduce) {
   html {scroll-behavior:auto}
