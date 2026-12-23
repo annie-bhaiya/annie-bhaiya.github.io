@@ -60,12 +60,12 @@ const dots = `dots-${kind}`;
     <g transform="rotate(-4 190 138)">
       <rect x="72" y="93" width="246" height="153" rx="7" class="ink"/>
       <rect x="65" y="86" width="246" height="153" rx="7"/>
-      <path d="M65 86h246v32H65z" class="ink"/>
+      <path d="M65 86h246v32H65z" class="ink" stroke="var(--text)"/>
       <g class="clapper">
-        <path d="M65 54h246v32H65z" class="ink"/>
-        {[0,1,2,3,4].map(i=><path d={`M${75+i*48} 56h23l16 28H91z`} stroke="none"/>)}
+        <path d="M65 54h246v32H65z" class="ink" stroke="var(--text)"/>
+        {[0,1,2,3,4].map(i=><path d={`M${75+i*48} 56h23l16 28h-23z`} stroke="none"/>)}
       </g>
-      {[0,1,2,3,4].map(i=><path d={`M${91+i*48} 88h23l-16 28H75z`} stroke="none"/>)}
+      {[0,1,2,3,4].map(i=><path d={`M${91+i*48} 88h23l-16 28h-23z`} stroke="none"/>)}
       <circle cx="76" cy="86" r="7" class="lime" stroke-width="3"/>
       <path d="M78 129h220v97H78z" fill={`url(#${dots})`} stroke="none"/>
       <path d="M85 211C85 116 291 116 291 211" fill="none"/>
