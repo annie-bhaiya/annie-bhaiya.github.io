@@ -1,5 +1,4 @@
 ---
-import { docyard } from "../data/portfolios";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Nameplate from "../components/Nameplate.astro";
 import FieldPhoto from "../components/FieldPhoto.astro";
@@ -20,8 +19,7 @@ const coverPhoto = await getImage({src:portrait, format:"webp", quality:88});
         <i class="registration" aria-hidden="true"></i>
         <div class="intro">
           <Nameplate/>
-          
-  <p>I'm a 19y/o founder at <a href={docyard}>DocYard</a>. I also create content and study engineering at <strong>IIT Mandi</strong>.</p>
+          <p>I'm 19 and study engineering at <strong>IIT Mandi</strong>. I build something every day and <a href="/now">share the process</a> as I figure out which ideas are worth turning into a startup.</p>
           <div class="actions">
             <a class="action" href="#work">View work <Icon name="arrow-down" size={19}/></a>
             <nav aria-label="Featured profiles">

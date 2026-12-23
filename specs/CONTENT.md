@@ -7,7 +7,7 @@ Prepared 23 November 2026. This file defines copy, content selection, routes, an
 - Strategy: Student founder editorial minimalism.
 - Primary identity & role: **CEO, DocYard**. Do not use "Co-founder" or "CTO".
 - Single contact email: **`divyansh@docyard.live`** only. All other email addresses are removed from user-facing copy, clipboard actions, and mailto links.
-- Lead with full-stack product engineering and DocYard. AI and Web3 appear through concrete work, not competing headline buzzwords.
+- Lead with daily building, sharing work and finding a community while exploring startup ideas.
 - Prior ventures: Factual venture logs with verified timelines and post-mortem context:
   - **HighLift Pages** (Jun 2026 – Aug 2026): Web development agency, shut down due to non-alignment of founders and an intended short-term operational scope.
   - **Chehra.AI** (2024): AI startup for prompt-based virtual influencer generation and marketplace; co-founded with Aditya Saha; closed.
@@ -32,8 +32,8 @@ For prospective collaborators, founding-engineer teams, and student-founder revi
 
 | Route / anchor | Purpose | Publication rule |
 | --- | --- | --- |
-| `/` | Hero, DocYard spotlight, venture log, selected work, personal note, contact | Active |
-| `/#work` | DocYard spotlight | Primary navigation: Work |
+| `/` | Hero, current focus, venture log, selected work, personal note, contact | Active |
+| `/#work` | Builds, Photobooth and Studio | Primary navigation: Work |
 | `/#logs` | Previous venture logs | Primary navigation: Logs |
 | `/#lab` | Selected engineering work | Linked within page |
 | `/now` | Dated current focus | Primary navigation: Now; updated 23 Nov 2026 |
@@ -60,23 +60,15 @@ Navigation: **Work · Logs · Now · Contact**. Theme toggle has a descriptive a
 
 Name / context: **Divyansh Jain · IIT Mandi**
 
-H1: **Building simpler ways to manage sensitive documents.**
-
-Supporting copy:
-
-> I'm a first-year General Engineering student at IIT Mandi and CEO of DocYard. I build full-stack software, with a focus on practical AI and privacy-first tools.
-
-Primary action: **Explore DocYard** → `https://docyard.live`.
-
-Secondary action: **Copy email** → copies `divyansh@docyard.live`.
+Use the name as the headline. Introduce daily building, IIT Mandi and the search for a startup direction. Link to /now and offer View work.
 
 Small text links: **GitHub · LinkedIn · X** using the exact URL registry below.
 
 Context line: **Based in Mandi, India.**
 
-### Current work — DocYard
+### DocYard background
 
-Anchor: `work`. Heading: **Currently building DocYard**. Status: **In development**. Metadata: **CEO · 2026–present**.
+Development is paused while Divyansh considers a pivot. The existing case study lives in Builds.
 
 > Managing sensitive documents often means juggling files, fixing formats, and checking that details match. DocYard brings an encrypted personal document vault and document utilities into one place, with local storage and offline tools at its core.
 
