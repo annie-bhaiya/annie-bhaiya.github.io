@@ -6,7 +6,7 @@ Prepared 23 November 2026. This document records the history, timelines, operati
 
 | Venture | Timeline | Sector / Nature | Final Status | Primary Root Cause / Outcome |
 | --- | --- | --- | --- | --- |
-| **HighLift Pages** | Jun 2026 – Aug 2026 | Web development agency | Closed | Founder non-alignment and planned short-term operational scope. |
+| **HighLift Pages** | Jun 2026 – Jul 2026 | Web development agency | Closed | Founder non-alignment and planned short-term operational scope. |
 | **chehra.ai** | 2024 | AI virtual influencer platform | Closed | Early prototype and marketplace; closed. |
 | **rutwa.in** | Prior | Direct-to-consumer apparel / T-shirts | Closed | E-commerce apparel operations wound down. |
 
@@ -15,7 +15,7 @@ Prepared 23 November 2026. This document records the history, timelines, operati
 ## 1. HighLift Pages
 
 * **Role:** Founder
-* **Operating Period:** June 2026 – August 2026 (3 months)
+* **Operating Period:** June 2026 – July 2026 (2 months)
 * **Model:** Web design and development agency catering to modern web builds.
 * **Repository:** [`annie-bhaiya/highlift`](https://github.com/annie-bhaiya/highlift)
 * **Status:** Closed
@@ -26,7 +26,7 @@ Prepared 23 November 2026. This document records the history, timelines, operati
 HighLift Pages was conceived as a focused, fast-turnaround web agency providing customized, modern web design and technical landing pages for early-stage initiatives and small businesses.
 
 #### 2. What shipped
-Client delivery pipelines, custom front-end templates, responsive landing page architectures, and automated deployment pipelines for clients.
+Reusable page layouts, responsive landing pages, and automated publishing.
 
 #### 3. Why it shut down (Root Cause)
 The venture was terminated due to two distinct, deliberate factors:

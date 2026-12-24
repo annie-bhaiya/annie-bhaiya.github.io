@@ -9,7 +9,7 @@ Prepared on 23 November 2026. This plan details the execution steps to build and
 ## 1. Objectives & Principles
 
 * **Identity & Position:** Divyansh Jain, CEO of DocYard, General Engineering student at IIT Mandi.
-* **Sole Contact:** `divyansh@docyard.live` across all actions, controls, and footers.
+* **Sole Contact:** `contact@divyansh.live` across all actions, controls, and footers.
 * **Design Philosophy:** Editorial technical minimalism, Warm Paper (`#FAF9F6`) default with Carbon Ink (`#111113`) dark theme, 60ch reading measure, Himalayan Pine accent (`#0F6E4A` / `#34D399`), zero decorative fluff (no skill bars, no 3D gimmicks, no fake metrics).
 * **Authentic Evidence:** Real DocYard screenshots from `docyard/design-applied/` and verified public GitHub repository links for engineering systems.
 * **Production Gating:** Personal portrait restricted to development mode (`import.meta.env.DEV`); production layout uses text-first presentation. Writing and build updates omitted initially.
@@ -33,15 +33,15 @@ Prepared on 23 November 2026. This plan details the execution steps to build and
 ### Phase 3: Data Architecture & Components
 - Implement `src/data/profile.ts` with single source of truth:
   - Role: CEO, DocYard
-  - Email: `divyansh@docyard.live`
+  - Email: `contact@divyansh.live`
   - Socials: GitHub, LinkedIn, X, Instagram, YouTube, Telegram
   - Repositories: `annie-bhaiya/rp`, `annie-bhaiya/agentkey-policy-proxy`, `annie-bhaiya/midnight-ghost`, `annie-bhaiya/cryptowall`, `annie-bhaiya/docyard-website`, `annie-bhaiya/highlift`.
 - Build UI components:
   - `Header.astro`: Quiet, non-sticky, identity link, navigation anchors (`Work`, `Logs`, `Now`, `Contact`), and theme toggle.
   - `ThemeToggle.astro`: Fast inline theme script in `<head>` to prevent flash of incorrect theme, accessible button with `aria-pressed`.
-  - `CopyEmail.astro`: Interactive button copying `divyansh@docyard.live` with `aria-live="polite"` status and mailto fallback.
+  - `CopyEmail.astro`: Interactive button copying `contact@divyansh.live` with `aria-live="polite"` status and mailto fallback.
   - `DocYardCard.astro`: Softly filled surface featuring status, CEO title, problem statement, target audience (JEE/NEET/CUET aspirants & civic IDs), capabilities, live link, and screenshot.
-  - `VentureRow.astro`: Factual editorial rows for HighLift Pages (Jun–Aug 2026), chehra.ai (2024), and rutwa.in.
+  - `VentureRow.astro`: Factual editorial rows for HighLift Pages (Jun–Jul 2026), chehra.ai (2024), and rutwa.in.
   - `WorkCard.astro`: Selected engineering work with verified GitHub repository links.
   - `Footer.astro`: Contact invitation, single visible email address, copy/send buttons, and all 6 social profiles.
 
@@ -68,7 +68,7 @@ Prepared on 23 November 2026. This plan details the execution steps to build and
 - Verify static HTML output in `dist/`.
 - Validate that:
   - No references to "Co-founder" or "CTO" exist in user-facing copy.
-  - Only `divyansh@docyard.live` is displayed.
+  - Only `contact@divyansh.live` is displayed.
   - No calls to or dependencies on `divyansh.md` exist.
   - All 6 social links and verified GitHub repo links resolve accurately.
   - Light and dark themes function seamlessly without layout shift.

@@ -9,7 +9,7 @@ Compiled 23 November 2026 from internal specifications, store listings, and desi
 * **Status:** In active development (Android debug APK & Windows desktop release verified)
 * **Website:** https://docyard.live
 * **Public Repository:** [`annie-bhaiya/docyard-website`](https://github.com/annie-bhaiya/docyard-website)
-* **Single Contact:** `divyansh@docyard.live`
+* **Single Contact:** `contact@divyansh.live`
 
 DocYard is an offline-first, AES-256 encrypted civic document vault and on-device utility designed to eliminate the friction of organizing, verifying, and formatting sensitive personal and academic documents in India.
 

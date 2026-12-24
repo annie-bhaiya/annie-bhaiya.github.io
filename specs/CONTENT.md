@@ -6,10 +6,10 @@ Prepared 23 November 2026. This file defines copy, content selection, routes, an
 
 - Strategy: Student founder editorial minimalism.
 - Primary identity & role: **CEO, DocYard**. Do not use "Co-founder" or "CTO".
-- Single contact email: **`divyansh@docyard.live`** only. All other email addresses are removed from user-facing copy, clipboard actions, and mailto links.
+- Single contact email: **`contact@divyansh.live`** only. All other email addresses are removed from user-facing copy, clipboard actions, and mailto links.
 - Lead with daily building, sharing work and finding a community while exploring startup ideas.
 - Prior ventures: Factual venture logs with verified timelines and post-mortem context:
-  - **HighLift Pages** (Jun 2026 – Aug 2026): Web development agency, shut down due to non-alignment of founders and an intended short-term operational scope.
+  - **HighLift Pages** (Jun 2026 – Jul 2026): Web development agency, shut down due to non-alignment of founders and an intended short-term operational scope.
   - **Chehra.AI** (2024): AI startup for prompt-based virtual influencer generation and marketplace; co-founded with Aditya Saha; closed.
   - **rutwa.in**: Apparel and T-shirt brand; closed.
 - Selected engineering work backed by verified public GitHub repositories:
@@ -40,7 +40,7 @@ For prospective collaborators, founding-engineer teams, and student-founder revi
 | `/#contact` | Single email and all social profiles | Primary navigation: Contact |
 | `/colophon` | Typographic scale, color tokens, and performance budgets | Active |
 | `/ventures` | Complete historical venture log directory | Active |
-| `/ventures/highlift-pages` | HighLift Pages post-mortem (Jun–Aug 2026) | Active |
+| `/ventures/highlift-pages` | HighLift Pages post-mortem (Jun–Jul 2026) | Active |
 | `/ventures/chehra` | chehra.ai post-mortem (2024 AI virtual influencer startup) | Active |
 | `/ventures/rutwa` | rutwa.in post-mortem (D2C apparel brand) | Active |
 | `/work` | Links to Builds, Photobooth and Studio | Active |
@@ -96,7 +96,7 @@ Anchor: `logs`. Heading: **Previous ventures**.
 
 | Venture | Period | Public description | Status | Key context / outcome |
 | --- | --- | --- | --- | --- |
-| HighLift Pages | Jun 2026 – Aug 2026 | Web development agency | Closed | Shut down due to founder non-alignment; planned as short-term. |
+| HighLift Pages | Jun 2026 – Jul 2026 | Web development agency | Closed | Shut down due to founder non-alignment; planned as short-term. |
 | chehra.ai | 2024 | AI virtual influencer platform | Closed | Prompt-based virtual influencer generation and marketplace. Co-founded with Aditya Saha. |
 | rutwa.in | Prior | Apparel & T-shirt brand | Closed | Direct-to-consumer apparel and custom T-shirt venture. |
 
@@ -131,11 +131,11 @@ Heading: **Let's build something useful.**
 
 > Open to collaborations, hackathons, and interesting AI or Web3 builds. If you're working on a concrete problem, send me a little context.
 
-Visible address: **divyansh@docyard.live**.
+Visible address: **contact@divyansh.live**.
 
 Actions:
-- **Copy email** → copies `divyansh@docyard.live`.
-- **Send email** → `mailto:divyansh@docyard.live?subject=Hello%20from%20divyansh.live`.
+- **Copy email** → copies `contact@divyansh.live`.
+- **Send email** → `mailto:contact@divyansh.live?subject=Hello%20from%20divyansh.live`.
 
 Routing text: **For a DocYard walkthrough, email me with what you'd like to explore.**
 

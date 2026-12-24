@@ -34,13 +34,13 @@ Links navigate; buttons perform actions. Underline inline links with a 0.25em of
 
 ### Email control
 
-Shows `divyansh@docyard.live` as selectable text plus Copy email and Send email.
+Shows `contact@divyansh.live` as selectable text plus Copy email and Send email.
 Copy changes to "Email copied" only after clipboard success, announces state through an accessible `aria-live="polite"` region, and resets after two seconds. Mailto fallback remains immediately usable.
 
 ### Venture rows
 
 Semantic list with heading, period, description, and status. Ordered chronologically newest to oldest:
-1. HighLift Pages (Jun 2026 – Aug 2026)
+1. HighLift Pages (Jun 2026 – Jul 2026)
 2. chehra.ai (2024)
 3. rutwa.in (Prior)
 
@@ -76,4 +76,4 @@ docs/
   ARCHITECTURE.md   Current architecture and development guide
 ```
 
-Shared profile data holds name, canonical URL, primary email (`divyansh@docyard.live`), and all six social profiles from [CONTENT.md](CONTENT.md).
+Shared profile data holds name, canonical URL, primary email (`contact@divyansh.live`), and all six social profiles from [CONTENT.md](CONTENT.md).

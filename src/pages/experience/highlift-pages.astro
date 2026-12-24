@@ -4,61 +4,30 @@ import ArticleLayout from "../../layouts/ArticleLayout.astro";
 ---
 
 <ArticleLayout
-  title="HighLift Pages Post-Mortem"
-  description="Operating review, technical delivery, and root-cause analysis for a short-term web development agency."
+  title="HighLift Pages"
+  description="We spent a summer building websites that loaded quickly and were easy to read on a phone."
   category="Experience"
-  date="June 2026 – August 2026"
-  readingTime="4 min read"
+  date="June 2026 – July 2026"
+  readingTime="1 min read"
   backHref="/experience"
   backText="Back to Experience"
   repoUrl="https://github.com/annie-bhaiya/highlift"
 >
-  <h2 id="section-1">Executive Summary</h2>
+  <h2 id="section-1">What we built</h2>
   <p>
-    <strong>HighLift Pages</strong> operated as a boutique web development and digital interface agency between June 2026 and August 2026. The objective was to design and deploy high-converting, performance-optimized technical landing pages and full-stack front-end interfaces for early-stage startups and creators.
+    We started HighLift Pages in June 2026. We wanted to build simple landing pages that worked well on both phones and laptops.
   </p>
   <p>
-    The venture was formally concluded in August 2026 after three months of active client delivery. The shutdown was driven by two explicit factors: non-alignment among founding partners regarding the startup's long-term product direction, and an original operational charter intended only as a short-term commercial initiative.
-  </p>
-
-  <h2 id="section-2">What Was Attempted</h2>
-  <p>
-    Early-stage founders and small service providers frequently struggle with two extremes of web presence:
-  </p>
-  <ul>
-    <li><strong>Bloated visual builders:</strong> No-code builders (WordPress, Wix) producing sluggish, unmaintainable sites with poor Core Web Vitals and low mobile responsiveness.</li>
-    <li><strong>Expensive agency contracts:</strong> High-overhead design agencies charging enterprise retainers with multi-month delivery turnarounds.</li>
-  </ul>
-  <p>
-    HighLift Pages positioned itself as a rapid technical delivery bridge: modern TypeScript, pre-rendered static architectures, sub-second First Contentful Paint (FCP), and clear turnaround within 7 to 14 business days.
+    We made a set of page layouts we could use again. We also set up a way to shrink images automatically. That meant a phone could load a smaller photo and still show a sharp picture.
   </p>
 
-  <h2 id="section-3">What Actually Shipped</h2>
-  <ul>
-    <li><strong>Client Web Builds:</strong> Shipped custom web interfaces, responsive landing page architectures, and automated CI/CD deployment pipelines on Cloudflare and Vercel.</li>
-    <li><strong>Reusable Component Engine:</strong> Developed an internal library of accessible layout primitives, interactive hero elements, and dark/light token palettes (preserved in the open-source repository).</li>
-    <li><strong>Asset Delivery Automation:</strong> Implemented automated image compression and responsive WebP/AVIF generation workflows to ensure strict performance budgets on every client delivery.</li>
-  </ul>
-
-  <h2 id="section-4">Why It Shut Down (Root Cause)</h2>
+  <h2 id="section-2">Why we stopped</h2>
   <p>
-    The decision to conclude operations was deliberate rather than forced by insolvency:
+    We had planned to work on HighLift for the summer. When we talked about what to do next, some of us wanted to grow the team. I wanted to spend more time building my own software. We wrapped up HighLift in July 2026.
   </p>
-  <ol>
-    <li>
-      <strong>Founder Non-Alignment:</strong> The founding team reached an impasse regarding the business model. While one side preferred scaling agency headcount to service higher volumes of routine consulting, Divyansh prioritized engineering depth, proprietary intellectual property, and automated software products.
-    </li>
-    <li>
-      <strong>Intentional Short-Term Scope:</strong> The agency was chartered during the summer term as an agile commercial vehicle. Continuing past August would have required signing long-term retainer obligations that conflicted directly with full-time engineering coursework at IIT Mandi.
-    </li>
-  </ol>
 
-  <h2 id="section-5">What Changed: Operating Rules Applied to DocYard</h2>
-  <blockquote>
-    "Services scale linearly with hours billed; software products scale exponentially with engineering leverage. Never sacrifice deep product R&D for customized agency servicing."
-  </blockquote>
-  <ul>
-    <li><strong>Product Over Service:</strong> All subsequent focus was redirected into a single, scalable, privacy-first software product (DocYard) with zero client-servicing friction.</li>
-    <li><strong>Upfront Strategic Alignment:</strong> Established clear executive boundaries and uncompromised technical ownership before kicking off DocYard's architecture.</li>
-  </ul>
+  <h2 id="section-3">What I learned</h2>
+  <p>
+    We agreed on what to build that summer. We hadn't talked enough about what we each wanted to do after that. I'd have that conversation much earlier next time.
+  </p>
 </ArticleLayout>

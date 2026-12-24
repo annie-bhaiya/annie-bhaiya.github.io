@@ -35,26 +35,26 @@ export const profile = {
   experience: [
     {
       name: "HighLift Pages",
-      period: "Jun 2026 – Aug 2026",
+      period: "Jun 2026 – Jul 2026",
       description: "Web development agency",
       status: "Closed",
-      context: "A short-term agency building landing pages for early-stage founders.",
+      context: "We built pages that loaded quickly on phones and laptops.",
       detailRoute: "/experience/highlift-pages"
     },
     {
       name: "chehra.ai",
       period: "2024",
-      description: "AI virtual influencer platform",
+      description: "AI photo tool",
       status: "Closed",
-      context: "Prompt-based virtual influencer generation and marketplace. Co-founded with Aditya Saha.",
+      context: "Aditya Saha and I built a tool that turned written descriptions into pictures of people.",
       detailRoute: "/experience/chehra"
     },
     {
       name: "rutwa.in",
       period: "Before 2024",
-      description: "Apparel & T-shirt brand",
+      description: "Online T-shirt shop",
       status: "Closed",
-      context: "Direct-to-consumer apparel and custom T-shirt venture.",
+      context: "I designed T-shirts and shipped them across India.",
       detailRoute: "/experience/rutwa"
     }
   ] as Venture[],
