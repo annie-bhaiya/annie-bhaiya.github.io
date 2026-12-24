@@ -19,7 +19,7 @@ export const profile = {
   title: "CEO, DocYard",
   degree: "First-year General Engineering student",
   location: "Mandi, India",
-  email: "divyansh@docyard.live",
+  email: "contact@divyansh.live",
   website: "https://divyansh.live",
   docyardUrl: "https://docyard.live",
 
