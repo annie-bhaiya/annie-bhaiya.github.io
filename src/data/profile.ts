@@ -1,3 +1,7 @@
+import highlift from "../../public/images/logos/highlift.png";
+import chehra from "../../public/images/logos/chehra.jpg";
+import rutwa from "../../public/images/logos/rutwa.png";
+
 export interface SocialLink {
   label: string;
   url: string;
@@ -10,7 +14,7 @@ export interface Venture {
   description: string;
   status: "Closed" | "Active";
   context: string;
-  detailRoute: string;
+  logo: ImageMetadata;
 }
 
 export const profile = {
@@ -38,24 +42,24 @@ export const profile = {
       period: "Jun 2026 – Jul 2026",
       description: "Web development agency",
       status: "Closed",
-      context: "We built pages that loaded quickly on phones and laptops.",
-      detailRoute: "/experience/highlift-pages"
+      context: "We built fast-loading landing pages for phones and laptops. At the end of the summer, I decided to focus on my own software.",
+      logo: highlift
     },
     {
       name: "chehra.ai",
       period: "2024",
       description: "AI photo tool",
       status: "Closed",
-      context: "Aditya Saha and I built a tool that turned written descriptions into pictures of people.",
-      detailRoute: "/experience/chehra"
+      context: "Aditya Saha and I built a tool that turned text into portraits. Keeping the same face across photos took too many costly retries.",
+      logo: chehra
     },
     {
       name: "rutwa.in",
       period: "Before 2024",
       description: "Online T-shirt shop",
       status: "Closed",
-      context: "I designed T-shirts and shipped them across India.",
-      detailRoute: "/experience/rutwa"
+      context: "I designed T-shirts and shipped them across India. After a few batches, I closed the shop to spend more time coding.",
+      logo: rutwa
     }
   ] as Venture[],
 

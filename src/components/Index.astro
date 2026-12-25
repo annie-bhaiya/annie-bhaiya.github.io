@@ -1,7 +1,6 @@
 ---
 import Icon from "./icons/Icon.astro";
 import { Image } from "astro:assets";
-import { marks } from "../data/marks";
 import { profile } from "../data/profile";
 interface Props { full?:boolean }
 const {full=false}=Astro.props;
@@ -17,21 +16,16 @@ const entries = profile.experience;
   {entries.map((entry) =>
     <article class="item">
       <div class="number">
-        {marks[entry.detailRoute] ? <Image class="mark" src={marks[entry.detailRoute]!} alt="" width={160} height={160} quality={92}/> :
-        <span class="mono">{entry.name.slice(0,2)}</span>}
+        <Image class="mark" src={entry.logo} alt="" width={160} height={160} quality={92}/>
       </div>
-      <Heading class="heading"><a href={entry.detailRoute}>{entry.name}</a></Heading>
+      <Heading class="heading">{entry.name}</Heading>
       <div class="desc">
         <p>{entry.description}</p>
         {full && <p class="tech">{entry.context}</p>}
       </div>
       <div class="mono period">{entry.period}
-        {full && "status" in entry && <span>{entry.status}</span>}
+        {full && <span>{entry.status}</span>}
       </div>
-      <Icon name="arrow-up-right" size={34}/>
-      {full && <div class="links">
-        <a href={entry.detailRoute} class="link">Read post-mortem <Icon name="arrow-right"/></a>
-      </div>}
     </article>)}
 </div>
 <style>
@@ -52,9 +46,8 @@ const entries = profile.experience;
   .period {text-align:right;font-size:clamp(10px,.81vw,13px)}
   .item > :global(svg) {justify-self:end;pointer-events:none}
   .item:is(:hover,:focus-within) > :global(svg) {color:var(--accent)}
-  .links {display:flex;flex-wrap:wrap;gap:0 25px;grid-column:3/-1;width:fit-content;position:relative}
-  .links a {gap:6px}
   @media(min-width:831px) {
+    .period {grid-column:4/-1}
     .current .heading {grid-column:2}
     .current .desc {grid-column:3/5;max-width:62ch}
   }
@@ -65,6 +58,6 @@ const entries = profile.experience;
     .period {grid-row:1;grid-column:2}
     .item > :global(svg) {grid-row:2;grid-column:2}
     .current .heading,.current > :global(svg) {grid-row:1}
-    .desc,.links {grid-column:1/-1}
+    .desc {grid-column:1/-1}
   }
 </style>
