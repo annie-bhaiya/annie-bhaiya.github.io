@@ -41,3 +41,17 @@
   from { clip-path:polygon(0 0,0 0,-18% 100%,0 100%) }
   to { clip-path:polygon(0 0,118% 0,100% 100%,0 100%) }
 }
+
+/* Track directly while hovered. Only the return to rest needs easing. */
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .art-track, .page-head .study, .cover .art, .mast nav span, .field .brackets {
+    pointer-events:none;
+    transition:transform 230ms var(--settle);
+  }
+  .index .item .mark {transition:filter 140ms, transform 220ms var(--settle)}
+  .portfolios a:hover .art-track, .page-head:hover .study, .cover:hover .art,
+  .mast nav a:hover span, .field .frame:hover .brackets, .index .item:hover .mark {
+    transition-duration:0s;
+  }
+  .art-track, .index .mark {will-change:transform}
+}

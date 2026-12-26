@@ -10,7 +10,7 @@ const links = [
 ---
 <header class="container mast">
   <nav aria-label="Primary">
-    {links.map(([label,href]) => <a href={href} aria-current={path === href || path.startsWith(href+"/") ? "page" : undefined}>{label}</a>)}
+    {links.map(([label,href]) => <a href={href} aria-current={path === href || path.startsWith(href+"/") ? "page" : undefined}><span>{label}</span></a>)}
   </nav>
   <div class="tools">
     <a class="link" href="#contact">Contact <Icon name="arrow-down" size={21}/></a>

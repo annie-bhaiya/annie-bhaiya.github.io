@@ -42,23 +42,40 @@ function scrollScenes() {
       .to(".nameplate", { xPercent: -9, rotation: -3 }, 0);
   }
 
+  // Draw the rules ahead of the text as each experience enters the viewport.
+  for (const row of all(".index .item")) {
+    gsap.fromTo(row, { "--rule": 0 }, { "--rule": 1, ease: "none",
+      scrollTrigger: { trigger: row, start: "top bottom", end: "top 74%", scrub: true } });
+    gsap.from(row, { y: 12, opacity: 0, ease: "power2.out", duration: .28,
+      clearProps: "transform,opacity", scrollTrigger: { trigger: row, start: "top 99%", once: true } });
+  }
+
+  const study = document.querySelector(".study .drawing");
+  if (study) {
+    gsap.to(study, { rotation: study.matches(".experience") ? 62 : -12, svgOrigin: "190 137",
+      ease: "none", scrollTrigger: { trigger: ".page-head", start: "top top", end: "bottom top", scrub: true } });
+  }
+
+  gsap.fromTo("footer .contours svg", { yPercent: 12, scale: 1.3 }, { yPercent: 0, scale: 1, ease: "none",
+    scrollTrigger: { trigger: "footer", start: "top bottom", end: "bottom bottom", scrub: true } });
+  gsap.from("footer .address, footer nav a", { y: 18, opacity: 0, stagger: .035, duration: .36,
+    ease: "power3.out", scrollTrigger: { trigger: "footer .address", start: "top 98%", once: true } });
+
   // Each section plays once as it crosses the bottom of the viewport.
-  for (const block of all(".chapter-title, .contact h2, .notes h2, .index .item, .portfolios a, .field")) {
+  for (const block of all(".chapter-title, .contact h2, .notes h2, .portfolios a, .field")) {
     if (block.matches(".archive h1")) continue;
     const tl = gsap.timeline({ scrollTrigger: { trigger: block, start: "top 98%", once: true },
       defaults: { ease: "power3.out", duration: .65 } });
     if (block.matches(".portfolios a")) {
       const column = Array.from(block.parentElement!.children).indexOf(block);
-      tl.from(block, { y: 65, opacity: 0, delay: innerWidth > 760 ? column * .09 : 0 })
-        .from(block.querySelectorAll(".portfolio-art > g"), {
-          scale: .25, rotation: column === 1 ? 22 : -22, transformOrigin: "center",
-          ease: "back.out(1.65)", stagger: .08
-        }, "<.05");
-    } else if (block.matches(".item")) {
-      tl.from(block.children, { x: -32, opacity: 0, duration: .48, stagger: .055, clearProps: "transform,opacity" });
+      // Transform the card once, keeping the SVG and its authored rotations intact.
+      tl.from(block, { y: 26, opacity: 0, duration: .38, delay: innerWidth > 760 ? column * .045 : 0,
+        clearProps: "transform,opacity" });
     } else if (block.matches(".field")) {
-      tl.from(block, { rotation: 9, y: 50, opacity: 0, ease: "back.out(1.3)" })
-        .from(block.querySelector("img"), { scale: 1.32, duration: 1.05 }, 0);
+      tl.from(block, { rotation: 6, y: 32, opacity: 0, ease: "back.out(1.3)" });
+      gsap.fromTo(block.querySelector("img"), { yPercent: -6, scale: 1.16 }, {
+        yPercent: 6, ease: "none", scrollTrigger: { trigger: block, start: "top bottom", end: "bottom top", scrub: true }
+      });
     } else {
       tl.from(block, { y: 35, skewX: -12, opacity: 0 });
       const word = block.querySelector("em");
@@ -74,8 +91,7 @@ media.add(motion, () => {
       gsap.from(".archive h1", { xPercent: -12, skewX: -18, opacity: 0, duration: .85, ease: "power4.out" });
       if (document.querySelector(".study")) {
         gsap.from(".study .disc", { scale: 0, transformOrigin: "center", duration: .7, ease: "back.out(2)" });
-        gsap.from(".study ellipse", { strokeDasharray: 700, strokeDashoffset: 700, opacity: 0,
-          stagger: .022, duration: .75, ease: "power2.out", clearProps: "strokeDasharray,strokeDashoffset" });
+        gsap.from(".study .drawing", { opacity: 0, duration: .36, delay: .08 });
         gsap.from(".page-head p", { y: 22, opacity: 0, delay: .25, duration: .5 });
       }
     }
@@ -85,19 +101,46 @@ media.add(motion, () => {
 
 media.add(motion + " and (hover: hover) and (pointer: fine)", () => {
   const events = new AbortController();
-  for (const card of all(".portfolios a")) {
-    const art = card.querySelector(".portfolio-art")!;
-    const move = (key: string) => gsap.quickTo(art, key, { duration: .48, ease: "power3.out" });
-    const x = move("x"), y = move("y"), spin = move("rotation"), zoomX = move("scaleX"), zoomY = move("scaleY");
-    card.addEventListener("pointermove", event => {
-      const rect = card.getBoundingClientRect();
-      const dx = (event.clientX - rect.left) / rect.width - .5;
-      const dy = (event.clientY - rect.top) / rect.height - .5;
-      x(dx * 38); y(dy * 26); spin(dx * 16); zoomX(1.07); zoomY(1.07);
-    }, events);
-    card.addEventListener("pointerleave", () => {
-      x(0); y(0); spin(0); zoomX(1); zoomY(1);
-    }, events);
+  const cleanups: (() => void)[] = [];
+
+  // Keep hit areas stationary. Coalesce high-frequency input into one transform per frame.
+  function track(selector: string, child: string, travelX: number, travelY: number, turn = 0, scale = 1) {
+    for (const area of all(selector)) {
+      const target = area.querySelector<HTMLElement | SVGElement>(child);
+      if (!target) continue;
+      let frame = 0, x = 0, y = 0;
+      const paint = () => {
+        frame = 0;
+        const rect = area.getBoundingClientRect();
+        const dx = (x - rect.left) / rect.width - .5;
+        const dy = (y - rect.top) / rect.height - .5;
+        target.style.transform = `translate3d(${dx * travelX}px,${dy * travelY}px,0) rotate(${dx * turn}deg) scale(${scale})`;
+      };
+      const reset = () => {
+        cancelAnimationFrame(frame);
+        frame = 0;
+        target.style.removeProperty("transform");
+      };
+      area.addEventListener("pointermove", event => {
+        if (event.pointerType === "touch") return;
+        x = event.clientX;
+        y = event.clientY;
+        if (!frame) frame = requestAnimationFrame(paint);
+      }, events);
+      area.addEventListener("pointerleave", reset, events);
+      area.addEventListener("pointercancel", reset, events);
+      cleanups.push(reset);
+    }
   }
-  return () => events.abort();
+
+  track(".portfolios a", ".art-track", 30, 20, 12, 1.045);
+  track(".index .item", ".mark", 16, 10, 14, 1.06);
+  track(".page-head", ".study", 18, 12, 10);
+  track(".cover", ".art", 20, 0);
+  track(".mast nav a", "span", 7, 5, 5);
+  track(".field .frame", ".brackets", 190, 190);
+  return () => {
+    events.abort();
+    cleanups.forEach(reset => reset());
+  };
 });

@@ -17,7 +17,7 @@ const steps = Array.from({length:27},(_,i)=>i);
   </g>
   <g class:list={["drawing",kind]} stroke-width="1.25" opacity={logo ? .55 : 1}>
     {kind==="experience" ? steps.map(i=>
-      <ellipse cx="190" cy="137" rx="136" ry="48" transform={`rotate(${i*6.7})`}/>
+      <ellipse cx="190" cy="137" rx="136" ry="48" transform={`rotate(${i*6.7} 190 137)`}/>
     ) : kind==="now" ? steps.map(i=>
       <ellipse cx={60+i*10} cy={136+Math.sin(i*.245)*46} rx="33" ry={55+Math.sin(i*.45)*28}/>
     ) : steps.map(i=>

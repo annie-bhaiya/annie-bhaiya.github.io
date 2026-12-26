@@ -17,7 +17,7 @@ const portfolios = [
         <span>0{i + 1} / 03</span>
         <Icon name="arrow-up-right" size={30}/>
       </div>
-      <PortfolioArt kind={kind}/>
+      <div class="art-track"><PortfolioArt kind={kind}/></div>
       <strong class="display">{name}</strong>
       <span>{description}</span>
     </a>
@@ -27,7 +27,8 @@ const portfolios = [
   .portfolios {display:grid;grid-template-columns:repeat(3,1fr);margin-top:clamp(32px,4vw,74px);border-top:1px solid}
   a {color:inherit;display:grid;align-content:start;gap:10px;padding:24px 2vw;font-size:clamp(16px,1.3vw,22px)}
   a + a {border-left:1px solid var(--divider)}
-  a :global(.portfolio-art) {width:86%;justify-self:center;margin:4% 0 9%}
+  a .art-track {width:86%;justify-self:center;margin:4% 0 9%}
+  .art-track :global(svg) {display:block;width:100%}
   strong {width:fit-content;font-size:clamp(36px,4.7vw,84px);background:linear-gradient(var(--signal),var(--signal)) left bottom / 0 22% no-repeat;transition:background-size var(--duration-fast) ease-out}
   a:focus-visible, a:active {--engaged:1}
   @media (hover:hover) {
@@ -39,8 +40,9 @@ const portfolios = [
     .portfolios {grid-template-columns:1fr}
     a {grid-template-columns:1fr 32%;align-items:center;padding:20px 0;gap:8px}
     a + a {border-left:0;border-top:1px solid var(--divider)}
-    a :global(.portfolio-art) {grid-area:1/2/4/3;width:100%;margin:0}
+    a .art-track {grid-area:1/2/4/3;width:100%;margin:0}
     .rail {justify-content:start}
-    strong {font-size:clamp(32px,8.6vw,56px)}
+    .art-track :global(svg) {display:block;width:100%}
+  strong {font-size:clamp(32px,8.6vw,56px)}
   }
 </style>

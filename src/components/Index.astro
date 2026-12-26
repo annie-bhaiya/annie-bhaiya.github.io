@@ -34,7 +34,8 @@ const entries = profile.experience;
   .item .heading a {background:linear-gradient(var(--signal),var(--signal)) left bottom / 0 .23em no-repeat;transition:background-size var(--duration-fast) ease-out}
   .item:is(:hover,:focus-within) .heading a {background-size:100% .23em}
   :global([data-theme=dark]) .item .heading a {background-position:left bottom;background-image:linear-gradient(#517d00,#517d00)}
-  .item {position:relative;display:grid;grid-template-columns:9% 30% 1fr 15% 4%;gap:16px 1%;align-items:center;padding:clamp(28px,3.6vw,68px) 0;border-top:1px solid var(--divider)}
+  .item {position:relative;display:grid;grid-template-columns:9% 30% 1fr 15% 4%;gap:16px 1%;align-items:center;padding:clamp(28px,3.6vw,68px) 0;border-top:1px solid transparent}
+  .item::before {content:"";position:absolute;inset:-1px 0 auto;height:1px;background:var(--divider);transform-origin:left;transform:scaleX(var(--rule,1));pointer-events:none}
   .mark {display:block;width:66%;max-width:86px;height:auto;filter:grayscale(1);transition:filter var(--duration-fast)}
   .item:is(:hover,:focus-within) .mark {filter:none}
   .period span {color:var(--accent)}
