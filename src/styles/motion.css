@@ -1,6 +1,5 @@
 /* A strip of marker ink separates the two page snapshots. */
 @media screen and (prefers-reduced-motion: no-preference) {
-  @view-transition { navigation: auto }
   :root { --settle: cubic-bezier(.16, 1, .3, 1) }
   ::view-transition { background:var(--signal) }
   ::view-transition-group(root) { animation-duration:520ms }

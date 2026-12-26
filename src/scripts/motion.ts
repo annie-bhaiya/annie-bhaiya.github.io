@@ -42,7 +42,7 @@ function scrollScenes() {
       .to(".nameplate", { xPercent: -9, rotation: -3 }, 0);
   }
 
-  // Start each reveal on entry so skipped sections and keyboard targets stay readable.
+  // Each section plays once as it crosses the bottom of the viewport.
   for (const block of all(".chapter-title, .contact h2, .notes h2, .index .item, .portfolios a, .field")) {
     if (block.matches(".archive h1")) continue;
     const tl = gsap.timeline({ scrollTrigger: { trigger: block, start: "top 98%", once: true },
@@ -55,7 +55,7 @@ function scrollScenes() {
           ease: "back.out(1.65)", stagger: .08
         }, "<.05");
     } else if (block.matches(".item")) {
-      tl.from(block.children, { x: -32, opacity: 0, duration: .48, stagger: .055 });
+      tl.from(block.children, { x: -32, opacity: 0, duration: .48, stagger: .055, clearProps: "transform,opacity" });
     } else if (block.matches(".field")) {
       tl.from(block, { rotation: 9, y: 50, opacity: 0, ease: "back.out(1.3)" })
         .from(block.querySelector("img"), { scale: 1.32, duration: 1.05 }, 0);
@@ -88,15 +88,15 @@ media.add(motion + " and (hover: hover) and (pointer: fine)", () => {
   for (const card of all(".portfolios a")) {
     const art = card.querySelector(".portfolio-art")!;
     const move = (key: string) => gsap.quickTo(art, key, { duration: .48, ease: "power3.out" });
-    const x = move("x"), y = move("y"), spin = move("rotation"), zoom = move("scale");
+    const x = move("x"), y = move("y"), spin = move("rotation"), zoomX = move("scaleX"), zoomY = move("scaleY");
     card.addEventListener("pointermove", event => {
       const rect = card.getBoundingClientRect();
       const dx = (event.clientX - rect.left) / rect.width - .5;
       const dy = (event.clientY - rect.top) / rect.height - .5;
-      x(dx * 38); y(dy * 26); spin(dx * 16); zoom(1.07);
+      x(dx * 38); y(dy * 26); spin(dx * 16); zoomX(1.07); zoomY(1.07);
     }, events);
     card.addEventListener("pointerleave", () => {
-      x(0); y(0); spin(0); zoom(1);
+      x(0); y(0); spin(0); zoomX(1); zoomY(1);
     }, events);
   }
   return () => events.abort();
