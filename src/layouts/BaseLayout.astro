@@ -90,26 +90,14 @@ const personJsonLd = {
   </head>
   <body id="top">
     <a href="#main" class="skip-link">Skip to main content</a>
+    <div class="reading-rule" aria-hidden="true"></div>
     <Header />
     <main id="main">
       <slot />
     </main>
     <Footer />
     <script>
-      // Leave visible content alone, even if the script loads late.
-      if ("IntersectionObserver" in window && matchMedia("(prefers-reduced-motion: no-preference)").matches) {
-        const observer = new IntersectionObserver(entries => {
-          for (const entry of entries) {
-            if (!entry.isIntersecting) continue;
-            observer.unobserve(entry.target);
-            entry.target.classList.add("in-view");
-          }
-        });
-        const sections = ".chapter > .rail, .portfolios, .index .item, .about, .notes section, .contact";
-        for (const section of document.querySelectorAll(sections)) {
-          if (section.getBoundingClientRect().top >= innerHeight) observer.observe(section);
-        }
-      }
+      import "../scripts/motion";
     </script>
     <script>
       // A root registration also covers project sites served under this hostname.

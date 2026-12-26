@@ -1,51 +1,26 @@
-/* The mast stays in place while the next sheet comes into view. */
+/* A strip of marker ink separates the two page snapshots. */
 @media screen and (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto }
   :root { --settle: cubic-bezier(.16, 1, .3, 1) }
-  .mast { view-transition-name: mast }
-  ::view-transition-group(mast) { animation-duration: 180ms }
-  ::view-transition-old(root) { animation: leave-sheet 180ms ease-in both }
-  ::view-transition-new(root) { animation: enter-sheet 320ms var(--settle) both }
+  ::view-transition { background:var(--signal) }
+  ::view-transition-group(root) { animation-duration:520ms }
+  ::view-transition-old(root), ::view-transition-new(root) {
+    mix-blend-mode:normal;
+    animation: cut-away 440ms cubic-bezier(.7,0,.22,1) both;
+  }
+  ::view-transition-new(root) { animation-name:print-sheet; animation-delay:65ms }
 
-  .nameplate span { display:inline-block }
-  .nameplate span, .archive h1 {
-    animation: print-title 560ms var(--settle) backwards;
+  .reading-rule {
+    position:fixed;inset:0 0 auto;height:4px;background:var(--signal);
+    z-index:101;pointer-events:none;transform:scaleX(0);transform-origin:left;
   }
-  .nameplate span:last-child { animation-delay: 75ms }
-  .intro > p, .page-head p { animation: rise 460ms var(--settle) 140ms backwards }
-  .intro .actions { animation: rise 420ms var(--settle) 210ms backwards }
-
-  .relief .wash { animation: brush 530ms cubic-bezier(.55,0,.16,1) 65ms backwards }
-  .relief .portrait { animation: rise 600ms var(--settle) 95ms backwards }
-  .relief :is(.rays path, .spark), .study .disc {
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: stamp 320ms cubic-bezier(.2,1.5,.45,1) 405ms backwards;
-  }
-  .relief .spark { animation-delay: 490ms }
-  .study .disc { animation-delay: 85ms }
-  .study .drawing ellipse {
-    stroke-dasharray: 700;
-    animation: trace 750ms var(--settle) 115ms backwards;
-  }
-
-  .in-view:not(.portfolios), :is(.archive, .in-view).portfolios > a,
-  .archive > .portfolios > a {
-    animation: rise 460ms var(--settle) backwards;
-  }
-  .portfolios > a:nth-child(2) { animation-delay: 65ms }
-  .portfolios > a:nth-child(3) { animation-delay: 130ms }
-  .about.in-view .field { animation: place-photo 620ms var(--settle) backwards }
-  .about.in-view .field::after {
-    transform-origin: left;
-    animation: tape 240ms ease-out 290ms backwards;
-  }
-
-  .portfolio-art, .portfolios .icon-arrow-up-right, .address svg,
+  .nameplate h1 > span { display:inline-block;white-space:nowrap;clip-path:inset(-6% -10% -4%) }
+  .portfolio-art { pointer-events:none }
+  .chapter-title em, .contact h2 em { display:inline-block }
+  .portfolios .icon-arrow-up-right, .address svg,
   .current > svg, nav[aria-label$="profiles"] svg {
     transition: transform 260ms var(--settle);
   }
-  .portfolios a:is(:hover,:focus-visible) .portfolio-art { transform: translateY(-5px) }
   .portfolios a:is(:hover,:focus-visible) .icon-arrow-up-right,
   .address:is(:hover,:focus-visible) svg, .current:is(:hover,:focus-within) > svg {
     transform: translate(4px,-4px);
@@ -59,18 +34,11 @@
   [data-theme=dark] .light-icon, [data-theme=light] .dark-icon { transform: rotate(-65deg) scale(.5) }
 }
 
-@keyframes leave-sheet { to { opacity:0 } }
-@keyframes enter-sheet { from { opacity:0; transform:translateY(10px) } }
-@keyframes print-title {
-  from { clip-path:inset(-10% -10% 100%); transform:translateY(.24em) }
-  to { clip-path:inset(-10% -10% -10%); transform:translateY(0) }
+@keyframes cut-away {
+  from { clip-path:polygon(0 0,100% 0,100% 100%, -18% 100%) }
+  to { clip-path:polygon(118% 0,100% 0,100% 100%,100% 100%) }
 }
-@keyframes rise { from { opacity:0; transform:translateY(18px) } }
-@keyframes brush {
-  from { clip-path:polygon(-20% -30%, -20% -30%, -40% 130%, -40% 130%) }
-  to { clip-path:polygon(-20% -30%, 180% -30%, 150% 130%, -40% 130%) }
+@keyframes print-sheet {
+  from { clip-path:polygon(0 0,0 0,-18% 100%,0 100%) }
+  to { clip-path:polygon(0 0,118% 0,100% 100%,0 100%) }
 }
-@keyframes stamp { from { transform:rotate(-12deg) scale(0) } }
-@keyframes trace { from { stroke-dashoffset:700 } to { stroke-dashoffset:0 } }
-@keyframes place-photo { from { transform:translateY(12px) rotate(5deg) } }
-@keyframes tape { from { transform:scaleX(0) } }
