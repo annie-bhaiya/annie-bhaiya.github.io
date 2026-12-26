@@ -104,7 +104,7 @@ media.add(motion + " and (hover: hover) and (pointer: fine)", () => {
   const cleanups: (() => void)[] = [];
 
   // Keep hit areas stationary. Coalesce high-frequency input into one transform per frame.
-  function track(selector: string, child: string, travelX: number, travelY: number, turn = 0, scale = 1) {
+  function track(selector: string, child: string, travelX: number, travelY: number, turn = 0) {
     for (const area of all(selector)) {
       const target = area.querySelector<HTMLElement | SVGElement>(child);
       if (!target) continue;
@@ -114,7 +114,7 @@ media.add(motion + " and (hover: hover) and (pointer: fine)", () => {
         const rect = area.getBoundingClientRect();
         const dx = (x - rect.left) / rect.width - .5;
         const dy = (y - rect.top) / rect.height - .5;
-        target.style.transform = `translate3d(${dx * travelX}px,${dy * travelY}px,0) rotate(${dx * turn}deg) scale(${scale})`;
+        target.style.transform = `translate3d(${dx * travelX}px,${dy * travelY}px,0) rotate(${dx * turn}deg)`;
       };
       const reset = () => {
         cancelAnimationFrame(frame);
@@ -133,8 +133,8 @@ media.add(motion + " and (hover: hover) and (pointer: fine)", () => {
     }
   }
 
-  track(".portfolios a", ".art-track", 30, 20, 12, 1.045);
-  track(".index .item", ".mark", 16, 10, 14, 1.06);
+  track(".portfolios a", ".art-track", 30, 20, 12);
+  track(".index .item", ".mark", 16, 10, 14);
   track(".page-head", ".study", 18, 12, 10);
   track(".cover", ".art", 20, 0);
   track(".mast nav a", "span", 7, 5, 5);

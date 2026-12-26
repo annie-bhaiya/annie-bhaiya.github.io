@@ -48,10 +48,13 @@
     pointer-events:none;
     transition:transform 230ms var(--settle);
   }
-  .index .item .mark {transition:filter 140ms, transform 220ms var(--settle)}
+  .art-track {transition:transform 230ms var(--settle), scale 160ms var(--settle)}
+  .index .item .mark {transition:transform 220ms var(--settle), scale 160ms var(--settle), filter 140ms}
+  .portfolios a:hover .art-track {scale:1.045}
+  .index .item:hover .mark {scale:1.06}
   .portfolios a:hover .art-track, .page-head:hover .study, .cover:hover .art,
   .mast nav a:hover span, .field .frame:hover .brackets, .index .item:hover .mark {
-    transition-duration:0s;
+    transition-duration:0s,160ms,140ms;
   }
   .art-track, .index .mark {will-change:transform}
 }
