@@ -1,5 +1,6 @@
 ---
 // src/pages/now.astro
+import { profile } from "../data/profile";
 import { docyard } from "../data/portfolios";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHead from "../components/PageHead.astro";
@@ -9,24 +10,32 @@ import Icon from "../components/icons/Icon.astro";
 
 <BaseLayout
   title="Now · Divyansh Jain"
-  description="What I'm building and how I'm finding a community of builders and creatives while studying at IIT Mandi."
+  description="Learning firmware and sales at a robotics company, making videos again and studying engineering at IIT Mandi."
 >
   <div class="container archive notes">
     <PageHead title="Now" kind="now">
-      <p>I still build stuff every day. It may be coding, video editing or designing but I have been a builder and will always want to remain one.</p>
+      <p>I study engineering at IIT Mandi and still build something every day. Lately that?s meant spending more time with robots and getting back behind the camera.</p>
     </PageHead>
 
     <section>
-      <h2 class="section-heading">1. Finding my people</h2>
+      <h2 class="section-heading">1. Learning robotics</h2>
       <div>
-        <p>I'm putting more time into my personal brand by sharing work in progress. I want to document stuff while I'm figuring it out myself, to make a community of like-minded builders and creatives on the go.</p>
-        <p>This is because I've learnt that if neither research nor concrete connections are your moat, you have to build distribution for whatever you launch next. </p>
+        <p>I recently joined a robotics company to learn two things I?m curious about. How do you write the firmware that makes a robot work? And how do you sell it?</p>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-heading">2. Making videos again</h2>
+      <div>
+        <p>I?ve tried making videos a few times. When I posted regularly, the quality slipped. When I took the time to make something I was proud of, I struggled to keep posting.</p>
+        <p>Along the way I learnt to write scripts, shoot, edit and design thumbnails. I also started digging into the analytics to understand why some videos went viral.</p>
+        <p>This time I?m trying to do both. I want to share work I?m proud of on a regular basis and meet other builders and creatives while I?m figuring things out.</p>
         <p>If you'd like to connect, <a href="#contact">show me what you're working on</a>. I'd love to trade notes.</p>
       </div>
     </section>
 
     <section>
-      <h2 class="section-heading">2. DocYard is on pause</h2>
+      <h2 class="section-heading">3. DocYard is on pause</h2>
       <div>
         <p>I started DocYard to help people check and prepare documents without uploading them. I'm unsure whether that's still the right direction for the startup, because the market looked like people don't want to pay for it right now, so I've paused development for now.</p>
         <p>I might pivot. I'm giving myself time to figure out who I most want to build for and what they need help with.</p>
@@ -40,23 +49,23 @@ import Icon from "../components/icons/Icon.astro";
     </section>
 
     <section>
-      <h2 class="section-heading">3. Undergraduate Studies at IIT Mandi</h2>
+      <h2 class="section-heading">4. IIT Mandi</h2>
       <div>
       <p class="section-desc">
-        I'm a first-year B.Tech in General Engineering at the Indian Institute of Technology Mandi (graduating class of 2030)
+        I secured AIR 9,640 in JEE Advanced while attending regular school. I?m now in my first year of a B.Tech in General Engineering at IIT Mandi, class of 2030.
       </p>
       </div>
     </section>
 
     <section>
-      <h2 class="section-heading">4. Away From building</h2>
+      <h2 class="section-heading">5. Off screen</h2>
       <div>
       <ul class="detail-list">
         <li>
           <strong>Photography:</strong> I recently learned this art and oh I love it so much. You can check out <a href="https://divyansh.live/photobooth">my clicks</a>.
         </li>
         <li>
-          <strong>Music:</strong> I've always loved singing and playing the harmonium. I do it still and I want to publish my own album some day. So do keep up for that lol.
+          <strong>Music</strong> ? {profile.music} I still sing and play the harmonium, and I?d love to put out an album someday.
         </li>
       </ul>
       <FieldPhoto />
