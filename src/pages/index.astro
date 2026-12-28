@@ -5,6 +5,7 @@ import FieldPhoto from "../components/FieldPhoto.astro";
 import Relief from "../components/Relief.astro";
 import Work from "../components/Work.astro";
 import Index from "../components/Index.astro";
+import Background from "../components/Background.astro";
 import Icon from "../components/icons/Icon.astro";
 import { profile } from "../data/profile";
 import { getImage } from "astro:assets";
@@ -19,7 +20,7 @@ const coverPhoto = await getImage({src:portrait, format:"webp", quality:88});
         <i class="registration" aria-hidden="true"></i>
         <div class="intro">
           <Nameplate/>
-          <p>I'm 19 and study engineering at <strong>IIT Mandi</strong>. I build something every day and <a href="/now">share the process</a> as I figure out which ideas are worth turning into a startup.</p>
+          <p>I'm 19 and study engineering at <strong>IIT Mandi</strong>. I started coding at 13. These days I’m learning firmware and sales at a robotics company and <a href="/now">making videos again</a>.</p>
           <div class="actions">
             <a class="action" href="#work">View work <Icon name="arrow-down" size={19}/></a>
             <nav aria-label="Featured profiles">
@@ -46,6 +47,7 @@ const coverPhoto = await getImage({src:portrait, format:"webp", quality:88});
       </div>
       <Index/>
     </section>
+    <Background/>
     <section class="chapter about" id="about">
       <FieldPhoto poster/>
       <div>

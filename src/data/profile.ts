@@ -26,6 +26,8 @@ export const profile = {
   email: "contact@divyansh.live",
   website: "https://divyansh.live",
   docyardUrl: "https://docyard.live",
+  coding: "I started coding at 13. I built websites first, tried my hand at simple games, then got into data science and machine learning.",
+  music: "I earned a Sangeet Prabhakar (sixth-year diploma) from Prayag Sangeet Samiti in both Hindustani classical vocal music and synthesizer.",
 
   socials: [
     { label: "GitHub", url: "https://github.com/annie-bhaiya", hero: true },
@@ -63,5 +65,5 @@ export const profile = {
     }
   ] as Venture[],
 
-  personalNote: "Though you'll mostly find me building or planning shi, but when my tokens are exhausted, I like to do some photography here and there, sing and play the harmonium or keyboard, write stuff (mostly hindi/urdu poems) and go on random solo walks in the mountains."
+  personalNote: "When I run out of tokens, I pick up my camera, sing or play the harmonium or keyboard. I also write poems in Hindi and Urdu and go on long solo walks in the mountains."
 };

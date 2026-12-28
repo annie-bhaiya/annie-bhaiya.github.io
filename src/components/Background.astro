@@ -1,0 +1,34 @@
+---
+import { profile } from "../data/profile";
+---
+<section class="chapter background">
+  <h2 class="chapter-title display">Back in <em>school</em></h2>
+  <div class="subjects">
+    <article>
+      <h3>Code & science</h3>
+      <p>{profile.coding}</p>
+      <p>I won an INSPIRE-MANAK Award from DST and NIF, Government of India. I was also one of 81 students selected from about 10 lakh for Japan’s <a href="https://inspireawards-dst.gov.in/download/updates/SAKURA-Ltr-2026.pdf">Sakura Science High School Program</a>.</p>
+    </article>
+    <article>
+      <h3>Maths</h3>
+      <p>I earned the highest merit in the Aryabhatta Ganit Challenge in both 2022 and 2023. I cleared IOQM twice, scoring 45 in 2024 and 42 in 2025.</p>
+      <p>I kept going to regular school while preparing for JEE Advanced and secured an all-India rank of 9,640.</p>
+    </article>
+    <article>
+      <h3>Music</h3>
+      <p>{profile.music}</p>
+      <p>I represented my school as both a singer and an instrumentalist in district, state and national competitions.</p>
+    </article>
+  </div>
+</section>
+<style>
+  .subjects {display:grid;grid-template-columns:repeat(3,1fr);gap:4%;margin-top:clamp(32px,4vw,74px)}
+  article {border-top:1px solid var(--divider);padding-top:24px}
+  h3 {font-size:clamp(26px,2.5vw,44px);letter-spacing:-.035em}
+  p {margin-top:1em;font-size:clamp(16px,1.2vw,21px);line-height:1.55;letter-spacing:-.016em}
+  a {text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
+  @media(max-width:900px) {
+    .subjects {grid-template-columns:1fr;gap:32px}
+    p {max-width:65ch}
+  }
+</style>
